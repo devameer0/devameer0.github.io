@@ -97,6 +97,11 @@ body.locked .login { display: flex; }
 .login-card .btn { margin-top: 4px; min-height: 42px; }
 .lock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0; font-size: .82rem; color: #b3b3b3; }
 a, a:hover, a:focus, a:visited { text-decoration: none !important; }
+
+.avatar-upload{display:flex;align-items:center;gap:14px;padding:4px 0 12px;flex-wrap:wrap}
+.avatar-thumb{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px dashed #444;background:#141516;flex-shrink:0}
+.avatar-upload-side{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 180px}
+.avatar-upload-side .btn{align-self:flex-start}
 </style>
 </head>
 <body class="locked">
@@ -240,11 +245,13 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     const P = data.profile || {}, F = data.footer || {}, T = data.titles || {}, G = data.github || {}, S = data.sections || {};
     let h = "";
     h += accordion("sections", "Show / Hide Sections", SECTION_LABELS.map(([k, label]) => '<div class="toggle-row"><span class="t">' + esc(label) + '</span><label class="switch"><input type="checkbox" data-path="sections.' + k + '" data-type="bool"' + (S[k] !== false ? " checked" : "") + '><i></i></label></div>').join(""));
+    const IN = data.intro || {};
+    h += accordion("intro", "Intro Video", inputFor("intro.enabled", "Intro video enabled (shows the Watch Intro button)", "bool", IN.enabled !== false) + inputFor("intro.autoplay", "Play automatically when someone opens the site", "bool", IN.autoplay !== false) + inputFor("intro.title", "Opening title (blank = profile name)", "text", IN.title || "") + inputFor("intro.roleText", "Opening role / tagline (blank = first bio line)", "text", IN.roleText || "") + inputFor("intro.endText", "Closing headline (blank = Let's Connect title)", "text", IN.endText || "") + inputFor("intro.ctaText", "Closing button text (blank = collab button text)", "text", IN.ctaText || "") + '<div class="hint">The intro is an 18-second motion video built live from this site\'s content, so every edit you publish updates the video too. <a href="./?intro=1" target="_blank" rel="noopener">Preview intro on the site ↗</a></div>');
     h += accordion("profile", "Profile", [
       inputFor("profile.name", "Name", "text", P.name), inputFor("profile.handle", "Handle", "text", P.handle),
       inputFor("profile.verified", "Show verified badge", "bool", P.verified !== false),
       inputFor("profile.statusText", "Status text (green dot)", "text", P.statusText), inputFor("profile.sinceText", "Since text", "text", P.sinceText),
-      inputFor("profile.avatarUrl", "Avatar image URL", "text", P.avatarUrl), inputFor("profile.qrUrl", "QR code image URL", "text", P.qrUrl),
+      '<div class="avatar-upload"><img class="avatar-thumb" id="avatarThumb" src="' + esc(P.avatar || P.avatarUrl || "assets/avatar.jpg") + '" alt="Current profile photo"><div class="avatar-upload-side"><button class="btn small" type="button" id="avatarUploadBtn">Upload Profile Photo</button><span class="hint" id="avatarUploadMsg">Pick a photo from your gallery or files. It is cropped square and compressed automatically.</span><input type="file" id="avatarFile" accept="image/*" hidden></div></div>', inputFor("profile.avatarUrl", "Avatar image URL", "text", P.avatarUrl), inputFor("profile.qrUrl", "QR code image URL", "text", P.qrUrl),
       inputFor("profile.dmUrl", "Profile / DM URL", "text", P.dmUrl), inputFor("profile.dmLabel", "DM button label", "text", P.dmLabel)
     ].join(""));
     h += accordion("bio", "Bio Bullets", listEditor("bioBullets"), cnt("bioBullets"));
@@ -314,6 +321,52 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     saveDraft();
     const item = el.closest(".item");
     if (item) { const key = item.dataset.key, i = +item.dataset.i, sc = SCHEMA[key]; const it = data[key][i]; const title = sc.kind === "strings" ? String(it || "(empty)") : String(it[sc.title] || "(untitled)").split("\n")[0]; $(".name", item).textContent = (i + 1) + ". " + title; }
+  });
+
+
+  /* ---------- profile photo upload ---------- */
+  function cropAvatar(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const S = 512, c = document.createElement("canvas"); c.width = S; c.height = S;
+          const ctx = c.getContext("2d");
+          const side = Math.min(img.naturalWidth, img.naturalHeight);
+          const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+          ctx.fillStyle = "#0b0d0e"; ctx.fillRect(0, 0, S, S);
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, S, S);
+          let q = 0.86, out = c.toDataURL("image/jpeg", q);
+          while (out.length > 110000 && q > 0.5) { q -= 0.08; out = c.toDataURL("image/jpeg", q); }
+          URL.revokeObjectURL(url); resolve(out);
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not read that image")); };
+      img.src = url;
+    });
+  }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#avatarUploadBtn")) { const f = $("#avatarFile"); if (f) f.click(); } });
+  document.addEventListener("change", async e => {
+    if (!e.target || e.target.id !== "avatarFile") return;
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    const msg = $("#avatarUploadMsg");
+    if (!/^image\//.test(file.type)) { if (msg) msg.textContent = "Please choose an image file."; e.target.value = ""; return; }
+    try {
+      const durl = await cropAvatar(file);
+      if (!data.profile) data.profile = {};
+      data.profile.avatar = durl; data.profile.avatarUrl = durl;
+      saveDraft();
+      const th = $("#avatarThumb"); if (th) th.src = durl;
+      const inp = document.querySelector('input[data-path="profile.avatarUrl"]'); if (inp) inp.value = durl;
+      const pv = inp && inp.parentElement && inp.parentElement.querySelector(".preview-img"); if (pv) { pv.src = durl; pv.style.display = ""; }
+      if (msg) msg.textContent = "Photo ready (" + Math.round(durl.length * 0.75 / 1024) + " KB). Tap Publish Live to put it on the website.";
+    } catch (err) { if (msg) msg.textContent = err.message || "Upload failed"; }
+    e.target.value = "";
+  });
+  document.addEventListener("input", e => {
+    if (e.target && e.target.dataset && e.target.dataset.path === "profile.avatarUrl" && data.profile) { data.profile.avatar = e.target.value; const th = $("#avatarThumb"); if (th) th.src = e.target.value || "assets/avatar.jpg"; saveDraft(); }
   });
 
   /* ---------- load ---------- */

@@ -1,108 +1,295 @@
 {
-  "sections": {
-    "bio": true,
-    "socialCards": true,
-    "topics": true,
-    "collabsTimeline": true,
-    "githubCalendar": true,
-    "topPosts": true,
-    "projects": true,
-    "collabFormats": true,
-    "analytics": true,
-    "audience": true,
-    "connect": true,
-    "footer": true,
-    "bgDots": true
+  "footer": {
+    "quote": "",
+    "copyright": "2026. All rights reserved",
+    "creditUrl": "https://x.com/devameer0",
+    "creditText": "@devameer0"
+  },
+  "github": {
+    "levels": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000004000004000020000000000000004040000000000000000000000000041",
+    "username": "devameer0",
+    "startDate": "2025-12-21",
+    "contributionsText": "100 contributions in the last year"
   },
   "titles": {
     "topics": "What I Post About",
     "collabs": "Collabs & Partnerships",
-    "topPosts": "Top Posts",
     "projects": "My Projects",
-    "collabFormats": "/collabs",
-    "analytics": "/analytics"
+    "topPosts": "Top Posts",
+    "analytics": "/analytics",
+    "collabFormats": "/collabs"
   },
   "profile": {
     "name": "Devameer",
-    "handle": "@devameer0",
-    "verified": true,
-    "statusText": "Open for paid collabs",
-    "sinceText": "On X since 2019",
-    "avatarUrl": "assets/avatar.jpg",
-    "qrUrl": "assets/qr-x.png",
     "dmUrl": "https://x.com/devameer0",
-    "dmLabel": "DM on X"
+    "qrUrl": "assets/qr-x.png",
+    "handle": "@devameer0",
+    "dmLabel": "DM on X",
+    "verified": true,
+    "avatarUrl": "assets/avatar.jpg",
+    "sinceText": "On X since 2019",
+    "statusText": "Building in AI and TECH"
   },
+  "projects": [
+    {
+      "name": "Freeline",
+      "tags": [
+        "Free AI tools",
+        "Web app",
+        "GitHub Pages"
+      ],
+      "badge": "80 free AI tools",
+      "image": "assets/projects/freeline.webp",
+      "liveUrl": "https://freeline-ai.github.io/",
+      "githubUrl": "https://github.com/freeline-ai/freeline-ai.github.io",
+      "liveLabel": "Live",
+      "description": "A free AI tools finder with 80 tools, sorted by what they make."
+    },
+    {
+      "name": "StackLeak",
+      "tags": [
+        "Website scanner",
+        "Real-time",
+        "Render"
+      ],
+      "badge": "Tech-stack & leak scanner",
+      "image": "assets/projects/stackleak.webp",
+      "liveUrl": "https://screen-walkthrough.onrender.com",
+      "githubUrl": "https://github.com/devameer0/screen-walkthrough-web",
+      "liveLabel": "Live",
+      "description": "A real-time website tech-stack and leak scanner."
+    },
+    {
+      "name": "X Reputation",
+      "tags": [
+        "X accounts",
+        "Reputation score",
+        "GitHub Pages"
+      ],
+      "badge": "Account reputation report",
+      "image": "assets/projects/xreputation.webp",
+      "liveUrl": "https://devameer0.github.io/x-reputation/",
+      "githubUrl": "https://github.com/devameer0/x-reputation",
+      "liveLabel": "Live",
+      "description": "Type an X username and get a reputation report with score, trend and follower quality."
+    }
+  ],
+  "sections": {
+    "bio": true,
+    "bgDots": true,
+    "footer": true,
+    "topics": true,
+    "connect": true,
+    "audience": true,
+    "projects": true,
+    "topPosts": true,
+    "analytics": true,
+    "socialCards": true,
+    "collabFormats": true,
+    "githubCalendar": true,
+    "collabsTimeline": true
+  },
+  "topPosts": [
+    {
+      "id": "2131633529704362298",
+      "url": "https://x.com/devameer0/status/2131633529704362298",
+      "date": "Dec 12",
+      "text": "free uncensored ai tools\n\n1. shannon ai\n2. piwi ai\n3. ponki\n\nsave this and thank me later",
+      "likes": 1055,
+      "views": 144129,
+      "pinned": true,
+      "replies": 78,
+      "reposts": 124,
+      "bookmarks": 1543
+    },
+    {
+      "id": "2128353541316075949",
+      "url": "https://x.com/devameer0/status/2128353541316075949",
+      "date": "Dec 3",
+      "text": "10 UNCENSORED AI MODELS YOU CAN ACCESS VIA API\nNo local setup needed. Some are free.\n\nCompare API providers, pricing, and find the cheapest option. save this rn. you will need it",
+      "likes": 1190,
+      "views": 107576,
+      "pinned": false,
+      "replies": 87,
+      "reposts": 206,
+      "bookmarks": 1340
+    },
+    {
+      "id": "2129546394956693620",
+      "url": "https://x.com/devameer0/status/2129546394956693620",
+      "date": "Dec 6",
+      "text": "FREE ACCESS TO MULTIPLE POWERFUL AI MODELS\nInfinall AI gives you access to:\n- Claude Opus 5.5\n- Claude Sonnet 5.5\n- Fable 5.2\n- GPT-6.2 Astra\n- GPT-6.2 Sol\nUnlimited usage shown on the free plan thank me later!",
+      "likes": 418,
+      "views": 32481,
+      "pinned": false,
+      "replies": 61,
+      "reposts": 39,
+      "bookmarks": 367
+    },
+    {
+      "id": "2130906898866098339",
+      "url": "https://x.com/devameer0/status/2130906898866098339",
+      "date": "Dec 10",
+      "text": "uncensored AI with 300+ models is crazy\n\nsave this for later",
+      "likes": 238,
+      "views": 27508,
+      "pinned": false,
+      "replies": 70,
+      "reposts": 26,
+      "bookmarks": 208
+    },
+    {
+      "id": "2128025364098162814",
+      "url": "https://x.com/devameer0/status/2128025364098162814",
+      "date": "Dec 2",
+      "text": "fu*cking free ai video generator with sound\n\nno account. no watermark. save it",
+      "likes": 210,
+      "views": 17711,
+      "pinned": false,
+      "replies": 66,
+      "reposts": 20,
+      "bookmarks": 159
+    },
+    {
+      "id": "2133453884248948786",
+      "url": "https://x.com/devameer0/status/2133453884248948786",
+      "date": "Dec 17",
+      "text": "3 FREE UNCENSORED AI CHAT TOOLS\n\nNo email, No login,\nJust open and start chatting\nSave it rn",
+      "likes": 194,
+      "views": 15779,
+      "pinned": false,
+      "replies": 71,
+      "reposts": 24,
+      "bookmarks": 138
+    }
+  ],
   "bioBullets": [
     "Hi, I am an **AI & Tech Creator** and **Developer**",
     "I post **free AI tools**, new model releases and hands-on tech finds on X, where **10,786** people follow along.",
-    "I also **build** the tools I talk about, and I've done paid partnerships with **Google Labs** and **MotionSites**."
-  ],
-  "socialCards": [
-    {
-      "platform": "x",
-      "title": "Devameer",
-      "subtitle": "@devameer0",
-      "buttonText": "Follow",
-      "url": "https://x.com/devameer0",
-      "verified": true
-    },
-    {
-      "platform": "telegram",
-      "title": "Telegram",
-      "subtitle": "t.me/devameer0",
-      "buttonText": "Message",
-      "url": "https://t.me/devameer0"
-    }
-  ],
-  "actionLinks": [
-    {
-      "label": "Telegram",
-      "icon": "telegram",
-      "url": "https://t.me/devameer0"
-    },
-    {
-      "label": "Unfair",
-      "icon": "star",
-      "url": "https://unfair.so/@devameer0"
-    },
-    {
-      "label": "Phones Tech TV",
-      "icon": "youtube",
-      "url": "https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA"
-    },
-    {
-      "label": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/devameer0"
-    }
+    "I also **build** the tools I talk about"
   ],
   "topicsRow1": [
     "Free AI tools",
     "AI models & releases",
     "AI video & image tools",
     "Coding agents & APIs",
-    "Design resources",
-    "Creator campaigns"
+    "Design resources"
   ],
   "topicsRow2": [
     "Sponsored X Posts",
     "Product Walkthroughs",
     "AI Tool Launch Threads",
-    "Creator Campaigns",
-    "Web Tools",
-    "Android Apps",
-    "YouTube Shorts"
+    "Web Tools"
   ],
+  "actionLinks": [
+    {
+      "url": "https://t.me/devameer0",
+      "icon": "telegram",
+      "label": "Telegram"
+    },
+    {
+      "url": "https://unfair.so/@devameer0",
+      "icon": "star",
+      "label": "Unfair"
+    },
+    {
+      "url": "https://x.com/devameer0",
+      "icon": "x",
+      "label": "X"
+    },
+    {
+      "url": "https://github.com/devameer0",
+      "icon": "github",
+      "label": "GitHub"
+    },
+    {
+      "url": "devameerx.com@gmail.com",
+      "icon": "email",
+      "label": "Email"
+    }
+  ],
+  "collabIntro": "Want to work together? These are the collaboration formats brands and projects can book with me.",
+  "socialCards": [
+    {
+      "url": "https://x.com/devameer0",
+      "title": "Devameer",
+      "platform": "x",
+      "subtitle": "@devameer0",
+      "verified": true,
+      "buttonText": "Follow"
+    },
+    {
+      "url": "https://t.me/devameer0",
+      "title": "Telegram",
+      "platform": "telegram",
+      "subtitle": "t.me/devameer0",
+      "buttonText": "Message"
+    }
+  ],
+  "audienceAges": [
+    {
+      "label": "25–34",
+      "percent": 48
+    },
+    {
+      "label": "18–24",
+      "percent": 27.6
+    },
+    {
+      "label": "35–44",
+      "percent": 14.3
+    },
+    {
+      "label": "45–54",
+      "percent": 4.1
+    },
+    {
+      "label": "13–17",
+      "percent": 2
+    },
+    {
+      "label": "55+",
+      "percent": 4
+    }
+  ],
+  "collabCtaUrl": "https://x.com/devameer0",
+  "connectLinks": [
+    {
+      "url": "https://x.com/devameer0",
+      "icon": "x",
+      "label": "Twitter"
+    },
+    {
+      "url": "https://t.me/devameer0",
+      "icon": "telegram",
+      "label": "Telegram"
+    },
+    {
+      "url": "https://unfair.so/@devameer0",
+      "icon": "star",
+      "label": "Unfair"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA",
+      "icon": "youtube",
+      "label": "YouTube"
+    },
+    {
+      "url": "https://github.com/devameer0",
+      "icon": "github",
+      "label": "GitHub"
+    }
+  ],
+  "connectTitle": "Let's Connect",
   "partnerships": [
     {
+      "url": "https://x.com/devameer0",
+      "logo": "assets/avatar.jpg",
       "name": "@devameer0 on X",
       "role": "AI & Tech Creator · Developer",
       "badge": "Active",
-      "period": "2019 - Now",
-      "url": "https://x.com/devameer0",
-      "logo": "assets/avatar.jpg",
       "active": true,
+      "period": "2019 - Now",
       "details": [
         "281,747 posts on X, sharing free AI tools, model news and tech finds",
         "10,786 followers, with a top December post at 144,129 views",
@@ -110,171 +297,31 @@
       ]
     },
     {
-      "name": "Google Labs · Pillowfort",
-      "role": "Paid partnership",
-      "badge": "Paid",
-      "period": "Listed on unfair.so",
       "url": "",
       "logo": "",
-      "active": false,
-      "details": [
-        "Past paid partnership listed on my unfair.so creator page"
-      ]
-    },
-    {
       "name": "MotionSites",
       "role": "Paid partnership",
       "badge": "Paid",
+      "active": false,
       "period": "Listed on unfair.so",
+      "details": [
+        "Past paid partnership listed on my unfair.so creator page"
+      ]
+    },
+    {
       "url": "",
       "logo": "",
+      "name": "Google Labs · Pillowfort",
+      "role": "Paid partnership",
+      "badge": "Paid",
       "active": false,
+      "period": "Listed on unfair.so",
       "details": [
         "Past paid partnership listed on my unfair.so creator page"
       ]
     }
   ],
-  "github": {
-    "username": "devameer0",
-    "contributionsText": "100 contributions in the last year",
-    "startDate": "2025-12-21",
-    "levels": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000004000004000020000000000000004040000000000000000000000000041"
-  },
-  "topPosts": [
-    {
-      "id": "2131633529704362298",
-      "date": "Dec 12",
-      "text": "free uncensored ai tools\n\n1. shannon ai\n2. piwi ai\n3. ponki\n\nsave this and thank me later",
-      "views": 144129,
-      "likes": 1055,
-      "reposts": 124,
-      "bookmarks": 1543,
-      "replies": 78,
-      "url": "https://x.com/devameer0/status/2131633529704362298",
-      "pinned": true
-    },
-    {
-      "id": "2128353541316075949",
-      "date": "Dec 3",
-      "text": "10 UNCENSORED AI MODELS YOU CAN ACCESS VIA API\nNo local setup needed. Some are free.\n\nCompare API providers, pricing, and find the cheapest option. save this rn. you will need it",
-      "views": 107576,
-      "likes": 1190,
-      "reposts": 206,
-      "bookmarks": 1340,
-      "replies": 87,
-      "url": "https://x.com/devameer0/status/2128353541316075949",
-      "pinned": false
-    },
-    {
-      "id": "2129546394956693620",
-      "date": "Dec 6",
-      "text": "FREE ACCESS TO MULTIPLE POWERFUL AI MODELS\nInfinall AI gives you access to:\n- Claude Opus 5.5\n- Claude Sonnet 5.5\n- Fable 5.2\n- GPT-6.2 Astra\n- GPT-6.2 Sol\nUnlimited usage shown on the free plan thank me later!",
-      "views": 32481,
-      "likes": 418,
-      "reposts": 39,
-      "bookmarks": 367,
-      "replies": 61,
-      "url": "https://x.com/devameer0/status/2129546394956693620",
-      "pinned": false
-    },
-    {
-      "id": "2130906898866098339",
-      "date": "Dec 10",
-      "text": "uncensored AI with 300+ models is crazy\n\nsave this for later",
-      "views": 27508,
-      "likes": 238,
-      "reposts": 26,
-      "bookmarks": 208,
-      "replies": 70,
-      "url": "https://x.com/devameer0/status/2130906898866098339",
-      "pinned": false
-    },
-    {
-      "id": "2128025364098162814",
-      "date": "Dec 2",
-      "text": "fu*cking free ai video generator with sound\n\nno account. no watermark. save it",
-      "views": 17711,
-      "likes": 210,
-      "reposts": 20,
-      "bookmarks": 159,
-      "replies": 66,
-      "url": "https://x.com/devameer0/status/2128025364098162814",
-      "pinned": false
-    },
-    {
-      "id": "2133453884248948786",
-      "date": "Dec 17",
-      "text": "3 FREE UNCENSORED AI CHAT TOOLS\n\nNo email, No login,\nJust open and start chatting\nSave it rn",
-      "views": 15779,
-      "likes": 194,
-      "reposts": 24,
-      "bookmarks": 138,
-      "replies": 71,
-      "url": "https://x.com/devameer0/status/2133453884248948786",
-      "pinned": false
-    }
-  ],
-  "projects": [
-    {
-      "name": "Freeline",
-      "description": "A free AI tools finder with 80 tools, sorted by what they make.",
-      "image": "assets/projects/freeline.webp",
-      "badge": "80 free AI tools",
-      "liveUrl": "https://freeline-ai.github.io/",
-      "liveLabel": "Live",
-      "githubUrl": "https://github.com/freeline-ai/freeline-ai.github.io",
-      "tags": [
-        "Free AI tools",
-        "Web app",
-        "GitHub Pages"
-      ]
-    },
-    {
-      "name": "StackLeak",
-      "description": "A real-time website tech-stack and leak scanner.",
-      "image": "assets/projects/stackleak.webp",
-      "badge": "Tech-stack & leak scanner",
-      "liveUrl": "https://screen-walkthrough.onrender.com",
-      "liveLabel": "Live",
-      "githubUrl": "https://github.com/devameer0/screen-walkthrough-web",
-      "tags": [
-        "Website scanner",
-        "Real-time",
-        "Render"
-      ]
-    },
-    {
-      "name": "VoiceForce",
-      "description": "A hands-free Android voice controller that works in English and Hausa.",
-      "image": "assets/projects/voiceforce.webp",
-      "badge": "Android · v1.0.0 APK",
-      "liveUrl": "https://github.com/devameer0/voiceforce-android/releases/tag/v1.0.0",
-      "liveLabel": "APK",
-      "githubUrl": "https://github.com/devameer0/voiceforce-android",
-      "tags": [
-        "Android",
-        "Voice control",
-        "English & Hausa"
-      ]
-    },
-    {
-      "name": "X Reputation",
-      "description": "Type an X username and get a reputation report with score, trend and follower quality.",
-      "image": "assets/projects/xreputation.webp",
-      "badge": "Account reputation report",
-      "liveUrl": "https://devameer0.github.io/x-reputation/",
-      "liveLabel": "Live",
-      "githubUrl": "https://github.com/devameer0/x-reputation",
-      "tags": [
-        "X accounts",
-        "Reputation score",
-        "GitHub Pages"
-      ]
-    }
-  ],
-  "projectsMoreText": "More on GitHub",
-  "projectsMoreUrl": "https://github.com/devameer0",
-  "collabIntro": "Want to work together? These are the collaboration formats brands and projects can book with me.",
+  "collabCtaText": "Ask for rates on X",
   "collabFormats": [
     {
       "title": "Sponsored X Posts",
@@ -293,8 +340,6 @@
       "description": "Longer pushes across several posts, quotes or reposts for launches, campaigns and community growth."
     }
   ],
-  "collabCtaText": "Ask for rates on X",
-  "collabCtaUrl": "https://x.com/devameer0",
   "analyticsStats": [
     {
       "label": "X Followers",
@@ -327,6 +372,8 @@
       "sublabel": "unfair.so creator page"
     }
   ],
+  "projectsMoreUrl": "https://github.com/devameer0",
+  "projectsMoreText": "More on GitHub",
   "audienceCountries": [
     {
       "name": "Nigeria",
@@ -353,65 +400,5 @@
       "percent": 24
     }
   ],
-  "audienceAges": [
-    {
-      "label": "25–34",
-      "percent": 48
-    },
-    {
-      "label": "18–24",
-      "percent": 27.6
-    },
-    {
-      "label": "35–44",
-      "percent": 14.3
-    },
-    {
-      "label": "45–54",
-      "percent": 4.1
-    },
-    {
-      "label": "13–17",
-      "percent": 2
-    },
-    {
-      "label": "55+",
-      "percent": 4
-    }
-  ],
-  "connectTitle": "Let's Connect",
-  "connectDescription": "DM me on X or Telegram with your project and timeline",
-  "connectLinks": [
-    {
-      "label": "Twitter",
-      "icon": "x",
-      "url": "https://x.com/devameer0"
-    },
-    {
-      "label": "Telegram",
-      "icon": "telegram",
-      "url": "https://t.me/devameer0"
-    },
-    {
-      "label": "Unfair",
-      "icon": "star",
-      "url": "https://unfair.so/@devameer0"
-    },
-    {
-      "label": "YouTube",
-      "icon": "youtube",
-      "url": "https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA"
-    },
-    {
-      "label": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/devameer0"
-    }
-  ],
-  "footer": {
-    "quote": "\"Save this and thank me later.\"",
-    "creditText": "@devameer0",
-    "creditUrl": "https://x.com/devameer0",
-    "copyright": "2026. All rights reserved"
-  }
+  "connectDescription": "DM me on X or Telegram with your project and timeline"
 }

@@ -8,7 +8,7 @@
     const t = setTimeout(() => { if (ctl) ctl.abort(); }, ms);
     return fetch(url, Object.assign({}, opts, ctl ? { signal: ctl.signal } : {})).finally(() => clearTimeout(t));
   };
-  let REMOTE_VISITS = null;
+  let REMOTE_VISITS = null, REMOTE_UPDATED = null, REMOTE_ACTIVE = null;
   async function loadData() {
     const preview = new URLSearchParams(location.search).get("preview") === "1";
     if (preview) {
@@ -20,6 +20,7 @@
       if (res.ok) {
         const j = await res.json();
         if (j && j.visits) REMOTE_VISITS = j.visits;
+        if (j) { REMOTE_UPDATED = j.updated_at || null; if (typeof j.active_viewers === 'number') REMOTE_ACTIVE = j.active_viewers; }
         if (j && j.data && typeof j.data === "object" && !Array.isArray(j.data) && j.data.profile) return j.data;
       }
     } catch (e) {}
@@ -29,11 +30,11 @@
     } catch (e) {}
     return JSON.parse(JSON.stringify(FALLBACK_DATA));
   }
-  const DATA = await loadData();
+  let DATA = await loadData();
   const arr = v => Array.isArray(v) ? v : [];
-  const sectionFlags = Object.assign({}, FALLBACK_DATA.sections, DATA.sections || {});
-  const profile = Object.assign({}, FALLBACK_DATA.profile, DATA.profile || {});
-  const titles = Object.assign({}, FALLBACK_DATA.titles, DATA.titles || {});
+  let sectionFlags = Object.assign({}, FALLBACK_DATA.sections, DATA.sections || {});
+  let profile = Object.assign({}, FALLBACK_DATA.profile, DATA.profile || {}); if (DATA.profile && DATA.profile.avatar) profile.avatarUrl = DATA.profile.avatar;
+  let titles = Object.assign({}, FALLBACK_DATA.titles, DATA.titles || {});
   if (DATA.__preview) {
     const bar = document.createElement("div");
     bar.className = "preview-banner";
@@ -47,29 +48,29 @@
   const pad = n => String(n).padStart(2, "0");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  const TOP = arr(DATA.topPosts).map(p => ({
+  let TOP = arr(DATA.topPosts).map(p => ({
     id: p.id || "", date: p.date || "", text: String(p.text || ""), views: +p.views || 0, likes: +p.likes || 0,
     rp: +(p.reposts != null ? p.reposts : p.rp) || 0, bm: +(p.bookmarks != null ? p.bookmarks : p.bm) || 0, re: +(p.replies != null ? p.replies : p.re) || 0,
     pinned: !!p.pinned, url: p.url || ""
   }));
   TOP.forEach(p => { p.eng = p.likes + p.rp + p.bm + p.re; });
 
-  const COUNTRIES = arr(DATA.audienceCountries).map(c => [c.name, +c.percent || 0]);
-  const AGES = arr(DATA.audienceAges).map(c => [c.label, +c.percent || 0]);
+  let COUNTRIES = arr(DATA.audienceCountries).map(c => [c.name, +c.percent || 0]);
+  let AGES = arr(DATA.audienceAges).map(c => [c.label, +c.percent || 0]);
 
-  const PROJECTS = arr(DATA.projects).map(p => ({ name: p.name || "", img: p.image || "", badge: p.badge || "", desc: p.description || "",
+  let PROJECTS = arr(DATA.projects).map(p => ({ name: p.name || "", img: p.image || "", badge: p.badge || "", desc: p.description || "",
     live: p.liveUrl || "", liveLabel: p.liveLabel || "Live", gh: p.githubUrl || "", tags: arr(p.tags) }));
 
-  const FORMATS = arr(DATA.collabFormats).map((f, i) => [String(i + 1).padStart(2, "0"), f.title || "", f.description || ""]);
+  let FORMATS = arr(DATA.collabFormats).map((f, i) => [String(i + 1).padStart(2, "0"), f.title || "", f.description || ""]);
 
   const PALETTE = ["#22c55e", "#60a5fa", "#f472b6", "#f59e0b", "#a78bfa", "#2dd4bf"];
-  const TOPICS_A = arr(DATA.topicsRow1).map((t, i) => [typeof t === "string" ? t : (t.name || ""), PALETTE[i % PALETTE.length]]);
-  const TOPICS_B = arr(DATA.topicsRow2).map(t => [typeof t === "string" ? t : (t.name || ""), "#e5e5e5"]);
+  let TOPICS_A = arr(DATA.topicsRow1).map((t, i) => [typeof t === "string" ? t : (t.name || ""), PALETTE[i % PALETTE.length]]);
+  let TOPICS_B = arr(DATA.topicsRow2).map(t => [typeof t === "string" ? t : (t.name || ""), "#e5e5e5"]);
 
-  const GH = Object.assign({}, FALLBACK_DATA.github, DATA.github || {});
-  const GH_LEVELS = String(GH.levels || "");
-  const GH_START = GH.startDate || "2025-12-21";
-  const GH_TEXT = GH.contributionsText || "";
+  let GH = Object.assign({}, FALLBACK_DATA.github, DATA.github || {});
+  let GH_LEVELS = String(GH.levels || "");
+  let GH_START = GH.startDate || "2025-12-21";
+  let GH_TEXT = GH.contributionsText || "";
 
 
   /* ===== render static content from DATA ===== */
@@ -96,7 +97,7 @@
   const setText = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
   const hide = (sel, hidden) => { const el = $(sel); if (el) el.style.display = hidden ? "none" : ""; };
 
-  (function applyStatic() {
+  function applyStatic() {
     // profile
     const nameEl = $(".hero-section-profile-name");
     if (nameEl) {
@@ -215,16 +216,23 @@
     hide(".footer", sectionFlags.footer === false);
     hide("#bg-dots", sectionFlags.bgDots === false);
     // nav links pointing at hidden sections
-    $$(".navbar-link").forEach(a => { const t = document.getElementById(a.dataset.nav); if (t && t.style.display === "none") a.style.display = "none"; });
-  })();
+    $$(".navbar-link").forEach(a => { const t = document.getElementById(a.dataset.nav); a.style.display = (t && t.style.display === "none") ? "none" : ""; });
+  }
+  applyStatic();
 
-  /* clock (visitor's local time, like the reference) */
+  /* clock: live Lagos time (WAT, UTC+1) */
+  const lagosFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  function lagosTime() {
+    const parts = lagosFmt.formatToParts(new Date());
+    const g = t => (parts.find(x => x.type === t) || {}).value || "00";
+    return { h24: +g("hour") % 24, m: g("minute"), s: g("second") };
+  }
   function tickClock() {
-    const d = new Date();
-    let h = d.getHours(); const ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
-    $("#clockTime").textContent = pad(h) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
-    $("#clockAmpm").textContent = ampm;
-    $("#footerClock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    const t = lagosTime();
+    const ampm = t.h24 >= 12 ? "PM" : "AM"; const h = t.h24 % 12 || 12;
+    const ct = $("#clockTime"); if (ct) ct.textContent = pad(h) + ":" + t.m + ":" + t.s;
+    const ca = $("#clockAmpm"); if (ca) ca.textContent = ampm + " WAT";
+    const fc = $("#footerClock"); if (fc) fc.innerHTML = '<span class="live-dot-inline"></span>Online from Lagos · ' + pad(t.h24) + ":" + t.m + ":" + t.s + " WAT";
   }
   tickClock(); setInterval(tickClock, 1000);
 
@@ -246,7 +254,8 @@
 
   /* copy handle */
   const toast = $("#toast"); let toastT;
-  $("#copyHandle").addEventListener("click", async () => {
+  document.addEventListener("click", async e => {
+    if (!e.target.closest || !e.target.closest("#copyHandle")) return;
     try { await navigator.clipboard.writeText(profile.handle || ""); }
     catch { const ta = document.createElement("textarea"); ta.value = profile.handle || ""; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
     toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 1600);
@@ -262,15 +271,16 @@
   fillMarquee("#mq2", TOPICS_B, true);
 
   /* timeline expand */
-  $$(".exp-expand-btn").forEach(btn => btn.addEventListener("click", () => {
+  document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest(".exp-expand-btn"); if (!btn) return;
     const card = btn.closest(".exp-card"), det = $(".exp-details", card), open = !det.classList.contains("expanded");
     det.classList.toggle("expanded", open);
     $(".exp-expand-icon", btn).classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
-  }));
+  });
 
   /* contribution calendar */
-  (function calendar() {
+  function calendar() {
     const start = new Date(GH_START + "T00:00:00Z");
     const cell = 12, gap = 3, step = cell + gap, top = 18, left = 0;
     const colors = ["#383838", "#606060", "#8c8c8c", "#bababa", "#ebebeb"];
@@ -291,15 +301,16 @@
     const legend = colors.map(c => '<i style="background:' + c + '"></i>').join("");
     $("#calendar").innerHTML = '<div class="cal"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="GitHub contributions in the last year">' + months + rects + '</svg>' +
       '<div class="cal-footer"><div>' + esc(GH_TEXT) + '</div><div class="cal-legend"><span class="lbl">Less</span>' + legend + '<span class="lbl">More</span></div></div></div>';
-  })();
+    if (window.__ghLiveNode) $("#calendar").appendChild(window.__ghLiveNode);
+  }
+  calendar();
 
   /* top posts */
   const X_LOGO = '<svg class="tweet-x" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z"/></svg>';
   const VB = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#1d9bf0"/><path d="m8.2 12.2 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const rankByViews = TOP.slice().sort((a, b) => b.views - a.views);
   const GH_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 9c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1 .6 2.4.6 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>';
   const LINK_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-  let animatePosts = false;
+  let animatePosts = false, currentSort = "views";
   function renderPosts(sort) {
     const list = TOP.slice().sort((a, b) => sort === "bm" ? b.bm - a.bm : sort === "eng" ? b.eng - a.eng : b.views - a.views);
     $("#postList").innerHTML = list.map((p, i) => {
@@ -324,22 +335,28 @@
   renderPosts("views");
   $$(".sort-tab").forEach(t => t.addEventListener("click", () => {
     $$(".sort-tab").forEach(x => { x.classList.toggle("active", x === t); x.setAttribute("aria-selected", String(x === t)); });
-    animatePosts = !reduce;
+    animatePosts = !reduce; currentSort = t.dataset.sort;
     renderPosts(t.dataset.sort);
   }));
 
   /* projects */
+  function renderProjects() {
   $("#projectList").innerHTML = PROJECTS.map(p =>
     '<article class="project-card">' +
-      '<a class="banner" href="' + esc(p.live || p.gh || "#") + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(p.name) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" width="1200" height="680">' : '<span class="banner-empty">' + esc(p.name) + '</span>') + (p.badge ? '<div class="stats-badge"><span class="stats-text">' + esc(p.badge) + '</span></div>' : '') + '</a>' +
+      '<a class="banner" href="' + esc(p.live || p.gh || "#") + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(p.name) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" width="1200" height="680">' : '<span class="banner-empty">' + esc(p.name) + '</span>') + (p.badge ? '<div class="stats-badge"><span class="stats-text">' + esc(p.badge) + '</span></div>' : '') + (p.live ? '<div class="proj-live"><i></i>LIVE</div>' : '') + '</a>' +
       '<div class="project-details"><div class="project-header-row"><div class="project-name">' + esc(p.name) + '</div>' +
       '<div class="project-link-icons">' + (p.live ? '<a class="project-pill" href="' + esc(p.live) + '" target="_blank" rel="noopener noreferrer">' + LINK_ICON + esc(p.liveLabel) + '</a>' : '') + (p.gh ? '<a class="project-pill" href="' + esc(p.gh) + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + 'GitHub</a>' : '') + '</div></div>' +
       '<div class="project-desc">' + esc(p.desc) + '</div>' +
       '<span class="project-tech-label">Highlights:</span><div class="project-tech">' + p.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</div></div>' +
     '</article>').join("");
+  }
+  renderProjects();
 
   /* collab formats */
+  function renderFormats() {
   $("#formatList").innerHTML = FORMATS.map(([n, t, d]) => '<div class="format"><div class="format-top"><span class="format-num">' + n + '</span><h3>' + esc(t) + '</h3></div><p>' + esc(d) + '</p></div>').join("");
+  }
+  renderFormats();
 
   /* audience bars */
   function bars(sel, rows) {
@@ -365,7 +382,7 @@
 
   /* analytics chart: top 6 December posts by date */
   const chartEl = $("#chart");
-  const byDate = TOP.slice().sort((a, b) => (+a.date.split(" ")[1]) - (+b.date.split(" ")[1]));
+  let byDate = TOP.slice().sort((a, b) => (+a.date.split(" ")[1]) - (+b.date.split(" ")[1]));
   let metric = "views", progress = reduce ? 1 : 0;
   const METRICS = { views: { label: "Views", color: "#14b8a6" }, eng: { label: "Engagement", color: "#f43f5e" }, bm: { label: "Bookmarks", color: "#f43f5e" } };
   function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 4 ? 4 : n <= 5 ? 5 : n <= 8 ? 8 : 10; return m * p; }
@@ -440,7 +457,7 @@
     const box = document.createElement("div");
     box.className = "live-visits"; box.id = "liveVisits";
     box.innerHTML = '<div class="live-visits-head"><span class="live-badge"><i></i>LIVE</span><span class="live-visits-title">Website traffic</span></div>' +
-      '<div class="live-visits-grid"><div class="live-visit"><span class="live-visit-value" id="liveVisitors">–</span><span class="live-visit-label">Live Visitors</span></div>' +
+      '<div class="live-visits-grid three"><div class="live-visit"><span class="live-visit-value" id="liveNow">–</span><span class="live-visit-label">Viewing Now</span></div><div class="live-visit"><span class="live-visit-value" id="liveVisitors">–</span><span class="live-visit-label">Live Visitors</span></div>' +
       '<div class="live-visit"><span class="live-visit-value" id="liveViews">–</span><span class="live-visit-label">Live Page Views</span></div></div>';
     stats.parentNode.insertBefore(box, stats);
     const fmt = n => Number(n || 0).toLocaleString("en-US");
@@ -458,7 +475,7 @@
     const cal = $("#calendar"); if (!cal || sectionFlags.githubCalendar === false) return;
     const user = encodeURIComponent((DATA.github && DATA.github.username) || "devameer0");
     const line = document.createElement("div");
-    line.className = "gh-live"; line.id = "ghLive";
+    line.className = "gh-live"; line.id = "ghLive"; window.__ghLiveNode = line;
     line.innerHTML = '<span class="live-badge"><i></i>LIVE</span><span class="gh-live-text" id="ghLiveText">Checking GitHub…</span>';
     cal.appendChild(line);
     const ago = iso => {
@@ -469,12 +486,15 @@
     };
     Promise.all([
       fetch("https://api.github.com/users/" + user, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch("https://api.github.com/users/" + user + "/events/public?per_page=10", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([u, ev]) => {
+      fetch("https://api.github.com/users/" + user + "/repos?per_page=100", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("https://api.github.com/users/" + user + "/events/public?per_page=30", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([u, repos, ev]) => {
       const parts = [];
       if (u && typeof u.public_repos === "number") parts.push(u.public_repos + " public repos");
-      if (Array.isArray(ev) && ev.length) {
-        const e = ev[0];
+      if (Array.isArray(repos)) { const stars = repos.filter(r => !/bioscan/i.test(r.name || "")).reduce((a, r) => a + (+r.stargazers_count || 0), 0); parts.push(stars + (stars === 1 ? " star" : " stars")); }
+      const clean = Array.isArray(ev) ? ev.filter(x => !/bioscan/i.test((x.repo && x.repo.name) || "")) : [];
+      if (clean.length) {
+        const e = clean[0];
         parts.push("latest activity " + ago(e.created_at) + (e.repo && e.repo.name ? " · " + e.repo.name : ""));
       }
       $("#ghLiveText").textContent = parts.length ? parts.join(" · ") : "GitHub live data unavailable right now";
@@ -611,7 +631,7 @@
 
   /* ===== v3: calendar wave ripple on hover/tap ===== */
   (function calWave() {
-    const cal = $(".cal svg"); if (!cal || reduce) return;
+    const cal = $("#calendar"); if (!cal || reduce) return;
     const ripple = target => {
       const rects = $$("rect[data-date]", cal);
       const cx = +target.getAttribute("x"), cy = +target.getAttribute("y");
@@ -627,11 +647,361 @@
   })();
 
   /* ===== v3: tap toggles colour on project screenshots (touch devices) ===== */
-  $$("#projectList .project-card").forEach(card => {
-    const banner = $(".banner", card);
-    if (!banner) return;
-    banner.addEventListener("click", e => {
-      if (matchMedia("(hover: none)").matches && !card.classList.contains("tapped")) { e.preventDefault(); card.classList.add("tapped"); }
-    });
+  document.addEventListener("click", e => {
+    const banner = e.target.closest && e.target.closest("#projectList .project-card .banner"); if (!banner) return;
+    const card = banner.closest(".project-card");
+    if (matchMedia("(hover: none)").matches && !card.classList.contains("tapped")) { e.preventDefault(); card.classList.add("tapped"); }
   });
+
+  /* ===== v5: live everywhere — presence heartbeat, polling, live re-render on publish ===== */
+  const fmtN = n => Number(n || 0).toLocaleString("en-US");
+  function tickNumber(el, value) {
+    if (!el || value == null || isNaN(+value)) return;
+    const target = +value, prev = +String(el.dataset.v == null ? "" : el.dataset.v);
+    el.dataset.v = String(target);
+    if (el.dataset.v === String(prev) && el.textContent === fmtN(target)) return;
+    if (isNaN(prev) || reduce) { el.textContent = fmtN(target); }
+    else {
+      const t0 = performance.now(), dur = 700;
+      const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(prev + (target - prev) * e)); if (p < 1 && el.dataset.v === String(target)) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    if (!isNaN(prev) && prev !== target) { el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+  }
+
+  // hero live row: viewing now + last synced
+  (function heroLive() {
+    const row = $(".hero-section-profile-meta-row"); if (!row) return;
+    const box = document.createElement("div");
+    box.className = "hero-live-row"; box.id = "heroLive";
+    box.innerHTML = '<span class="live-pill" id="heroViewing"><i></i><span id="heroViewingText">Live</span></span>' +
+      '<span class="sync-pill" id="heroSync"><i></i><span id="heroSyncText">Connecting…</span></span>';
+    row.parentNode.insertBefore(box, row.nextSibling);
+  })();
+
+  // subtle live markers on section titles
+  (function sectionLive() {
+    const add = (sel, text) => { const h = $(sel); if (!h || $(".sec-live", h)) return; const m = document.createElement("span"); m.className = "sec-live"; m.innerHTML = "<i></i>" + text; h.appendChild(m); };
+    add("#topics .card-title", "LIVE");
+    add("#collabs .card-title", "LIVE");
+    add("#posts .card-title", "LIVE");
+    add("#projects .card-title", "LIVE");
+    add("#formats .card-title", "LIVE");
+    add("#analytics .card-title", "LIVE");
+    add("#connect .card-title", "LIVE");
+  })();
+
+  let sessionId = "";
+  try { sessionId = sessionStorage.getItem("devameer_portfolio_session") || ""; } catch (e) {}
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(sessionId)) {
+    sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+    try { sessionStorage.setItem("devameer_portfolio_session", sessionId); } catch (e) {}
+  }
+  let lastSync = Date.now(), currentUpdated = REMOTE_UPDATED;
+  function showCounts(active, visits) {
+    if (active != null) {
+      tickNumber($("#liveNow"), active);
+      const hv = $("#heroViewingText"); if (hv) hv.textContent = fmtN(active) + " viewing now";
+    }
+    if (visits) { tickNumber($("#liveVisitors"), visits.unique_visitors); tickNumber($("#liveViews"), visits.total_views); }
+  }
+  showCounts(REMOTE_ACTIVE, REMOTE_VISITS);
+  function syncLabel() {
+    const el = $("#heroSyncText"); if (!el) return;
+    const s = Math.max(0, Math.round((Date.now() - lastSync) / 1000));
+    el.textContent = s < 2 ? "Synced just now" : "Synced " + s + "s ago";
+  }
+  setInterval(syncLabel, 1000); syncLabel();
+
+  function rederive() {
+    sectionFlags = Object.assign({}, FALLBACK_DATA.sections, DATA.sections || {});
+    profile = Object.assign({}, FALLBACK_DATA.profile, DATA.profile || {}); if (DATA.profile && DATA.profile.avatar) profile.avatarUrl = DATA.profile.avatar;
+    titles = Object.assign({}, FALLBACK_DATA.titles, DATA.titles || {});
+    TOP = arr(DATA.topPosts).map(p => ({
+      id: p.id || "", date: p.date || "", text: String(p.text || ""), views: +p.views || 0, likes: +p.likes || 0,
+      rp: +(p.reposts != null ? p.reposts : p.rp) || 0, bm: +(p.bookmarks != null ? p.bookmarks : p.bm) || 0, re: +(p.replies != null ? p.replies : p.re) || 0,
+      pinned: !!p.pinned, url: p.url || ""
+    }));
+    TOP.forEach(p => { p.eng = p.likes + p.rp + p.bm + p.re; });
+    COUNTRIES = arr(DATA.audienceCountries).map(c => [c.name, +c.percent || 0]);
+    AGES = arr(DATA.audienceAges).map(c => [c.label, +c.percent || 0]);
+    PROJECTS = arr(DATA.projects).map(p => ({ name: p.name || "", img: p.image || "", badge: p.badge || "", desc: p.description || "",
+      live: p.liveUrl || "", liveLabel: p.liveLabel || "Live", gh: p.githubUrl || "", tags: arr(p.tags) }));
+    FORMATS = arr(DATA.collabFormats).map((f, i) => [String(i + 1).padStart(2, "0"), f.title || "", f.description || ""]);
+    TOPICS_A = arr(DATA.topicsRow1).map((t, i) => [typeof t === "string" ? t : (t.name || ""), PALETTE[i % PALETTE.length]]);
+    TOPICS_B = arr(DATA.topicsRow2).map(t => [typeof t === "string" ? t : (t.name || ""), "#e5e5e5"]);
+    GH = Object.assign({}, FALLBACK_DATA.github, DATA.github || {});
+    GH_LEVELS = String(GH.levels || ""); GH_START = GH.startDate || "2025-12-21"; GH_TEXT = GH.contributionsText || "";
+    byDate = TOP.slice().sort((a, b) => (+a.date.split(" ")[1]) - (+b.date.split(" ")[1]));
+  }
+  function rerenderAll() {
+    rederive();
+    applyStatic();
+    fillMarquee("#mq1", TOPICS_A, true);
+    fillMarquee("#mq2", TOPICS_B, true);
+    calendar();
+    renderPosts(currentSort);
+    renderProjects();
+    renderFormats();
+    bars("#countryBars", COUNTRIES);
+    bars("#ageBars", AGES);
+    $$(".bar-fill").forEach(b => b.classList.add("on"));
+    $$("[data-count]").forEach(el => { el.textContent = (+el.dataset.count).toLocaleString("en-US"); el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); });
+    legend(); progress = 1; drawChart();
+    tickClock();
+    // newly drawn pieces are visible immediately
+    $$(".rv:not(.in)").forEach(el => el.classList.add("in"));
+    document.body.classList.remove("live-updated"); void document.body.offsetWidth; document.body.classList.add("live-updated");
+    if (typeof Intro !== "undefined" && Intro) Intro.refresh();
+    let toastEl = $("#liveToast");
+    if (!toastEl) { toastEl = document.createElement("div"); toastEl.id = "liveToast"; toastEl.className = "live-toast"; toastEl.innerHTML = '<i></i>Updated live'; document.body.appendChild(toastEl); }
+    toastEl.classList.add("show"); clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+  window.__rerenderAll = rerenderAll;
+
+  async function heartbeat() {
+    if (document.visibilityState === "hidden" || DATA.__preview) return;
+    try {
+      const res = await fetch(API + "?action=heartbeat", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store",
+        body: JSON.stringify({ sessionId, updated_at: currentUpdated || "" }) });
+      if (!res.ok) return;
+      const j = await res.json();
+      lastSync = Date.now(); syncLabel();
+      showCounts(j.active_viewers, j.visits);
+      if (j.changed && j.data && typeof j.data === "object" && j.data.profile) {
+        DATA = j.data; currentUpdated = j.updated_at; rerenderAll();
+      } else if (j.updated_at) currentUpdated = j.updated_at;
+      const sync = $("#heroSync"); if (sync) sync.classList.remove("offline");
+    } catch (e) { const sync = $("#heroSync"); if (sync) sync.classList.add("offline"); }
+  }
+  if (!DATA.__preview) {
+    heartbeat();
+    setInterval(heartbeat, 15000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") heartbeat(); });
+  } else { const st = $("#heroSyncText"); if (st) st.textContent = "Preview"; }
+
+  /* ===== v5: live intro video (motion graphics driven by live DATA) ===== */
+  const Intro = (function introVideo() {
+    const INTRO_DEFAULTS = { enabled: true, autoplay: true, title: "", roleText: "", ctaText: "", endText: "" };
+    const cfg = () => Object.assign({}, INTRO_DEFAULTS, DATA.intro || {});
+    const SCENES = [[0, 3], [3, 6.5], [6.5, 10], [10, 13], [13, 16], [16, 18]];
+    const DUR = 18;
+    let ov = null, stage = null, scenes = [], t = 0, playing = false, muted = true, last = 0, raf = 0, cur = -1, open = false;
+    let audio = null, curSceneSound = -1, fallbackTimer = 0;
+
+    const plain = s => String(s || "").replace(/\*\*/g, "");
+    const bioscan = s => /bioscan/i.test(String(s || ""));
+    const num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; };
+    const ease = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+
+    function build() {
+      ov = document.createElement("div");
+      ov.className = "intro-overlay"; ov.id = "introOverlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Intro video");
+      ov.innerHTML = '<div class="intro-progress"><i id="introProgress"></i><span class="intro-chapters">' + SCENES.map(() => "<b></b>").join("") + '</span></div>' +
+        '<div class="intro-stage" id="introStage"></div>' +
+        '<div class="intro-controls">' +
+          '<button type="button" class="intro-btn" id="introPlay" aria-label="Pause intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>' +
+          '<button type="button" class="intro-btn" id="introMute" aria-label="Unmute intro" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg></button>' +
+          '<span class="intro-time" id="introTime">0:00 / 0:18</span>' +
+          '<button type="button" class="intro-skip" id="introSkip">Skip →</button>' +
+        '</div>';
+      document.body.appendChild(ov);
+      stage = $("#introStage", ov);
+      $("#introPlay", ov).addEventListener("click", () => setPlaying(!playing));
+      $("#introMute", ov).addEventListener("click", () => setMuted(!muted));
+      $("#introSkip", ov).addEventListener("click", () => close());
+      stage.addEventListener("click", e => { if (e.target.closest && e.target.closest("button")) return; setPlaying(!playing); });
+    }
+
+    function sceneHTML(i) {
+      const P = profile, c = cfg();
+      const verified = P.verified !== false ? ' <svg class="iv-verified" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#1d9bf0"/><path d="m8.2 12.2 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "";
+      if (i === 0) {
+        const bio = arr(DATA.bioBullets)[0] ? plain(arr(DATA.bioBullets)[0]).replace(/^Hi,?\s*/i, "") : "";
+        return '<div class="iv-kicker">INTRO</div>' +
+          '<div class="iv-avatar"><img src="' + esc(P.avatarUrl || "assets/avatar.jpg") + '" alt=""></div>' +
+          '<div class="iv-name">' + esc(c.title || P.name || "") + verified + '</div>' +
+          '<div class="iv-handle">' + esc(P.handle || "") + '</div>' +
+          (c.roleText || bio ? '<div class="iv-role">' + esc(c.roleText || bio) + '</div>' : "") +
+          (P.statusText ? '<div class="iv-status"><i></i>' + esc(P.statusText) + '</div>' : "");
+      }
+      if (i === 1) {
+        const stats = arr(DATA.analyticsStats).slice(0, 6);
+        return '<div class="iv-kicker">ACCOUNT &amp; REACH</div><div class="iv-stats">' + stats.map((s, k) =>
+          '<div class="iv-stat" style="--k:' + k + '"><span class="iv-stat-value" data-v="' + esc(s.value || "") + '">' + esc(s.value || "") + '</span><span class="iv-stat-label">' + esc(s.label || "") + '</span></div>').join("") + '</div>';
+      }
+      if (i === 2) {
+        const posts = arr(DATA.topPosts).slice().sort((a, b) => (+b.views || 0) - (+a.views || 0));
+        const top = posts.slice(0, 3);
+        const total = posts.reduce((a, p) => a + (+p.views || 0), 0);
+        return '<div class="iv-kicker">TOP PERFORMING POSTS</div><div class="iv-posts">' + top.map((p, k) =>
+          '<div class="iv-post" style="--k:' + k + '"><span class="iv-rank">#' + (k + 1) + '</span><span class="iv-post-text">' + esc(String(p.text || "").split("\n").filter(Boolean).slice(0, 2).join(" · ")) + '</span><span class="iv-post-views">' + (+p.views || 0).toLocaleString("en-US") + '<small>views</small></span></div>').join("") +
+          '</div><div class="iv-total"><span data-count-to="' + total + '">0</span><small>combined views across ' + posts.length + ' top posts</small></div>';
+      }
+      if (i === 3) {
+        const bars = (rows, key, label) => '<div class="iv-aud-col"><div class="iv-aud-title">' + label + '</div>' + rows.slice(0, 5).map((r, k) =>
+          '<div class="iv-bar" style="--k:' + k + '"><span>' + esc(r[key] || "") + '</span><b>' + (+r.percent || 0) + '%</b><i><em style="--w:' + Math.min(100, +r.percent || 0) + '%"></em></i></div>').join("") + '</div>';
+        return '<div class="iv-kicker">AUDIENCE</div><div class="iv-aud">' + bars(arr(DATA.audienceCountries), "name", "Top countries") + bars(arr(DATA.audienceAges), "label", "Age groups") + '</div>';
+      }
+      if (i === 4) {
+        const projects = arr(DATA.projects).filter(p => !bioscan(p.name));
+        const partners = arr(DATA.partnerships).filter(p => !bioscan(p.name) && !/on X$/i.test(String(p.name || "")));
+        return '<div class="iv-kicker">PROJECTS &amp; PARTNERSHIPS</div>' +
+          '<div class="iv-projects">' + projects.slice(0, 4).map((p, k) => '<div class="iv-project" style="--k:' + k + '">' +
+            (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '') + '<div class="iv-project-name">' + esc(p.name || "") + '</div><div class="iv-project-desc">' + esc(p.description || "") + '</div></div>').join("") + '</div>' +
+          (partners.length ? '<div class="iv-partners"><span>Partnerships</span>' + partners.map((p, k) => '<b style="--k:' + k + '">' + esc(p.name || "") + '</b>').join("") + '</div>' : "");
+      }
+      const cta = c.ctaText || DATA.collabCtaText || "DM on X";
+      return '<div class="iv-kicker">LET\'S WORK TOGETHER</div>' +
+        '<div class="iv-cta-title">' + esc(c.endText || DATA.connectTitle || "Let's Connect") + '</div>' +
+        (DATA.connectDescription ? '<div class="iv-cta-desc">' + esc(DATA.connectDescription) + '</div>' : "") +
+        '<div class="iv-cta-btn">' + esc(cta) + '</div>' +
+        '<div class="iv-cta-handle">' + esc(P.handle || "") + '</div>' +
+        '<button type="button" class="intro-enter" id="introEnter">Enter Portfolio →</button>';
+    }
+
+    function renderScenes() {
+      if (!stage) return;
+      stage.innerHTML = SCENES.map((_, i) => '<section class="iv-scene" data-scene="' + i + '">' + sceneHTML(i) + '</section>').join("");
+      scenes = $$(".iv-scene", stage);
+      const enter = $("#introEnter", stage);
+      if (enter) enter.addEventListener("click", e => { e.stopPropagation(); close(); });
+      cur = -1;
+    }
+
+    function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + pad(s % 60); }
+
+    function paint() {
+      const pr = $("#introProgress", ov); if (pr) pr.style.width = (t / DUR * 100).toFixed(2) + "%";
+      const tm = $("#introTime", ov); if (tm) tm.textContent = fmt(t) + " / " + fmt(DUR);
+      let idx = SCENES.findIndex(s => t >= s[0] && t < s[1]); if (idx < 0) idx = SCENES.length - 1;
+      if (idx !== cur) {
+        cur = idx;
+        scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
+        $$(".intro-chapters b", ov).forEach((b, i) => b.classList.toggle("done", i <= idx));
+        if (idx !== curSceneSound) { curSceneSound = idx; whoosh(); }
+      }
+      const a = SCENES[idx][0], b = SCENES[idx][1];
+      const local = t - a, len = b - a;
+      const sc = scenes[idx]; if (!sc) return;
+      const fin = Math.min(1, local / 0.45), fout = Math.min(1, (len - local) / 0.4);
+      sc.style.opacity = String(Math.max(0, Math.min(fin, fout)));
+      $$("[style*='--k']", sc).forEach(el => {
+        const k = +el.style.getPropertyValue("--k") || 0;
+        const p = ease((local - 0.25 - k * 0.14) / 0.6);
+        el.style.opacity = String(p); el.style.transform = "translateY(" + ((1 - p) * 14).toFixed(1) + "px)";
+      });
+      $$(".iv-bar em", sc).forEach(em => { const p = ease((local - 0.4) / 1.1); em.style.width = "calc(" + em.style.getPropertyValue("--w") + " * " + p.toFixed(3) + ")"; });
+      $$(".iv-stat-value", sc).forEach(el => {
+        const raw = el.dataset.v, n = num(raw); if (n == null) return;
+        const p = ease((local - 0.3) / 1.4);
+        const suffix = String(raw).replace(/[0-9.,\s]/g, "");
+        const decimals = (String(raw).split(".")[1] || "").replace(/[^0-9]/g, "").length;
+        const v = n * p;
+        el.textContent = (decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString("en-US")) + suffix;
+      });
+      $$("[data-count-to]", sc).forEach(el => { const p = ease((local - 0.6) / 1.4); el.textContent = Math.round(+el.dataset.countTo * p).toLocaleString("en-US"); });
+      const av = $(".iv-avatar", sc); if (av) av.style.transform = "scale(" + (1 + 0.04 * (local / len)).toFixed(3) + ")";
+    }
+
+    function frame(now) {
+      if (!open) return;
+      const dt = Math.max(0, (now - last) / 1000); last = now;
+      if (playing) {
+        t += dt;
+        if (t >= DUR) { t = DUR; paint(); close(); return; }
+      }
+      paint();
+      raf = requestAnimationFrame(frame);
+    }
+
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    const ICON_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    function setPlaying(on) {
+      playing = on;
+      const b = $("#introPlay", ov);
+      b.setAttribute("aria-label", on ? "Pause intro" : "Play intro");
+      b.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+      if (audio && audio.gain) audio.gain.gain.setTargetAtTime(muted || !on ? 0 : 0.05, audio.ctx.currentTime, 0.1);
+    }
+    function setMuted(m) {
+      muted = m;
+      const b = $("#introMute", ov);
+      b.setAttribute("aria-pressed", String(m)); b.setAttribute("aria-label", m ? "Unmute intro" : "Mute intro");
+      b.innerHTML = m ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+      if (!m) startAudio();
+      if (audio && audio.gain) audio.gain.gain.setTargetAtTime(m || !playing ? 0 : 0.05, audio.ctx.currentTime, 0.15);
+    }
+    function startAudio() {
+      try {
+        if (!audio) {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          const ctx = new AC();
+          const gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.connect(gain);
+          [55, 82.4, 110.3].forEach((f, i) => { const o = ctx.createOscillator(); o.type = i === 2 ? "triangle" : "sine"; o.frequency.value = f; const g = ctx.createGain(); g.gain.value = i === 2 ? 0.25 : 0.6; o.connect(g); g.connect(lp); o.start(); });
+          const lfo = ctx.createOscillator(); lfo.frequency.value = 0.5; const lg = ctx.createGain(); lg.gain.value = 0.02; lfo.connect(lg); lg.connect(gain.gain); lfo.start();
+          audio = { ctx, gain };
+        }
+        if (audio.ctx.state === "suspended") audio.ctx.resume();
+      } catch (e) {}
+    }
+    function whoosh() {
+      if (muted || !audio || !playing) return;
+      try {
+        const ctx = audio.ctx, len = Math.floor(ctx.sampleRate * 0.5);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.8;
+        bp.frequency.setValueAtTime(300, ctx.currentTime); bp.frequency.exponentialRampToValueAtTime(1800, ctx.currentTime + 0.45);
+        const g = ctx.createGain(); g.gain.value = 0.12;
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start();
+      } catch (e) {}
+    }
+
+    function show() {
+      if (!ov) build();
+      renderScenes();
+      t = 0; curSceneSound = -1; open = true;
+      ov.classList.remove("closing"); ov.classList.add("open");
+      document.documentElement.classList.add("intro-lock");
+      setPlaying(true);
+      cancelAnimationFrame(raf); last = performance.now(); paint(); raf = requestAnimationFrame(frame);
+      if (fallbackTimer) clearInterval(fallbackTimer);
+      fallbackTimer = setInterval(() => { if (open && performance.now() - last > 120) frame(performance.now()); }, 50);
+      window.__intro = { get t() { return t; }, get scene() { return cur; }, get open() { return open; }, text: () => stage.innerText };
+    }
+    function close() {
+      if (!open) return;
+      open = false; playing = false;
+      cancelAnimationFrame(raf);
+      if (audio && audio.gain) audio.gain.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.2);
+      ov.classList.add("closing");
+      document.documentElement.classList.remove("intro-lock");
+      setTimeout(() => { if (!open) ov.classList.remove("open", "closing"); }, 650);
+    }
+
+    const hero = $("#heroLive") || $(".hero-section-profile-meta-row");
+    if (hero) {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "replay-intro"; btn.id = "replayIntro";
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch Intro';
+      btn.addEventListener("click", () => show());
+      hero.appendChild(btn);
+    }
+
+    const c = cfg();
+    const replayBtn = $("#replayIntro"); if (replayBtn) replayBtn.style.display = c.enabled === false ? "none" : "";
+    const forceIntro = new URLSearchParams(location.search).get("intro") === "1";
+    if (forceIntro || (c.enabled !== false && c.autoplay !== false && !DATA.__preview && new URLSearchParams(location.search).get("preview") !== "1")) show();
+    window.__introShow = show;
+    return {
+      refresh() {
+        const cc = cfg();
+        const rb = $("#replayIntro"); if (rb) rb.style.display = cc.enabled === false ? "none" : "";
+        if (open) { const keep = t; renderScenes(); t = keep; paint(); }
+      }
+    };
+  })();
 })();
