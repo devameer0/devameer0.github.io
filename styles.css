@@ -141,7 +141,7 @@ button { font: inherit; }
   .hero-section-avatar-wrapper, .hero-section-avatar { width: 120px; height: 120px; margin-top: 8px; }
   .hero-section-profile-info { margin-top: 8px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 430px) {
   .hero-section-profile-info { padding: 0 4px; }
   .hero-section-profile-meta-row { font-size: .68rem; }
   .hero-section-profile-dot { margin: 0 5px; }
@@ -437,3 +437,88 @@ button { font: inherit; }
   .marquee, .marquee.reverse, .status-dot, .exp-status-dot { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== v3: living background dots + live motion everywhere ===== */
+#bg-dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.navbar { position: sticky; z-index: 1000; }
+.page { position: relative; z-index: 1; }
+
+/* slightly translucent cards so the tiny dots drift visibly behind every part */
+.twitter-card, .discord-invite, .project-card, .exp-timeline-container, .calendar-container,
+.uses-section-content, .analytics-stat-card, .analytics-chart-card, .audience-card, .contact-me-card {
+  background: rgba(11, 13, 14, 0.78);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.tweet { background: rgba(16, 17, 19, 0.72); }
+
+/* live shimmer on the X & Telegram cards */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.twitter-card, .discord-invite { position: relative; }
+.twitter-card::after, .discord-invite::after {
+  content: ""; position: absolute; inset: -1.5px; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0deg, transparent 290deg, rgba(255,255,255,.55) 330deg, rgba(125,211,252,.7) 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: border-spin 7s linear infinite;
+}
+.discord-invite::after { animation-delay: -3.5s; }
+@keyframes border-spin { to { --ang: 360deg; } }
+
+/* beacon ring on the availability dot */
+.status-dot { position: relative; }
+.status-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid rgba(2,255,103,.7); animation: beacon 1.8s ease-out infinite; }
+@keyframes beacon { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* clock subtle tick glow */
+.clock-wrap, #footerClock { transition: opacity .3s; }
+
+/* timeline expand: height + opacity */
+.exp-details { transition: grid-template-rows .35s ease; }
+.exp-bullets { opacity: 0; transform: translateY(-4px); transition: opacity .3s ease .05s, transform .3s ease .05s; }
+.exp-details.expanded .exp-bullets { opacity: 1; transform: none; }
+
+/* calendar living cells */
+.cal rect[data-date] { transform-box: fill-box; transform-origin: center; }
+.cal rect.active { animation: cell-twinkle 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.cal rect.wave { animation: cell-wave .9s ease-out; }
+@keyframes cell-twinkle { 0%, 100% { opacity: .78; } 50% { opacity: 1; filter: brightness(1.25); } }
+@keyframes cell-wave { 0% { transform: scale(1); filter: brightness(1); } 35% { transform: scale(1.45); filter: brightness(1.8); } 100% { transform: scale(1); filter: brightness(1); } }
+
+/* cards: hover/tap lift + border illumination */
+.project-card, .analytics-stat-card, .audience-card, .format, .contact-me-card { transition: border-color .3s, transform .3s ease, box-shadow .3s ease; }
+.project-card:hover, .project-card:active, .analytics-stat-card:hover, .audience-card:hover, .contact-me-card:hover {
+  transform: translateY(-3px); border-color: #9a9a9a; box-shadow: rgba(125, 211, 252, .08) 0 10px 30px -8px, rgba(255,255,255,.05) 0 0 0 1px;
+}
+.format:hover { transform: translateY(-2px); }
+.post-card.swap { animation: card-swap .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--i, 0s); }
+@keyframes card-swap { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* projects: grayscale -> colour + zoom */
+.banner { overflow: hidden; border-radius: 4px; }
+.banner img { transition: filter .45s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.project-card:hover .banner img, .project-card:focus-within .banner img, .project-card:active .banner img, .project-card.tapped .banner img { transform: scale(1.05); }
+.project-card.tapped .banner img { filter: grayscale(0); }
+
+/* chart glowing active points */
+.chart-dot { transform-box: fill-box; transform-origin: center; animation: dot-pulse 2.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes dot-pulse { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.55); opacity: 1; filter: drop-shadow(0 0 4px currentColor); } }
+.chart-line { transition: none; }
+
+/* scroll reveal (only hidden when JS is running and motion is allowed) */
+html.reveal-on .rv { opacity: 0; transform: translateY(18px); transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
+html.reveal-on .rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .twitter-card::after, .discord-invite::after, .status-dot::after, .cal rect.active, .chart-dot, .post-card.swap { animation: none !important; }
+  html.reveal-on .rv { opacity: 1; transform: none; }
+  .project-card:hover, .analytics-stat-card:hover, .audience-card:hover, .contact-me-card:hover { transform: none; }
+}
+
+/* admin draft preview banner + helpers */
+.preview-banner { position: sticky; top: 0; z-index: 1001; background: #1a1b1c; color: #fff; font-size: .78rem; text-align: center; padding: 6px 12px; border-bottom: 1px dashed #555; }
+.preview-banner a { color: #fff; }
+.banner-empty { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #141516; color: #888; font-weight: 600; border-radius: 4px; }
+.discord-join-btn.alt { background: #1a1b1c; border: 1.5px dashed #444; }
+.card-logo-icon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #1a1b1c; color: #fff; }
+.card-logo-icon svg { width: 20px; height: 20px; }
+.discord-invite-left img { width: 100%; height: 100%; object-fit: cover; }

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Devameer Portfolio</title>
+<meta name="theme-color" content="#0b0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1b1c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23ffffff'%3Ed%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0d0e;--card:#1a1b1c;--card2:#141516;--dash:#444;--dashh:#888;--muted:#b3b3b3;--line:#26282a;--ok:#22c55e;--bad:#ef4444;--sh:rgba(0,0,0,.4) 0 8px 16px -4px,#000 0 0 0 1px,rgba(255,255,255,.08) 0 0 0 1px inset,rgba(255,255,255,.2) 0 1px inset}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:#fff;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:120px}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:#fff}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,13,14,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px dashed #333}
+.top-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:1rem;font-weight:700}
+.brand span{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
+.top-actions{display:flex;gap:6px;align-items:center}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:38px;border-radius:6px;background:var(--card);color:#fff;border:none;box-shadow:var(--sh);cursor:pointer;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:#2a2b2c}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#fff;color:#0b0d0e;font-weight:600}
+.btn.primary:hover{background:#e5e5e5}
+.btn.small{padding:5px 9px;min-height:32px;font-size:.78rem}
+.btn.danger{color:#fca5a5}
+.btn.icon{width:34px;min-height:34px;padding:0;font-size:.95rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{color:var(--muted);font-size:.82rem;line-height:1.5}
+.status{margin:10px 0 4px;padding:10px 12px;border:1.5px dashed var(--dash);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.status b{color:#fff;font-weight:600}
+.acc{border:1.5px dashed var(--dash);margin-top:12px;transition:border-color .3s}
+.acc:hover{border-color:#666}
+.acc-head{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;background:transparent;border:none;cursor:pointer;text-align:left}
+.acc-title{font-weight:600;font-size:.95rem;flex:1;display:flex;align-items:center;gap:8px}
+.acc-count{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:#888;background:#141516;padding:1px 6px;border-radius:3px}
+.acc-chev{transition:transform .25s;color:#888;font-size:.9rem}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 14px 14px}
+.acc.open .acc-body{display:block}
+.field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.field label,.lbl{font-size:.75rem;color:var(--muted);letter-spacing:.2px}
+input[type=text],input[type=url],input[type=password],input[type=number],textarea,select{width:100%;background:#101112;border:1px solid #2c2e30;border-radius:6px;padding:9px 10px;font-size:.9rem;color:#fff;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:#888}
+textarea{min-height:78px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:480px){.row3{grid-template-columns:1fr 1fr}}
+.switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex-shrink:0}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch i{width:40px;height:22px;border-radius:999px;background:#2a2b2c;border:1px solid #3a3c3e;transition:.2s;display:block;position:relative}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#888;transition:.2s}
+.switch input:checked + i{background:#0f3d22;border-color:#1f7a45}
+.switch input:checked + i::after{transform:translateX(18px);background:#22c55e}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #26282a}
+.toggle-row:last-child{border-bottom:none}
+.toggle-row span.t{font-size:.9rem}
+.toggle-row small{display:block;color:#777;font-size:.72rem}
+.item{border:1px dashed #333;background:var(--card2);padding:10px;margin-top:10px;border-radius:4px}
+.item-head{display:flex;align-items:center;gap:6px}
+.item-head .name{flex:1;font-size:.88rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.item-head .name small{color:#777;font-weight:400;margin-left:6px}
+.item-body{display:none;padding-top:4px}
+.item.open .item-body{display:block}
+.item-actions{display:flex;gap:4px}
+.add-btn{margin-top:12px;width:100%;border:1.5px dashed var(--dash);background:transparent;box-shadow:none}
+.add-btn:hover{border-color:var(--dashh);background:#141516}
+.hint{font-size:.72rem;color:#777;margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,13,14,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px dashed #333;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar-in .btn{width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools .btn{flex:1 1 140px}
+.msg{margin-top:10px;font-size:.82rem;min-height:1.2em}
+.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
+code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;padding:1px 5px;border-radius:3px}
+.token-state{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#888}
+.check{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:10px}
+.preview-img{max-width:120px;max-height:70px;border-radius:4px;border:1px solid #2c2e30;margin-top:6px;display:block;object-fit:cover}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>Portfolio Admin</b><span>devameer0.github.io</span></div>
+    <div class="top-actions">
+      <a class="btn small" href="./" target="_blank" rel="noopener">View site ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status" id="statusBox"><span id="statusText">Loading…</span><span id="statusDirty"></span></div>
+  <p class="note">Edit anything below. <b>Preview Changes</b> shows your edits on the real site design without publishing. <b>Publish Live</b> updates <code>data.json</code> on GitHub, and the live site picks it up within about a minute. Your edits are auto-saved in this browser as a draft.</p>
+  <div id="panels"></div>
+
+  <section class="acc" id="publishPanel">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-title">Publish &amp; Backup</span><span class="acc-chev">▾</span></button>
+    <div class="acc-body">
+      <div class="field">
+        <label for="token">GitHub token (stored only in this browser)</label>
+        <input type="password" id="token" autocomplete="off" placeholder="github_pat_… or ghp_…">
+        <div class="hint">Use a fine-grained token for <code>devameer0/devameer0.github.io</code> with <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub ↗</a></div>
+      </div>
+      <div class="tools">
+        <button class="btn small" type="button" id="saveToken">Save token</button>
+        <button class="btn small danger" type="button" id="forgetToken">Forget token</button>
+        <span class="token-state" id="tokenState"></span>
+      </div>
+      <div class="tools">
+        <button class="btn small" type="button" id="downloadBtn">Download data.json</button>
+        <button class="btn small" type="button" id="importBtn">Import data.json</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn small" type="button" id="resetBtn">Reset to Live Site</button>
+        <button class="btn small danger" type="button" id="discardBtn">Discard draft</button>
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <button class="btn" type="button" id="previewBtn">Preview Changes</button>
+    <button class="btn primary" type="button" id="publishBtn">Publish Live to Website</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const REPO = "devameer0/devameer0.github.io";
+  const DRAFT = "devameer_portfolio_draft";
+  const TOKEN = "devameer_admin_gh_token";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  let live = null;   // data currently on the live site
+  let data = null;   // working copy
+  let dirty = false;
+
+  const SECTION_LABELS = [
+    ["bio", "Bio bullets"], ["socialCards", "Social cards (X & Telegram)"], ["topics", "What I Post About (scrolling rows)"],
+    ["collabsTimeline", "Collabs & Partnerships timeline"], ["githubCalendar", "GitHub contribution calendar"], ["topPosts", "Top Posts"],
+    ["projects", "My Projects"], ["collabFormats", "Collab formats (/collabs)"], ["analytics", "Analytics stats & chart"],
+    ["audience", "Audience country & age bars"], ["connect", "Let's Connect"], ["footer", "Footer"], ["bgDots", "Moving background dots"]
+  ];
+  const ICONS = ["x", "telegram", "star", "youtube", "github", "instagram", "linkedin", "tiktok", "discord", "email", "website", "link"];
+
+  // field schemas: [key, label, type]  type: text | area | number | bool | icon | list (comma) | lines
+  const SCHEMA = {
+    bioBullets: { kind: "strings", label: "Bio bullet", hint: "Wrap words in **double asterisks** to make them bold." },
+    socialCards: { kind: "objects", title: "title", fields: [["platform", "Platform (x, telegram, youtube, github, instagram…)", "text"], ["title", "Title", "text"], ["subtitle", "Subtitle", "text"], ["buttonText", "Button text", "text"], ["url", "Link URL", "text"], ["verified", "Show verified badge", "bool"], ["logo", "Custom logo image URL (optional)", "text"]] },
+    actionLinks: { kind: "objects", title: "label", fields: [["label", "Label (tooltip)", "text"], ["icon", "Icon", "icon"], ["url", "Link URL", "text"]] },
+    topicsRow1: { kind: "strings", label: "Topic" },
+    topicsRow2: { kind: "strings", label: "Topic" },
+    partnerships: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["role", "Role / subtitle", "text"], ["badge", "Badge text", "text"], ["active", "Active (green dot)", "bool"], ["period", "Period / right text", "text"], ["url", "Link URL (optional)", "text"], ["logo", "Logo image URL (optional)", "text"], ["details", "Details (one per line)", "lines"]] },
+    topPosts: { kind: "objects", title: "text", fields: [["text", "Post text", "area"], ["date", "Date (e.g. Dec 12)", "text"], ["url", "Post URL on X", "text"], ["views", "Views", "number"], ["likes", "Likes", "number"], ["reposts", "Reposts", "number"], ["bookmarks", "Bookmarks", "number"], ["replies", "Replies", "number"], ["pinned", "Pinned", "bool"]] },
+    projects: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["description", "Description", "area"], ["image", "Screenshot URL (e.g. assets/projects/freeline.webp)", "text"], ["badge", "Badge on screenshot", "text"], ["liveUrl", "Live URL", "text"], ["liveLabel", "Live button label", "text"], ["githubUrl", "GitHub URL", "text"], ["tags", "Highlights (comma separated)", "list"]] },
+    collabFormats: { kind: "objects", title: "title", fields: [["title", "Title", "text"], ["description", "Description", "area"]] },
+    analyticsStats: { kind: "objects", title: "label", fields: [["label", "Label", "text"], ["value", "Value", "text"], ["sublabel", "Small note under value", "text"]] },
+    audienceCountries: { kind: "objects", title: "name", fields: [["name", "Country", "text"], ["percent", "Percent", "number"]] },
+    audienceAges: { kind: "objects", title: "label", fields: [["label", "Age group", "text"], ["percent", "Percent", "number"]] },
+    connectLinks: { kind: "objects", title: "label", fields: [["label", "Label", "text"], ["icon", "Icon", "icon"], ["url", "Link URL", "text"]] }
+  };
+
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function setMsg(t, cls) { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); }
+  function updateStatus() {
+    $("#statusText").innerHTML = live ? "Loaded live data from <b>data.json</b>" : "Live data not loaded";
+    $("#statusDirty").textContent = dirty ? "● Unsaved changes (draft saved in this browser)" : "No unpublished changes";
+  }
+  function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {} dirty = true; updateStatus(); }
+
+  function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+  function setPath(obj, path, val) { const ks = path.split("."); let o = obj; ks.forEach((k, i) => { if (i === ks.length - 1) o[k] = val; else { if (o[k] == null || typeof o[k] !== "object") o[k] = {}; o = o[k]; } }); }
+
+  /* ---------- field renderers ---------- */
+  function inputFor(path, label, type, value) {
+    const id = "f_" + path.replace(/[^a-z0-9]/gi, "_");
+    if (type === "bool") return '<div class="toggle-row"><span class="t">' + esc(label) + '</span><label class="switch"><input type="checkbox" data-path="' + esc(path) + '" data-type="bool"' + (value ? " checked" : "") + '><i></i></label></div>';
+    let field;
+    if (type === "area" || type === "lines") field = '<textarea id="' + id + '" data-path="' + esc(path) + '" data-type="' + type + '">' + esc(Array.isArray(value) ? value.join("\n") : value) + '</textarea>';
+    else if (type === "icon") field = '<select id="' + id + '" data-path="' + esc(path) + '" data-type="text">' + ICONS.map(ic => '<option value="' + ic + '"' + (String(value || "") === ic ? " selected" : "") + '>' + ic + '</option>').join("") + '</select>';
+    else if (type === "number") field = '<input type="number" step="any" id="' + id + '" data-path="' + esc(path) + '" data-type="number" value="' + esc(value) + '">';
+    else field = '<input type="text" id="' + id + '" data-path="' + esc(path) + '" data-type="' + type + '" value="' + esc(Array.isArray(value) ? value.join(", ") : value) + '">';
+    const img = (type === "text" && /image|logo|avatar|qr/i.test(path) && value) ? '<img class="preview-img" src="' + esc(value) + '" alt="" onerror="this.style.display=\'none\'">' : "";
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' + field + img + '</div>';
+  }
+
+  function listEditor(key) {
+    const sc = SCHEMA[key];
+    const list = Array.isArray(data[key]) ? data[key] : [];
+    const items = list.map((it, i) => {
+      let title, fields;
+      if (sc.kind === "strings") { title = String(it || "(empty)"); fields = inputFor(key + "." + i, sc.label, "area", it); }
+      else {
+        title = String(it[sc.title] || "(untitled)").split("\n")[0];
+        fields = sc.fields.map(([k, label, type]) => inputFor(key + "." + i + "." + k, label, type, it[k])).join("");
+      }
+      return '<div class="item" data-key="' + key + '" data-i="' + i + '"><div class="item-head">' +
+        '<span class="name" data-toggle-item>' + (i + 1) + '. ' + esc(title) + '</span>' +
+        '<span class="item-actions"><button class="btn icon" type="button" data-move="-1" aria-label="Move up"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
+        '<button class="btn icon" type="button" data-move="1" aria-label="Move down"' + (i === list.length - 1 ? " disabled" : "") + '>↓</button>' +
+        '<button class="btn icon danger" type="button" data-del aria-label="Delete">✕</button></span></div>' +
+        '<div class="item-body">' + fields + '</div></div>';
+    }).join("");
+    return items + '<button class="btn add-btn" type="button" data-add="' + key + '">+ Add ' + esc(sc.kind === "strings" ? sc.label.toLowerCase() : "item") + '</button>' + (sc.hint ? '<div class="hint">' + esc(sc.hint) + '</div>' : "");
+  }
+
+  function accordion(id, title, body, count) {
+    return '<section class="acc" id="acc_' + id + '"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title">' + esc(title) + (count != null ? '<span class="acc-count">' + count + '</span>' : "") + '</span><span class="acc-chev">▾</span></button><div class="acc-body">' + body + '</div></section>';
+  }
+  const cnt = k => Array.isArray(data[k]) ? data[k].length : null;
+
+  function render() {
+    const openIds = [...document.querySelectorAll(".acc.open")].map(a => a.id);
+    const openItems = [...document.querySelectorAll(".item.open")].map(a => a.dataset.key + ":" + a.dataset.i);
+    const P = data.profile || {}, F = data.footer || {}, T = data.titles || {}, G = data.github || {}, S = data.sections || {};
+    let h = "";
+    h += accordion("sections", "Show / Hide Sections", SECTION_LABELS.map(([k, label]) => '<div class="toggle-row"><span class="t">' + esc(label) + '</span><label class="switch"><input type="checkbox" data-path="sections.' + k + '" data-type="bool"' + (S[k] !== false ? " checked" : "") + '><i></i></label></div>').join(""));
+    h += accordion("profile", "Profile", [
+      inputFor("profile.name", "Name", "text", P.name), inputFor("profile.handle", "Handle", "text", P.handle),
+      inputFor("profile.verified", "Show verified badge", "bool", P.verified !== false),
+      inputFor("profile.statusText", "Status text (green dot)", "text", P.statusText), inputFor("profile.sinceText", "Since text", "text", P.sinceText),
+      inputFor("profile.avatarUrl", "Avatar image URL", "text", P.avatarUrl), inputFor("profile.qrUrl", "QR code image URL", "text", P.qrUrl),
+      inputFor("profile.dmUrl", "Profile / DM URL", "text", P.dmUrl), inputFor("profile.dmLabel", "DM button label", "text", P.dmLabel)
+    ].join(""));
+    h += accordion("bio", "Bio Bullets", listEditor("bioBullets"), cnt("bioBullets"));
+    h += accordion("social", "Social Cards", listEditor("socialCards"), cnt("socialCards"));
+    h += accordion("actions", "Icon Links Row (under social cards)", listEditor("actionLinks"), cnt("actionLinks"));
+    h += accordion("topics", "What I Post About (scrolling rows)", inputFor("titles.topics", "Section title", "text", T.topics) + '<div class="lbl" style="margin-top:12px">Row 1 (scrolls left)</div>' + listEditor("topicsRow1") + '<div class="lbl" style="margin-top:14px">Row 2 (scrolls right)</div>' + listEditor("topicsRow2"), (cnt("topicsRow1") || 0) + (cnt("topicsRow2") || 0));
+    h += accordion("collabs", "Collabs & Partnerships Timeline", inputFor("titles.collabs", "Section title", "text", T.collabs) + listEditor("partnerships"), cnt("partnerships"));
+    h += accordion("github", "GitHub Contribution Calendar", inputFor("github.username", "GitHub username", "text", G.username) + inputFor("github.contributionsText", "Text under the calendar", "text", G.contributionsText) + '<div class="hint">The calendar squares come from a snapshot saved in data.json.</div>');
+    h += accordion("posts", "Top Posts", inputFor("titles.topPosts", "Section title", "text", T.topPosts) + listEditor("topPosts"), cnt("topPosts"));
+    h += accordion("projects", "My Projects", inputFor("titles.projects", "Section title", "text", T.projects) + listEditor("projects") + inputFor("projectsMoreText", "Bottom link text", "text", data.projectsMoreText) + inputFor("projectsMoreUrl", "Bottom link URL", "text", data.projectsMoreUrl), cnt("projects"));
+    h += accordion("formats", "Collab Formats (/collabs)", inputFor("titles.collabFormats", "Section title", "text", T.collabFormats) + inputFor("collabIntro", "Intro text", "area", data.collabIntro) + listEditor("collabFormats") + inputFor("collabCtaText", "Button text", "text", data.collabCtaText) + inputFor("collabCtaUrl", "Button URL", "text", data.collabCtaUrl), cnt("collabFormats"));
+    h += accordion("analytics", "Analytics Stats & Chart", inputFor("titles.analytics", "Section title", "text", T.analytics) + listEditor("analyticsStats") + '<div class="hint">The chart uses the Top Posts numbers.</div>', cnt("analyticsStats"));
+    h += accordion("audience", "Audience", '<div class="lbl" style="margin-top:10px">Countries</div>' + listEditor("audienceCountries") + '<div class="lbl" style="margin-top:14px">Age groups</div>' + listEditor("audienceAges"), (cnt("audienceCountries") || 0) + (cnt("audienceAges") || 0));
+    h += accordion("connect", "Let's Connect", inputFor("connectTitle", "Title", "text", data.connectTitle) + inputFor("connectDescription", "Description", "text", data.connectDescription) + listEditor("connectLinks"), cnt("connectLinks"));
+    h += accordion("footer", "Footer", inputFor("footer.quote", "Quote", "text", F.quote) + inputFor("footer.creditText", "Credit text", "text", F.creditText) + inputFor("footer.creditUrl", "Credit link URL", "text", F.creditUrl) + inputFor("footer.copyright", "Copyright line", "text", F.copyright));
+    $("#panels").innerHTML = h;
+    openIds.forEach(id => { const a = document.getElementById(id); if (a) { a.classList.add("open"); $(".acc-head", a).setAttribute("aria-expanded", "true"); } });
+    openItems.forEach(k => { const [key, i] = k.split(":"); const it = document.querySelector('.item[data-key="' + key + '"][data-i="' + i + '"]'); if (it) it.classList.add("open"); });
+    updateStatus();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", e => {
+    const head = e.target.closest(".acc-head");
+    if (head) { const acc = head.parentElement; const open = acc.classList.toggle("open"); head.setAttribute("aria-expanded", String(open)); return; }
+    const t = e.target.closest("[data-toggle-item]");
+    if (t) { t.closest(".item").classList.toggle("open"); return; }
+    const mv = e.target.closest("[data-move]");
+    if (mv) {
+      const item = mv.closest(".item"), key = item.dataset.key, i = +item.dataset.i, j = i + (+mv.dataset.move);
+      const list = data[key]; if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]]; saveDraft(); render();
+      const moved = document.querySelector('.item[data-key="' + key + '"][data-i="' + j + '"]'); if (moved && item.classList.contains("open")) moved.classList.add("open");
+      return;
+    }
+    const del = e.target.closest("[data-del]");
+    if (del) {
+      const item = del.closest(".item"), key = item.dataset.key, i = +item.dataset.i;
+      if (!confirm("Delete this item?")) return;
+      data[key].splice(i, 1); saveDraft(); render(); return;
+    }
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      const key = add.dataset.add, sc = SCHEMA[key];
+      if (!Array.isArray(data[key])) data[key] = [];
+      let item;
+      if (sc.kind === "strings") item = "";
+      else { item = {}; sc.fields.forEach(([k, , type]) => { item[k] = type === "bool" ? false : type === "number" ? 0 : (type === "lines" || type === "list") ? [] : ""; }); if ("icon" in item) item.icon = "link"; }
+      data[key].push(item); saveDraft(); render();
+      const el = document.querySelector('.item[data-key="' + key + '"][data-i="' + (data[key].length - 1) + '"]');
+      if (el) { el.classList.add("open"); const f = el.querySelector("input,textarea,select"); if (f) f.focus(); }
+    }
+  });
+
+  document.addEventListener("input", e => {
+    const el = e.target; const path = el.dataset.path; if (!path) return;
+    const type = el.dataset.type;
+    let v;
+    if (type === "bool") v = el.checked;
+    else if (type === "number") v = el.value === "" ? 0 : +el.value;
+    else if (type === "lines") v = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+    else if (type === "list") v = el.value.split(",").map(s => s.trim()).filter(Boolean);
+    else v = el.value;
+    // string lists are stored directly at key.index
+    const m = path.match(/^([a-zA-Z0-9]+)\.(\d+)$/);
+    if (m && SCHEMA[m[1]] && SCHEMA[m[1]].kind === "strings") data[m[1]][+m[2]] = v; else setPath(data, path, v);
+    saveDraft();
+    const item = el.closest(".item");
+    if (item) { const key = item.dataset.key, i = +item.dataset.i, sc = SCHEMA[key]; const it = data[key][i]; const title = sc.kind === "strings" ? String(it || "(empty)") : String(it[sc.title] || "(untitled)").split("\n")[0]; $(".name", item).textContent = (i + 1) + ". " + title; }
+  });
+
+  /* ---------- load ---------- */
+  async function fetchLive() {
+    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load data.json (" + res.status + ")");
+    return await res.json();
+  }
+  async function init() {
+    try { live = await fetchLive(); } catch (e) { live = null; setMsg(e.message, "err"); }
+    let draft = null;
+    try { const d = localStorage.getItem(DRAFT); if (d) draft = JSON.parse(d); } catch (e) {}
+    if (draft) { data = draft; dirty = true; }
+    else { data = clone(live || {}); dirty = false; }
+    if (!data.sections) data.sections = {};
+    render();
+    updateTokenState();
+    $("#publishPanel").classList.add("open");
+  }
+
+  /* ---------- preview ---------- */
+  $("#previewBtn").addEventListener("click", () => {
+    try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {}
+    window.open("./?preview=1", "_blank");
+  });
+
+  /* ---------- token ---------- */
+  function updateTokenState() { let t = ""; try { t = localStorage.getItem(TOKEN) || ""; } catch (e) {} $("#tokenState").textContent = t ? "Token saved in this browser" : "No token saved"; }
+  $("#saveToken").addEventListener("click", () => { const v = $("#token").value.trim(); if (!v) { setMsg("Paste a token first.", "err"); return; } try { localStorage.setItem(TOKEN, v); } catch (e) {} $("#token").value = ""; updateTokenState(); setMsg("Token saved in this browser only.", "ok"); });
+  $("#forgetToken").addEventListener("click", () => { try { localStorage.removeItem(TOKEN); } catch (e) {} $("#token").value = ""; updateTokenState(); setMsg("Token removed from this browser.", "ok"); });
+
+  /* ---------- publish ---------- */
+  const b64encode = str => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); };
+  const b64decode = b64 => { const bin = atob(String(b64).replace(/\n/g, "")); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); };
+
+  $("#publishBtn").addEventListener("click", async () => {
+    let token = ""; try { token = localStorage.getItem(TOKEN) || ""; } catch (e) {}
+    if (!token) { const v = $("#token").value.trim(); if (v) { token = v; try { localStorage.setItem(TOKEN, v); } catch (e) {} $("#token").value = ""; updateTokenState(); } }
+    if (!token) { $("#publishPanel").classList.add("open"); setMsg("Add your GitHub token in Publish & Backup first.", "err"); $("#token").focus(); return; }
+    if (!confirm("Publish these changes to the live website?")) return;
+    const btn = $("#publishBtn"); btn.disabled = true; setMsg("Publishing…");
+    const api = "https://api.github.com/repos/" + REPO + "/contents/data.json";
+    const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    try {
+      let sha;
+      const g = await fetch(api + "?ref=main&t=" + Date.now(), { headers, cache: "no-store" });
+      if (g.status === 200) sha = (await g.json()).sha;
+      else if (g.status !== 404) { const j = await g.json().catch(() => ({})); throw new Error("GitHub read failed (" + g.status + "): " + (j.message || "")); }
+      const out = clone(data); delete out.__preview;
+      const body = { message: "Update site content from admin dashboard", content: b64encode(JSON.stringify(out, null, 2) + "\n"), branch: "main" };
+      if (sha) body.sha = sha;
+      const p = await fetch(api, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers), body: JSON.stringify(body) });
+      if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error("Publish failed (" + p.status + "): " + (j.message || "")); }
+      live = clone(out); try { localStorage.removeItem(DRAFT); } catch (e) {} dirty = false; updateStatus();
+      setMsg("Published! The live site updates in about a minute: https://devameer0.github.io/", "ok");
+    } catch (e) { setMsg(e.message || String(e), "err"); }
+    btn.disabled = false;
+  });
+
+  /* ---------- backup tools ---------- */
+  $("#downloadBtn").addEventListener("click", () => {
+    const out = clone(data); delete out.__preview;
+    const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "data.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("#importBtn").addEventListener("click", () => $("#importFile").click());
+  $("#importFile").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { const j = JSON.parse(await f.text()); if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("Not a data.json file"); delete j.__preview; data = j; if (!data.sections) data.sections = {}; saveDraft(); render(); setMsg("Imported. Preview or publish when ready.", "ok"); }
+    catch (err) { setMsg("Import failed: " + err.message, "err"); }
+    e.target.value = "";
+  });
+  $("#resetBtn").addEventListener("click", async () => {
+    if (!confirm("Replace your edits with what is currently on the live site?")) return;
+    try { live = await fetchLive(); data = clone(live); try { localStorage.removeItem(DRAFT); } catch (e) {} dirty = false; render(); setMsg("Reset to the live site content.", "ok"); }
+    catch (e) { setMsg(e.message, "err"); }
+  });
+  $("#discardBtn").addEventListener("click", () => {
+    if (!confirm("Discard your draft and go back to the live content?")) return;
+    try { localStorage.removeItem(DRAFT); } catch (e) {}
+    data = clone(live || {}); dirty = false; render(); setMsg("Draft discarded.", "ok");
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
