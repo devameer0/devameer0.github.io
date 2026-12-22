@@ -2,194 +2,313 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>devameer. · AI &amp; Tech Creator · Media Kit</title>
-<meta name="description" content="Devameer (@devameer0) — AI &amp; Tech Creator and Developer. Creator media kit with real X reach, top posts and collaboration formats.">
-<meta name="theme-color" content="#05060b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0e1a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%2338bdf8'%3Ed%3C/text%3E%3Ccircle cx='25' cy='22' r='2.5' fill='%2322e5c5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devameer | AI &amp; Tech Creator | Media Kit</title>
+<meta name="description" content="Devameer (@devameer0), AI &amp; Tech Creator and Developer. Creator media kit with real X reach, top posts, audience breakdown and collaboration formats.">
+<meta name="theme-color" content="#0b0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1b1c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23ffffff'%3Ed%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-
-<header class="nav-wrap">
-  <nav class="nav" aria-label="Primary">
-    <a class="brand" href="#top">devameer<span>.</span></a>
-    <div class="nav-links">
-      <a href="#reach">Reach</a>
-      <a href="#top-posts">Top Posts</a>
-      <a href="#collabs">Collabs</a>
-      <a href="#connect">Connect</a>
+<header class="navbar">
+  <div class="navbar-inner">
+    <nav class="navbar-links" aria-label="Primary">
+      <a class="navbar-link" href="#home" data-nav="home">Home</a>
+      <a class="navbar-link" href="#posts" data-nav="posts">Top Posts</a>
+      <a class="navbar-link" href="#projects" data-nav="projects">Projects</a>
+      <a class="navbar-link" href="#analytics" data-nav="analytics">Analytics</a>
+      <a class="navbar-link" href="#connect" data-nav="connect">Connect</a>
+    </nav>
+    <div class="tooltip-wrapper">
+      <a href="https://github.com/devameer0" target="_blank" rel="noopener noreferrer" class="navbar-star" aria-label="Devameer on GitHub">
+        <svg class="navbar-star-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 9c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1 .6 2.4.6 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <span class="tooltip-bubble tooltip-bottom">See what I build</span>
     </div>
-    <div class="live" title="Local time in Lagos"><span class="live-dot"></span><span class="live-txt">LIVE</span><span class="live-sep">·</span><span id="clock">--:--:--</span><span class="live-tz">WAT</span></div>
-  </nav>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="eyebrow-line"></span><span>Creator Media Kit · 2026</span></p>
-      <h1 class="display">DEVAMEER</h1>
-      <p class="tagline">AI &amp; Tech Creator <span>·</span> Developer</p>
-      <p class="lead">I post free AI tools, new model releases and hands-on tech finds on X, and I build the tools I talk about. Open for paid collaborations with AI and tech projects.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://x.com/devameer0" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z" fill="currentColor"/></svg>
-          DM on X
-        </a>
-        <a class="btn btn-ghost" href="https://t.me/devameer0" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn btn-ghost" href="https://unfair.so/@devameer0" target="_blank" rel="noopener">Unfair Page ↗</a>
-        <button class="chip" id="copyHandle" type="button" aria-label="Copy @devameer0">
-          <span>@devameer0</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        </button>
+<div class="page" id="page">
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div class="home-container" id="home">
+
+  <!-- Hero -->
+  <div class="hero-section-banner-outer">
+    <div class="hero-section-profile">
+      <div class="hero-section-avatar-wrapper">
+        <div class="user-image hero-section-avatar">
+          <img id="avatarImg" src="assets/avatar.jpg" alt="Devameer's profile photo" width="132" height="132">
+          <button type="button" class="qr-toggle-btn" id="qrToggle" aria-label="Show QR code for @devameer0 on X" aria-pressed="false">
+            <svg class="ico-qr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3h-3z"/></svg>
+            <svg class="ico-back" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-section-profile-info">
+        <div class="hero-section-profile-main">
+          <div class="hero-section-profile-name-row">
+            <h1 class="hero-section-profile-name">Devameer
+              <svg class="verified" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Verified on X"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#1d9bf0"/><path d="m8.2 12.2 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </h1>
+          </div>
+          <div class="hero-section-profile-username"><a href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer">@devameer0</a></div>
+          <div class="hero-section-profile-status-row">
+            <span class="availability-text"><span class="status-dot"></span>Open for paid collabs</span>
+          </div>
+          <div class="hero-section-profile-meta-row">
+            <span class="hero-section-profile-meta"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> On X since 2019</span>
+            <span class="hero-section-profile-dot">•</span>
+            <span class="hero-section-profile-meta"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="clock-wrap"><span id="clockTime">--:--:--</span><span class="clock-ampm" id="clockAmpm">--</span></span></span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <aside class="id-card glow reveal" aria-label="Creator identity">
-      <div class="id-top">
-        <div class="avatar">
-          <img src="assets/avatar.jpg" alt="Devameer's X profile picture" width="112" height="112">
-          <span class="online" title="Active on X"></span>
+    <div class="hero-section container">
+      <div class="about-me">
+        <div class="about-me-content">
+          <ul class="about-bio">
+            <li class="about-bio-item"><span class="about-bio-marker"></span><span>Hi, I am an <span class="bio-highlight">AI &amp; Tech Creator</span> and <span class="bio-highlight">Developer</span></span></li>
+            <li class="about-bio-item"><span class="about-bio-marker"></span><span>I post <span class="bio-highlight">free AI tools</span>, new model releases and hands-on tech finds on X, where <span class="bio-highlight">10,786</span> people follow along.</span></li>
+            <li class="about-bio-item"><span class="about-bio-marker"></span><span>I also <span class="bio-highlight">build</span> the tools I talk about, and I've done paid partnerships with <span class="bio-highlight">Google Labs</span> and <span class="bio-highlight">MotionSites</span>.</span></li>
+          </ul>
         </div>
-        <div class="id-meta">
-          <p class="id-name">Devameer <svg class="vb" viewBox="0 0 24 24" width="18" height="18" aria-label="Verified on X"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#38bdf8"/><path d="m8.2 12.2 2.5 2.5 5-5.2" fill="none" stroke="#05060b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-          <a class="id-handle" href="https://x.com/devameer0" target="_blank" rel="noopener">@devameer0</a>
-          <p class="id-role">AI &amp; Tech Creator · Developer</p>
+        <div class="hero-divider"></div>
+        <div class="community-links">
+          <a href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer" class="twitter-card">
+            <div class="twitter-card-left"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z"/></svg></div>
+            <div class="twitter-card-middle">
+              <span class="twitter-name">Devameer <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#1d9bf0"/><path d="m8.2 12.2 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="twitter-handle">@devameer0</span>
+            </div>
+            <div class="twitter-card-right"><span class="twitter-follow-btn">Follow</span></div>
+          </a>
+          <a href="https://t.me/devameer0" target="_blank" rel="noopener noreferrer" class="discord-invite">
+            <div class="discord-invite-left tg"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M21.5 4.3 18.4 19c-.2 1-.9 1.3-1.8.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 12.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.6.2 1.3 1.3z"/></svg></div>
+            <div class="discord-invite-middle">
+              <span class="discord-server-name">Telegram</span>
+              <span class="discord-server-stats"><span class="discord-online-dot"></span><span>t.me/devameer0</span></span>
+            </div>
+            <div class="discord-invite-right"><span class="discord-join-btn">Message</span></div>
+          </a>
+        </div>
+        <div class="contact-me">
+          <div class="tooltip-wrapper">
+            <a class="contact-btn" href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z"/></svg>DM on X</a>
+            <span class="tooltip-bubble tooltip-top">Send a collab DM on X</span>
+          </div>
+          <span class="contact-sep">|</span>
+          <div class="contact-links">
+            <div class="tooltip-wrapper"><a href="https://t.me/devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn" aria-label="Telegram"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M21.5 4.3 18.4 19c-.2 1-.9 1.3-1.8.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 12.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.6.2 1.3 1.3z"/></svg></span></a><span class="tooltip-bubble tooltip-top">Telegram</span></div>
+            <div class="tooltip-wrapper"><a href="https://unfair.so/@devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn" aria-label="Unfair creator page"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span></a><span class="tooltip-bubble tooltip-top">Unfair</span></div>
+            <div class="tooltip-wrapper"><a href="https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA" target="_blank" rel="noopener noreferrer" class="contact-link-btn" aria-label="Phones Tech TV on YouTube"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.3V8.7l6 3.3z"/></svg></span></a><span class="tooltip-bubble tooltip-top">Phones Tech TV</span></div>
+            <div class="tooltip-wrapper"><a href="https://github.com/devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn" aria-label="GitHub"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 9c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1 .6 2.4.6 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg></span></a><span class="tooltip-bubble tooltip-top">GitHub</span></div>
+            <div class="tooltip-wrapper"><button type="button" class="contact-link-btn" id="copyHandle" aria-label="Copy @devameer0"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></span></button><span class="tooltip-bubble tooltip-top">Copy @devameer0</span></div>
+          </div>
         </div>
       </div>
-      <p class="id-note">DM for collabs. Past paid partnerships include Google Labs and MotionSites.</p>
-      <div class="id-metrics four">
-        <div><b data-count="10786" data-fmt="k1">0</b><span>Followers</span></div>
-        <div><b data-count="144129" data-fmt="k0">0</b><span>Top Post Views</span></div>
-        <div><b data-count="345184" data-fmt="k0">0</b><span>Top 6 Reach</span></div>
-        <div><b>2019</b><span>On X Since</span></div>
-      </div>
-      <div class="id-foot"><span class="live-dot"></span><span>Open for brand collaborations</span></div>
-    </aside>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee"></div>
+    </div>
   </div>
 
-  <!-- REACH -->
-  <section class="section" id="reach">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Account &amp; reach</p>
-        <h2>The numbers behind the account</h2>
-      </div>
-      <p class="sec-sub">Pulled from public X data and the public unfair.so creator page.</p>
-    </div>
-    <div class="reach-grid">
-      <div class="stat glow reveal"><p class="s-label">X Followers</p><b class="s-val" data-count="10786" data-fmt="comma">0</b><p class="s-note">1,985+ verified followers analysed by unfair.so</p></div>
-      <div class="stat glow reveal"><p class="s-label">Total Posts on X</p><b class="s-val" data-count="281747" data-fmt="comma">0</b><p class="s-note">7,467 posts with media</p></div>
-      <div class="stat glow reveal"><p class="s-label">Median Impressions / Post</p><b class="s-val">1.7K</b><p class="s-note">unfair.so · Dec 13–19 · 177 posts</p></div>
-      <div class="stat glow reveal"><p class="s-label">Engagement Rate</p><b class="s-val">4.5%</b><p class="s-note">unfair.so creator page</p></div>
-      <div class="stat glow reveal"><p class="s-label">Top Post Views</p><b class="s-val" data-count="144129" data-fmt="comma">0</b><p class="s-note">Pinned post · Dec 12 · 1,543 bookmarks</p></div>
-      <div class="stat glow reveal"><p class="s-label">Avg. Engagement · Top 6</p><b class="s-val" data-count="1322" data-fmt="comma">0</b><p class="s-note">Likes, reposts, bookmarks, replies, quotes</p></div>
-      <div class="stat glow reveal"><p class="s-label">Avg. Bookmarks · Top 6</p><b class="s-val" data-count="626" data-fmt="comma">0</b><p class="s-note">People saving posts to come back to</p></div>
-      <div class="stat glow reveal"><p class="s-label">Paid Partnerships</p><b class="s-val">2</b><p class="s-note">Listed on unfair.so · Google Labs, MotionSites</p></div>
-    </div>
+  <!-- Topics -->
+  <section class="skill-section" id="topics">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>What I Post About</h2>
+    <div class="marquee-container"><div class="marquee" id="mq1"></div></div>
+    <div class="marquee-container"><div class="marquee reverse" id="mq2"></div></div>
+  </section>
 
-    <div class="aud-grid">
-      <div class="aud glow reveal">
-        <div class="aud-head"><h3>Where the audience is</h3><span>unfair.so</span></div>
-        <div class="bars" id="countryBars"></div>
-      </div>
-      <div class="aud glow reveal">
-        <div class="aud-head"><h3>Audience age</h3><span>unfair.so</span></div>
-        <div class="bars" id="ageBars"></div>
-      </div>
-      <div class="aud glow reveal">
-        <div class="aud-head"><h3>What I post about</h3><span>December 2026</span></div>
-        <div class="niche">
-          <span>Free AI tools</span><span>AI models &amp; releases</span><span>AI video &amp; image tools</span><span>Coding agents &amp; APIs</span><span>Design resources</span><span>Creator campaigns</span>
+  <!-- Collabs & partnerships (timeline) -->
+  <div>
+  <section class="experience-section" id="collabs">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>Collabs &amp; Partnerships</h2>
+    <div class="exp-timeline-container">
+      <div class="exp-timeline-line"></div>
+
+      <div class="exp-timeline-item">
+        <div class="exp-timeline-dot present"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-header-left">
+              <div class="exp-logo"><img class="exp-logo-img" src="assets/avatar.jpg" alt="" loading="lazy"></div>
+              <div class="exp-company-info">
+                <div class="exp-company-row">
+                  <span class="exp-company-name">@devameer0 on X</span>
+                  <div class="exp-company-icons">
+                    <a href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer" class="exp-company-link" aria-label="Open @devameer0 on X"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+                    <span class="exp-status-badge present"><span class="exp-status-dot present">●</span> Active</span>
+                  </div>
+                </div>
+                <div class="exp-role-text">AI &amp; Tech Creator · Developer</div>
+              </div>
+            </div>
+            <div class="exp-header-right">
+              <div class="exp-meta"><span>2019 - Now</span></div>
+              <button class="exp-expand-btn" aria-label="Toggle details" aria-expanded="false"><svg class="exp-expand-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="exp-details"><ul class="exp-bullets">
+            <li>281,747 posts on X, sharing free AI tools, model news and tech finds</li>
+            <li>10,786 followers, with a top December post at 144,129 views</li>
+            <li>4.5% engagement rate and 1.7K median impressions per post (unfair.so)</li>
+          </ul></div>
         </div>
-        <p class="aud-foot">Main topics across my posts this December, from free AI tool lists to model news and launch posts.</p>
+      </div>
+
+      <div class="exp-timeline-item">
+        <div class="exp-timeline-dot past"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-header-left">
+              <div class="exp-logo logo-letter">G</div>
+              <div class="exp-company-info">
+                <div class="exp-company-row">
+                  <span class="exp-company-name">Google Labs · Pillowfort</span>
+                  <div class="exp-company-icons"><span class="exp-status-badge past"><span class="exp-status-dot past">●</span> Paid</span></div>
+                </div>
+                <div class="exp-role-text">Paid partnership</div>
+              </div>
+            </div>
+            <div class="exp-header-right">
+              <div class="exp-meta"><span>Listed on unfair.so</span></div>
+              <button class="exp-expand-btn" aria-label="Toggle details" aria-expanded="false"><svg class="exp-expand-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="exp-details"><ul class="exp-bullets"><li>Past paid partnership listed on my unfair.so creator page</li></ul></div>
+        </div>
+      </div>
+
+      <div class="exp-timeline-item">
+        <div class="exp-timeline-dot past"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-header-left">
+              <div class="exp-logo logo-letter">M</div>
+              <div class="exp-company-info">
+                <div class="exp-company-row">
+                  <span class="exp-company-name">MotionSites</span>
+                  <div class="exp-company-icons"><span class="exp-status-badge past"><span class="exp-status-dot past">●</span> Paid</span></div>
+                </div>
+                <div class="exp-role-text">Paid partnership</div>
+              </div>
+            </div>
+            <div class="exp-header-right">
+              <div class="exp-meta"><span>Listed on unfair.so</span></div>
+              <button class="exp-expand-btn" aria-label="Toggle details" aria-expanded="false"><svg class="exp-expand-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="exp-details"><ul class="exp-bullets"><li>Past paid partnership listed on my unfair.so creator page</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calendar-container" id="calendar"></div>
+  </section>
+  </div>
+
+  <!-- Top posts -->
+  <section class="project-section" id="posts">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>Top Posts</h2>
+    <div class="sort-row" role="tablist" aria-label="Sort top posts">
+      <button type="button" class="sort-tab active" data-sort="views" role="tab" aria-selected="true">Most views</button>
+      <button type="button" class="sort-tab" data-sort="eng" role="tab" aria-selected="false">Most engagement</button>
+      <button type="button" class="sort-tab" data-sort="bm" role="tab" aria-selected="false">Most bookmarks</button>
+    </div>
+    <div id="postList"></div>
+  </section>
+
+  <!-- Projects -->
+  <section class="project-section" id="projects">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>My Projects</h2>
+    <div id="projectList"></div>
+    <div class="view-all-projects right-side">
+      <a class="view-all-btn" href="https://github.com/devameer0" target="_blank" rel="noopener noreferrer"><span>More on GitHub</span><svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Collab formats (/uses slot) -->
+  <section class="project-section" id="formats">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>/collabs</h2>
+    <div class="uses-section-content">
+      <span>Want to work together? These are the collaboration formats brands and projects can book with me.</span>
+      <div class="format-list" id="formatList"></div>
+      <a class="uses-section-link" href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer"><span>Ask for rates on X</span><svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Analytics -->
+  <section class="project-section" id="analytics">
+    <h2 class="card-title"><i class="corner top left"></i><i class="corner top right"></i><i class="corner bottom left"></i><i class="corner bottom right"></i>/analytics</h2>
+    <div class="analytics-stats">
+      <div class="analytics-stat-card"><span class="analytics-stat-label">X Followers</span><span class="analytics-stat-value" data-count="10786">10,786</span><span class="analytics-stat-change analytics-stat-change-neutral">public X profile</span></div>
+      <div class="analytics-stat-card"><span class="analytics-stat-label">Total Posts on X</span><span class="analytics-stat-value" data-count="281747">281,747</span><span class="analytics-stat-change analytics-stat-change-neutral">7,467 posts with media</span></div>
+      <div class="analytics-stat-card"><span class="analytics-stat-label">Top Post Views</span><span class="analytics-stat-value" data-count="144129">144,129</span><span class="analytics-stat-change analytics-stat-change-neutral">pinned post · Dec 12</span></div>
+      <div class="analytics-stat-card"><span class="analytics-stat-label">Top 6 Reach</span><span class="analytics-stat-value" data-count="345184">345,184</span><span class="analytics-stat-change analytics-stat-change-neutral">combined views · December</span></div>
+      <div class="analytics-stat-card"><span class="analytics-stat-label">Median Impressions / Post</span><span class="analytics-stat-value">1.7K</span><span class="analytics-stat-change analytics-stat-change-neutral">unfair.so · Dec 13–19</span></div>
+      <div class="analytics-stat-card"><span class="analytics-stat-label">Engagement Rate</span><span class="analytics-stat-value">4.5%</span><span class="analytics-stat-change analytics-stat-change-neutral">unfair.so creator page</span></div>
+    </div>
+
+    <div class="analytics-chart-card">
+      <div class="analytics-chart-topbar">
+        <div class="analytics-chart-topbar-left">
+          <svg class="analytics-chart-gear" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          <span class="analytics-chart-codelabel">~/top-posts.tsx</span>
+        </div>
+        <div class="analytics-period-tabs" role="tablist" aria-label="Chart metric">
+          <button type="button" role="tab" aria-selected="true" class="analytics-period-tab analytics-period-tab-active" data-metric="views">Views</button>
+          <button type="button" role="tab" aria-selected="false" class="analytics-period-tab" data-metric="eng">Engagement</button>
+          <button type="button" role="tab" aria-selected="false" class="analytics-period-tab" data-metric="bm">Bookmarks</button>
+        </div>
+      </div>
+      <div class="analytics-chart-legend" id="chartLegend"></div>
+      <div class="analytics-chart" id="chart" role="img" aria-label="Top December posts chart"></div>
+    </div>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-head"><span>Where the audience is</span><span class="src">unfair.so</span></div>
+        <div id="countryBars"></div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-head"><span>Audience age</span><span class="src">unfair.so</span></div>
+        <div id="ageBars"></div>
       </div>
     </div>
   </section>
 
-  <!-- TOP POSTS -->
-  <section class="section" id="top-posts">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Proof of reach</p>
-        <h2>Top-performing posts</h2>
-      </div>
-      <p class="sec-sub">My six highest-viewed posts on X this December, with their real public numbers.</p>
-    </div>
-    <div class="filters reveal" id="sorts" role="tablist" aria-label="Sort top posts">
-      <button class="pill on" data-s="views" role="tab" aria-selected="true">Most views</button>
-      <button class="pill" data-s="eng" role="tab" aria-selected="false">Most engagement</button>
-      <button class="pill" data-s="bm" role="tab" aria-selected="false">Most bookmarks</button>
-    </div>
-    <div class="top-posts" id="topPosts"></div>
-  </section>
-
-  <!-- COLLABS -->
-  <section class="section" id="collabs">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Work together</p>
-        <h2>Collaboration formats</h2>
-      </div>
-      <p class="sec-sub">What brands and projects can book. Message me for rates and availability.</p>
-    </div>
-    <div class="formats">
-      <div class="fmt glow reveal"><span class="f-num">01</span><div class="c-ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z" fill="currentColor"/></svg></div><h3>Sponsored X Posts</h3><p>A post about your product, written in my own voice so it reads like the posts my audience already saves and shares.</p></div>
-      <div class="fmt glow reveal"><span class="f-num">02</span><div class="c-ico"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg></div><h3>Product Demo &amp; Walkthrough Videos</h3><p>Screen-recorded walkthroughs that show your tool working, step by step, so people can see it before they try it.</p></div>
-      <div class="fmt glow reveal"><span class="f-num">03</span><div class="c-ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>AI Tool Launch Threads</h3><p>List-style posts and threads that put a new AI tool in front of people looking for their next tool to try.</p></div>
-      <div class="fmt glow reveal"><span class="f-num">04</span><div class="c-ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 10v4h3l7 4V6l-7 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Creator Campaigns</h3><p>Longer pushes across several posts, quotes or reposts for launches, campaigns and community growth.</p></div>
-    </div>
-    <div class="past reveal">
-      <span class="past-label">Past paid partnerships</span>
-      <span class="past-chip">Google Labs · Pillowfort</span>
-      <span class="past-chip">MotionSites</span>
-    </div>
-  </section>
-
-  <!-- BUILDS -->
-  <section class="section" id="builds">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Builder credibility</p>
-        <h2>I build and test the tech I cover</h2>
-      </div>
-      <p class="sec-sub">A few public tools I've shipped, so sponsors know the reviews come from someone who builds.</p>
-    </div>
-    <div class="builds" id="builds-grid"></div>
-  </section>
-
-  <section class="section connect" id="connect">
-    <div class="connect-panel glow reveal">
-      <p class="kicker">Book a collaboration</p>
-      <h2>Let's work together</h2>
-      <p class="connect-sub">Send a DM on X or a message on Telegram with your project and timeline.</p>
-      <div class="dock">
-        <a class="dock-item glow" href="https://x.com/devameer0" target="_blank" rel="noopener"><span class="di-ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z" fill="currentColor"/></svg></span><span class="di-txt"><b>X</b><small>@devameer0</small></span></a>
-        <a class="dock-item glow" href="https://t.me/devameer0" target="_blank" rel="noopener"><span class="di-ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M21 4.5 3.6 11.2c-.8.3-.8 1.2 0 1.5l4.4 1.4 1.7 5c.2.6.9.7 1.3.2l2.3-2.4 4.3 3.1c.5.4 1.2.1 1.3-.5L21.9 5.4c.2-.6-.3-1.1-.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 14.1 9.5-6.3-7.4 7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="di-txt"><b>Telegram</b><small>t.me/devameer0</small></span></a>
-        <a class="dock-item glow" href="https://unfair.so/@devameer0" target="_blank" rel="noopener"><span class="di-ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="di-txt"><b>Unfair</b><small>unfair.so/@devameer0</small></span></a>
-        <a class="dock-item glow" href="https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA" target="_blank" rel="noopener"><span class="di-ico"><svg viewBox="0 0 24 24" width="17" height="17"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span class="di-txt"><b>YouTube</b><small>Phones Tech TV</small></span></a>
-        <a class="dock-item glow" href="https://github.com/devameer0" target="_blank" rel="noopener"><span class="di-ico"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 9c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.9c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg></span><span class="di-txt"><b>GitHub</b><small>devameer0</small></span></a>
+  <!-- Connect -->
+  <section class="contact-me-section" id="connect">
+    <div class="contact-me-card">
+      <h3 class="contact-me-title">Let's Connect</h3>
+      <p class="contact-me-description">DM me on X or Telegram with your project and timeline</p>
+      <div class="contact-links">
+        <a href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M4 4l7.2 9.3L4.4 20h2.1l5.6-5.6L16.4 20H20l-7.5-9.7L18.9 4h-2.1l-5.1 5.2L8 4z"/></svg></span>Twitter</a>
+        <a href="https://t.me/devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M21.5 4.3 18.4 19c-.2 1-.9 1.3-1.8.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 12.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.6.2 1.3 1.3z"/></svg></span>Telegram</a>
+        <a href="https://unfair.so/@devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span>Unfair</a>
+        <a href="https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA" target="_blank" rel="noopener noreferrer" class="contact-link-btn"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.3V8.7l6 3.3z"/></svg></span>YouTube</a>
+        <a href="https://github.com/devameer0" target="_blank" rel="noopener noreferrer" class="contact-link-btn"><span class="contact-link-icon"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.7 9c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1 .6 2.4.6 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg></span>GitHub</a>
       </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <span class="brand small">devameer<span>.</span></span>
-    <span>© 2026 · Creator media kit · Stats from public X data and unfair.so</span>
-    <a href="#top">Back to top ↑</a>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-quote">"Save this and thank me later."</div>
+      <div class="footer-info">
+        <div class="footer-made">Made by <a href="https://x.com/devameer0" target="_blank" rel="noopener noreferrer">@devameer0</a></div>
+        <div class="footer-bottom">
+          <span class="footer-copyright">2026. All rights reserved</span>
+          <span class="footer-visitors" id="footerClock">--:--:--</span>
+        </div>
+      </div>
+    </div>
   </footer>
-</main>
-
-<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard.</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied @devameer0</div>
 <script src="app.js"></script>
 </body>
 </html>
