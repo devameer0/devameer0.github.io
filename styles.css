@@ -72,10 +72,10 @@ button { font: inherit; }
 .verified { flex-shrink: 0; }
 .hero-section-profile-username { display: flex; align-items: center; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: .85rem; color: #b4b4b4; }
 .hero-section-profile-username a { text-decoration: none; color: #b4b4b4; }
-.hero-section-profile-username a:hover { text-decoration: underline; }
+.hero-section-profile-username a:hover { color: #fff; }
 .hero-section-profile-dot { margin: 0 8px; font-size: 1em; color: #444; }
 .hero-section-profile-status-row { display: flex; align-items: center; margin: 2px 0; gap: 8px; font-size: .85em; }
-.availability-text { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; margin-left: 0; }
+.availability-text { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #fff; text-decoration: none; margin-left: 0; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #02ff67; box-shadow: rgba(2,255,103,.5) 0 0 6px; animation: pulse-dot 1.2s ease infinite; }
 .hero-section-profile-meta-row { display: flex; align-items: center; margin-top: 2px; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: #b4b4b4; }
 .hero-section-profile-meta { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -307,9 +307,9 @@ button { font: inherit; }
 .post-views small { font-family: Figtree, sans-serif; font-size: .72rem; font-weight: 400; color: #b3b3b3; margin-left: 6px; }
 .post-rank { font-family: "JetBrains Mono", monospace; font-size: .7rem; color: #888; }
 .sort-row { display: flex; gap: 16px; margin: 4px 0 6px; }
-.sort-tab { padding: 2px 0; background: transparent; border: none; border-bottom: 2px solid transparent; font-size: .75rem; color: #666; cursor: pointer; transition: color .2s, border-color .2s; }
+.sort-tab { padding: 2px 8px; border-radius: 999px; background: transparent; border: none; border-bottom: 2px solid transparent; font-size: .75rem; color: #666; cursor: pointer; transition: color .2s, border-color .2s; }
 .sort-tab:hover { color: #b3b3b3; }
-.sort-tab.active { color: #fff; border-bottom-color: #fff; }
+.sort-tab.active { color: #0b0d0e; background: #fff; border-bottom-color: transparent; }
 
 @media (max-width: 700px) {
   .project-section { padding: 0 25px; }
@@ -371,9 +371,9 @@ button { font: inherit; }
 .analytics-chart-gear { color: #888; }
 .analytics-chart-codelabel { font-family: "JetBrains Mono", monospace; font-size: .78rem; color: #f59e0b; letter-spacing: .2px; }
 .analytics-period-tabs { display: flex; align-items: center; gap: 16px; }
-.analytics-period-tab { padding: 2px 0; background: transparent; border: none; border-bottom: 2px solid transparent; font-family: Figtree, sans-serif; font-size: .75rem; color: #666; cursor: pointer; transition: color .2s, border-color .2s; }
+.analytics-period-tab { padding: 2px 8px; border-radius: 999px; background: transparent; border: none; border-bottom: 2px solid transparent; font-family: Figtree, sans-serif; font-size: .75rem; color: #666; cursor: pointer; transition: color .2s, border-color .2s; }
 .analytics-period-tab:hover { color: #b3b3b3; }
-.analytics-period-tab-active { color: #fff; border-bottom-color: #fff; }
+.analytics-period-tab-active { color: #0b0d0e; background: #fff; border-bottom-color: transparent; }
 .analytics-chart-legend { display: flex; justify-content: flex-end; gap: 14px; align-items: center; margin: 12px 0; }
 .analytics-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; color: #b3b3b3; }
 .analytics-legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
@@ -416,7 +416,7 @@ button { font: inherit; }
 .footer-content { max-width: 700px; margin: 0 auto; padding: 0 25px; text-align: center; }
 .footer-quote { font-size: 1rem; color: #b3b3b3; font-style: italic; margin-bottom: 24px; line-height: 1.6; }
 .footer-made { font-size: .9rem; color: #fff; margin-bottom: 16px; font-weight: 500; }
-.footer-made a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer-made a { color: #fff; text-decoration: none; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: #666; }
 .footer-copyright { font-family: "JetBrains Mono", monospace; }
 .footer-visitors { font-family: "JetBrains Mono", monospace; color: #888; }
@@ -522,3 +522,20 @@ html.reveal-on .rv.in { opacity: 1; transform: none; }
 .card-logo-icon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #1a1b1c; color: #fff; }
 .card-logo-icon svg { width: 20px; height: 20px; }
 .discord-invite-left img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* v4: no underlines anywhere, live visitors, live GitHub line */
+a, a:hover, a:focus, a:visited, a:active, u, ins { text-decoration: none !important; }
+* { text-decoration-line: none; }
+.live-visits { border: 1.5px dashed #444; background: rgba(11, 13, 14, 0.78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 14px 16px; margin-bottom: 14px; }
+.live-visits-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.live-visits-title { font-size: .85rem; color: #b3b3b3; font-weight: 500; }
+.live-badge { display: inline-flex; align-items: center; gap: 5px; font-family: "JetBrains Mono", monospace; font-size: .66rem; font-weight: 600; letter-spacing: .08em; color: #4ade80; border: 1px solid rgba(74, 222, 128, .35); border-radius: 999px; padding: 2px 7px; background: rgba(74, 222, 128, .08); }
+.live-badge i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, .6); animation: livePulse 1.6s ease-out infinite; }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .6); } 100% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } }
+.live-visits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.live-visit { display: flex; flex-direction: column; gap: 2px; }
+.live-visit-value { font-size: 1.6rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.live-visit-label { font-size: .78rem; color: #999; }
+.gh-live { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: .78rem; color: #b3b3b3; }
+@media (prefers-reduced-motion: reduce) { .live-badge i { animation: none; } }

@@ -2,11 +2,27 @@
   "use strict";
   /* ===== data-driven content (data.json, admin draft preview, inline fallback) ===== */
   const FALLBACK_DATA = {"sections": {"bio": true, "socialCards": true, "topics": true, "collabsTimeline": true, "githubCalendar": true, "topPosts": true, "projects": true, "collabFormats": true, "analytics": true, "audience": true, "connect": true, "footer": true, "bgDots": true}, "titles": {"topics": "What I Post About", "collabs": "Collabs & Partnerships", "topPosts": "Top Posts", "projects": "My Projects", "collabFormats": "/collabs", "analytics": "/analytics"}, "profile": {"name": "Devameer", "handle": "@devameer0", "verified": true, "statusText": "Open for paid collabs", "sinceText": "On X since 2019", "avatarUrl": "assets/avatar.jpg", "qrUrl": "assets/qr-x.png", "dmUrl": "https://x.com/devameer0", "dmLabel": "DM on X"}, "bioBullets": ["Hi, I am an **AI & Tech Creator** and **Developer**", "I post **free AI tools**, new model releases and hands-on tech finds on X, where **10,786** people follow along.", "I also **build** the tools I talk about, and I've done paid partnerships with **Google Labs** and **MotionSites**."], "socialCards": [{"platform": "x", "title": "Devameer", "subtitle": "@devameer0", "buttonText": "Follow", "url": "https://x.com/devameer0", "verified": true}, {"platform": "telegram", "title": "Telegram", "subtitle": "t.me/devameer0", "buttonText": "Message", "url": "https://t.me/devameer0"}], "actionLinks": [{"label": "Telegram", "icon": "telegram", "url": "https://t.me/devameer0"}, {"label": "Unfair", "icon": "star", "url": "https://unfair.so/@devameer0"}, {"label": "Phones Tech TV", "icon": "youtube", "url": "https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA"}, {"label": "GitHub", "icon": "github", "url": "https://github.com/devameer0"}], "topicsRow1": ["Free AI tools", "AI models & releases", "AI video & image tools", "Coding agents & APIs", "Design resources", "Creator campaigns"], "topicsRow2": ["Sponsored X Posts", "Product Walkthroughs", "AI Tool Launch Threads", "Creator Campaigns", "Web Tools", "Android Apps", "YouTube Shorts"], "partnerships": [{"name": "@devameer0 on X", "role": "AI & Tech Creator · Developer", "badge": "Active", "period": "2019 - Now", "url": "https://x.com/devameer0", "logo": "assets/avatar.jpg", "active": true, "details": ["281,747 posts on X, sharing free AI tools, model news and tech finds", "10,786 followers, with a top December post at 144,129 views", "4.5% engagement rate and 1.7K median impressions per post (unfair.so)"]}, {"name": "Google Labs · Pillowfort", "role": "Paid partnership", "badge": "Paid", "period": "Listed on unfair.so", "url": "", "logo": "", "active": false, "details": ["Past paid partnership listed on my unfair.so creator page"]}, {"name": "MotionSites", "role": "Paid partnership", "badge": "Paid", "period": "Listed on unfair.so", "url": "", "logo": "", "active": false, "details": ["Past paid partnership listed on my unfair.so creator page"]}], "github": {"username": "devameer0", "contributionsText": "100 contributions in the last year", "startDate": "2025-12-21", "levels": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000004000004000020000000000000004040000000000000000000000000041"}, "topPosts": [{"id": "2131633529704362298", "date": "Dec 12", "text": "free uncensored ai tools\n\n1. shannon ai\n2. piwi ai\n3. ponki\n\nsave this and thank me later", "views": 144129, "likes": 1055, "reposts": 124, "bookmarks": 1543, "replies": 78, "url": "https://x.com/devameer0/status/2131633529704362298", "pinned": true}, {"id": "2128353541316075949", "date": "Dec 3", "text": "10 UNCENSORED AI MODELS YOU CAN ACCESS VIA API\nNo local setup needed. Some are free.\n\nCompare API providers, pricing, and find the cheapest option. save this rn. you will need it", "views": 107576, "likes": 1190, "reposts": 206, "bookmarks": 1340, "replies": 87, "url": "https://x.com/devameer0/status/2128353541316075949", "pinned": false}, {"id": "2129546394956693620", "date": "Dec 6", "text": "FREE ACCESS TO MULTIPLE POWERFUL AI MODELS\nInfinall AI gives you access to:\n- Claude Opus 5.5\n- Claude Sonnet 5.5\n- Fable 5.2\n- GPT-6.2 Astra\n- GPT-6.2 Sol\nUnlimited usage shown on the free plan thank me later!", "views": 32481, "likes": 418, "reposts": 39, "bookmarks": 367, "replies": 61, "url": "https://x.com/devameer0/status/2129546394956693620", "pinned": false}, {"id": "2130906898866098339", "date": "Dec 10", "text": "uncensored AI with 300+ models is crazy\n\nsave this for later", "views": 27508, "likes": 238, "reposts": 26, "bookmarks": 208, "replies": 70, "url": "https://x.com/devameer0/status/2130906898866098339", "pinned": false}, {"id": "2128025364098162814", "date": "Dec 2", "text": "fu*cking free ai video generator with sound\n\nno account. no watermark. save it", "views": 17711, "likes": 210, "reposts": 20, "bookmarks": 159, "replies": 66, "url": "https://x.com/devameer0/status/2128025364098162814", "pinned": false}, {"id": "2133453884248948786", "date": "Dec 17", "text": "3 FREE UNCENSORED AI CHAT TOOLS\n\nNo email, No login,\nJust open and start chatting\nSave it rn", "views": 15779, "likes": 194, "reposts": 24, "bookmarks": 138, "replies": 71, "url": "https://x.com/devameer0/status/2133453884248948786", "pinned": false}], "projects": [{"name": "Freeline", "description": "A free AI tools finder with 80 tools, sorted by what they make.", "image": "assets/projects/freeline.webp", "badge": "80 free AI tools", "liveUrl": "https://freeline-ai.github.io/", "liveLabel": "Live", "githubUrl": "https://github.com/freeline-ai/freeline-ai.github.io", "tags": ["Free AI tools", "Web app", "GitHub Pages"]}, {"name": "StackLeak", "description": "A real-time website tech-stack and leak scanner.", "image": "assets/projects/stackleak.webp", "badge": "Tech-stack & leak scanner", "liveUrl": "https://screen-walkthrough.onrender.com", "liveLabel": "Live", "githubUrl": "https://github.com/devameer0/screen-walkthrough-web", "tags": ["Website scanner", "Real-time", "Render"]}, {"name": "VoiceForce", "description": "A hands-free Android voice controller that works in English and Hausa.", "image": "assets/projects/voiceforce.webp", "badge": "Android · v1.0.0 APK", "liveUrl": "https://github.com/devameer0/voiceforce-android/releases/tag/v1.0.0", "liveLabel": "APK", "githubUrl": "https://github.com/devameer0/voiceforce-android", "tags": ["Android", "Voice control", "English & Hausa"]}, {"name": "X Reputation", "description": "Type an X username and get a reputation report with score, trend and follower quality.", "image": "assets/projects/xreputation.webp", "badge": "Account reputation report", "liveUrl": "https://devameer0.github.io/x-reputation/", "liveLabel": "Live", "githubUrl": "https://github.com/devameer0/x-reputation", "tags": ["X accounts", "Reputation score", "GitHub Pages"]}], "projectsMoreText": "More on GitHub", "projectsMoreUrl": "https://github.com/devameer0", "collabIntro": "Want to work together? These are the collaboration formats brands and projects can book with me.", "collabFormats": [{"title": "Sponsored X Posts", "description": "A post about your product, written in my own voice so it reads like the posts my audience already saves and shares."}, {"title": "Product Demo & Walkthrough Videos", "description": "Screen-recorded walkthroughs that show your tool working, step by step, so people can see it before they try it."}, {"title": "AI Tool Launch Threads", "description": "List-style posts and threads that put a new AI tool in front of people looking for their next tool to try."}, {"title": "Creator Campaigns", "description": "Longer pushes across several posts, quotes or reposts for launches, campaigns and community growth."}], "collabCtaText": "Ask for rates on X", "collabCtaUrl": "https://x.com/devameer0", "analyticsStats": [{"label": "X Followers", "value": "10,786", "sublabel": "public X profile"}, {"label": "Total Posts on X", "value": "281,747", "sublabel": "7,467 posts with media"}, {"label": "Top Post Views", "value": "144,129", "sublabel": "pinned post · Dec 12"}, {"label": "Top 6 Reach", "value": "345,184", "sublabel": "combined views · December"}, {"label": "Median Impressions / Post", "value": "1.7K", "sublabel": "unfair.so · Dec 13–19"}, {"label": "Engagement Rate", "value": "4.5%", "sublabel": "unfair.so creator page"}], "audienceCountries": [{"name": "Nigeria", "percent": 28}, {"name": "United States", "percent": 25}, {"name": "Indonesia", "percent": 10}, {"name": "India", "percent": 9}, {"name": "Japan", "percent": 4}, {"name": "Other", "percent": 24}], "audienceAges": [{"label": "25–34", "percent": 48}, {"label": "18–24", "percent": 27.6}, {"label": "35–44", "percent": 14.3}, {"label": "45–54", "percent": 4.1}, {"label": "13–17", "percent": 2}, {"label": "55+", "percent": 4}], "connectTitle": "Let's Connect", "connectDescription": "DM me on X or Telegram with your project and timeline", "connectLinks": [{"label": "Twitter", "icon": "x", "url": "https://x.com/devameer0"}, {"label": "Telegram", "icon": "telegram", "url": "https://t.me/devameer0"}, {"label": "Unfair", "icon": "star", "url": "https://unfair.so/@devameer0"}, {"label": "YouTube", "icon": "youtube", "url": "https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA"}, {"label": "GitHub", "icon": "github", "url": "https://github.com/devameer0"}], "footer": {"quote": "\"Save this and thank me later.\"", "creditText": "@devameer0", "creditUrl": "https://x.com/devameer0", "copyright": "2026. All rights reserved"}};
+  const API = "https://qfwtrkljxmotpfecbvro.supabase.co/functions/v1/portfolio-api";
+  const withTimeout = (url, opts, ms) => {
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = setTimeout(() => { if (ctl) ctl.abort(); }, ms);
+    return fetch(url, Object.assign({}, opts, ctl ? { signal: ctl.signal } : {})).finally(() => clearTimeout(t));
+  };
+  let REMOTE_VISITS = null;
   async function loadData() {
     const preview = new URLSearchParams(location.search).get("preview") === "1";
     if (preview) {
       try { const d = localStorage.getItem("devameer_portfolio_draft"); if (d) { const j = JSON.parse(d); j.__preview = true; return j; } } catch (e) {}
     }
+    // Live content from Supabase (admin publishes here instantly), then data.json, then inline fallback.
+    try {
+      const res = await withTimeout(API + "?action=state&t=" + Date.now(), { cache: "no-store" }, 6000);
+      if (res.ok) {
+        const j = await res.json();
+        if (j && j.visits) REMOTE_VISITS = j.visits;
+        if (j && j.data && typeof j.data === "object" && !Array.isArray(j.data) && j.data.profile) return j.data;
+      }
+    } catch (e) {}
     try {
       const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) return await res.json();
@@ -418,6 +434,53 @@
   }
   addEventListener("scroll", updateNav, { passive: true }); updateNav();
 
+  /* live visitors + page views (Supabase) */
+  (function liveVisits() {
+    const stats = $(".analytics-stats"); if (!stats) return;
+    const box = document.createElement("div");
+    box.className = "live-visits"; box.id = "liveVisits";
+    box.innerHTML = '<div class="live-visits-head"><span class="live-badge"><i></i>LIVE</span><span class="live-visits-title">Website traffic</span></div>' +
+      '<div class="live-visits-grid"><div class="live-visit"><span class="live-visit-value" id="liveVisitors">–</span><span class="live-visit-label">Live Visitors</span></div>' +
+      '<div class="live-visit"><span class="live-visit-value" id="liveViews">–</span><span class="live-visit-label">Live Page Views</span></div></div>';
+    stats.parentNode.insertBefore(box, stats);
+    const fmt = n => Number(n || 0).toLocaleString("en-US");
+    const show = v => { if (!v) return; $("#liveVisitors").textContent = fmt(v.unique_visitors); $("#liveViews").textContent = fmt(v.total_views); };
+    show(REMOTE_VISITS);
+    if (DATA.__preview) return;
+    let isNew = false;
+    try { isNew = !localStorage.getItem("devameer_portfolio_visitor"); if (isNew) localStorage.setItem("devameer_portfolio_visitor", "1"); } catch (e) {}
+    fetch(API + "?action=visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ isNewVisitor: isNew }), cache: "no-store" })
+      .then(r => r.ok ? r.json() : null).then(show).catch(() => {});
+  })();
+
+  /* live public GitHub info */
+  (function liveGithub() {
+    const cal = $("#calendar"); if (!cal || sectionFlags.githubCalendar === false) return;
+    const user = encodeURIComponent((DATA.github && DATA.github.username) || "devameer0");
+    const line = document.createElement("div");
+    line.className = "gh-live"; line.id = "ghLive";
+    line.innerHTML = '<span class="live-badge"><i></i>LIVE</span><span class="gh-live-text" id="ghLiveText">Checking GitHub…</span>';
+    cal.appendChild(line);
+    const ago = iso => {
+      const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+      if (s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago";
+      if (s < 86400) return Math.round(s / 3600) + " h ago";
+      const d = Math.round(s / 86400); return d + (d === 1 ? " day ago" : " days ago");
+    };
+    Promise.all([
+      fetch("https://api.github.com/users/" + user, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("https://api.github.com/users/" + user + "/events/public?per_page=10", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([u, ev]) => {
+      const parts = [];
+      if (u && typeof u.public_repos === "number") parts.push(u.public_repos + " public repos");
+      if (Array.isArray(ev) && ev.length) {
+        const e = ev[0];
+        parts.push("latest activity " + ago(e.created_at) + (e.repo && e.repo.name ? " · " + e.repo.name : ""));
+      }
+      $("#ghLiveText").textContent = parts.length ? parts.join(" · ") : "GitHub live data unavailable right now";
+    });
+  })();
+
   /* click spark burst (same behaviour as the reference: 12 sparks, radius 20, size 12, 500ms, ease-out, extra scale 1.2) */
   (function sparks() {
     const page = $("#page"), cv = $("#sparks"), ctx = cv.getContext("2d");
@@ -454,7 +517,8 @@
     const pointer = { x: -9999, y: -9999, active: false };
     const COLORS = [[236, 244, 255], [165, 225, 255], [96, 165, 250], [125, 211, 252]];
     function spawn(initial) {
-      const r = 0.8 + Math.random() * 1.4;
+      const mob = W < 700;
+      const r = mob ? 1.1 + Math.random() * 1.5 : 0.8 + Math.random() * 1.4;
       const ang = Math.random() * Math.PI * 2;
       const sp = 0.12 + Math.random() * 0.28;
       return {
@@ -463,7 +527,7 @@
         sp, head: ang, turn: (Math.random() - .5) * 0.01,
         turnT: 60 + Math.random() * 240,
         r, c: COLORS[Math.floor(Math.random() * COLORS.length * (Math.random() < .6 ? .5 : 1))],
-        a: 0.25 + Math.random() * 0.6, tw: 0.6 + Math.random() * 1.2, ph: Math.random() * Math.PI * 2,
+        a: mob ? 0.55 + Math.random() * 0.45 : 0.3 + Math.random() * 0.6, tw: 0.6 + Math.random() * 1.2, ph: Math.random() * Math.PI * 2,
         depth: 0.4 + Math.random() * 0.6
       };
     }
@@ -480,11 +544,11 @@
       ctx.clearRect(0, 0, W, H);
       for (const d of dots) {
         const tw = 0.72 + 0.28 * Math.sin(t * d.tw + d.ph);
-        const a = Math.min(0.85, d.a * tw);
+        const a = Math.min(W < 700 ? 1 : 0.9, d.a * tw);
         const [cr, cg, cb] = d.c;
         // soft glow halo for a firefly feel, kept tiny
         const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3.2);
-        g.addColorStop(0, "rgba(" + cr + "," + cg + "," + cb + "," + (a * 0.35).toFixed(3) + ")");
+        g.addColorStop(0, "rgba(" + cr + "," + cg + "," + cb + "," + (a * (W < 700 ? 0.55 : 0.4)).toFixed(3) + ")");
         g.addColorStop(1, "rgba(" + cr + "," + cg + "," + cb + ",0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "rgba(" + cr + "," + cg + "," + cb + "," + a.toFixed(3) + ")";

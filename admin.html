@@ -84,9 +84,31 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
 .token-state{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#888}
 .check{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:10px}
 .preview-img{max-width:120px;max-height:70px;border-radius:4px;border:1px solid #2c2e30;margin-top:6px;display:block;object-fit:cover}
+body.locked > header, body.locked > main, body.locked > .bar { display: none !important; }
+.login { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; }
+body.locked .login { display: flex; }
+.login-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; padding: 22px 18px; border: 1.5px dashed #444; background: rgba(17,19,20,.85); }
+.login-brand { display: flex; flex-direction: column; margin-bottom: 6px; }
+.login-brand b { font-size: 1.1rem; }
+.login-brand span { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: #888; }
+.login-card label { font-size: .82rem; color: #b3b3b3; }
+.login-card input { width: 100%; box-sizing: border-box; padding: 11px 12px; font-size: 16px; color: #fff; background: #0b0d0e; border: 1px solid #333; border-radius: 6px; outline: none; }
+.login-card input:focus { border-color: #888; }
+.login-card .btn { margin-top: 4px; min-height: 42px; }
+.lock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0; font-size: .82rem; color: #b3b3b3; }
+a, a:hover, a:focus, a:visited { text-decoration: none !important; }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="login" id="loginCard">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="login-brand"><b>Portfolio Admin</b><span>devameer0.github.io</span></div>
+    <label for="adminPassword">Admin Password</label>
+    <input type="password" id="adminPassword" name="password" autocomplete="current-password" placeholder="Enter your admin password" required>
+    <button class="btn primary" type="submit" id="loginBtn">Unlock</button>
+    <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+  </form>
+</div>
 <header class="top">
   <div class="top-in">
     <div class="brand"><b>Portfolio Admin</b><span>devameer0.github.io</span></div>
@@ -98,22 +120,13 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
 
 <main class="wrap">
   <div class="status" id="statusBox"><span id="statusText">Loading…</span><span id="statusDirty"></span></div>
-  <p class="note">Edit anything below. <b>Preview Changes</b> shows your edits on the real site design without publishing. <b>Publish Live</b> updates <code>data.json</code> on GitHub, and the live site picks it up within about a minute. Your edits are auto-saved in this browser as a draft.</p>
+  <p class="note">Edit anything below. <b>Preview Changes</b> shows your edits on the real site design without publishing. <b>Publish Live</b> puts your changes on the website instantly, with no GitHub token needed. Your edits are auto-saved in this browser as a draft.</p>
   <div id="panels"></div>
 
   <section class="acc" id="publishPanel">
     <button class="acc-head" type="button" aria-expanded="false"><span class="acc-title">Publish &amp; Backup</span><span class="acc-chev">▾</span></button>
     <div class="acc-body">
-      <div class="field">
-        <label for="token">GitHub token (stored only in this browser)</label>
-        <input type="password" id="token" autocomplete="off" placeholder="github_pat_… or ghp_…">
-        <div class="hint">Use a fine-grained token for <code>devameer0/devameer0.github.io</code> with <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub ↗</a></div>
-      </div>
-      <div class="tools">
-        <button class="btn small" type="button" id="saveToken">Save token</button>
-        <button class="btn small danger" type="button" id="forgetToken">Forget token</button>
-        <span class="token-state" id="tokenState"></span>
-      </div>
+      <div class="lock-row"><span>Unlocked with your admin password. No GitHub token needed.</span><button class="btn small" type="button" id="lockBtn">Lock admin</button></div>
       <div class="tools">
         <button class="btn small" type="button" id="downloadBtn">Download data.json</button>
         <button class="btn small" type="button" id="importBtn">Import data.json</button>
@@ -136,9 +149,11 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
 <script>
 (() => {
   "use strict";
-  const REPO = "devameer0/devameer0.github.io";
+  const API = "https://qfwtrkljxmotpfecbvro.supabase.co/functions/v1/portfolio-api";
   const DRAFT = "devameer_portfolio_draft";
-  const TOKEN = "devameer_admin_gh_token";
+  const PW = "devameer_admin_pw";
+  let adminPw = "";
+  try { adminPw = sessionStorage.getItem(PW) || ""; } catch (e) {}
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   let live = null;   // data currently on the live site
@@ -173,7 +188,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
   const clone = o => JSON.parse(JSON.stringify(o));
   function setMsg(t, cls) { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); }
   function updateStatus() {
-    $("#statusText").innerHTML = live ? "Loaded live data from <b>data.json</b>" : "Live data not loaded";
+    $("#statusText").innerHTML = live ? "Loaded the <b>live site</b> content" : "Live data not loaded";
     $("#statusDirty").textContent = dirty ? "● Unsaved changes (draft saved in this browser)" : "No unpublished changes";
   }
   function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {} dirty = true; updateStatus(); }
@@ -303,10 +318,33 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
 
   /* ---------- load ---------- */
   async function fetchLive() {
+    try {
+      const r = await fetch(API + "?action=state&t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) { const j = await r.json(); if (j && j.data && typeof j.data === "object" && j.data.profile) return j.data; }
+    } catch (e) {}
     const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("Could not load data.json (" + res.status + ")");
+    if (!res.ok) throw new Error("Could not load the live content (" + res.status + ")");
     return await res.json();
   }
+  function showLogin(msg, cls) { document.body.classList.add("locked"); const m = $("#loginMsg"); m.textContent = msg || ""; m.className = "msg" + (cls ? " " + cls : ""); setTimeout(() => $("#adminPassword").focus(), 50); }
+  function unlock() { document.body.classList.remove("locked"); }
+  async function verifyPassword(pw) {
+    const r = await fetch(API + "?action=verify", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-password": pw }, body: "{}" });
+    return r.status === 200;
+  }
+  $("#loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("#adminPassword").value;
+    if (!pw) return;
+    const btn = $("#loginBtn"); btn.disabled = true; $("#loginMsg").textContent = "Checking…"; $("#loginMsg").className = "msg";
+    try {
+      if (await verifyPassword(pw)) { adminPw = pw; try { sessionStorage.setItem(PW, pw); } catch (x) {} $("#adminPassword").value = ""; unlock(); await init(); }
+      else { $("#loginMsg").textContent = "Invalid password"; $("#loginMsg").className = "msg err"; }
+    } catch (err) { $("#loginMsg").textContent = "Could not reach the server. Check your connection and try again."; $("#loginMsg").className = "msg err"; }
+    btn.disabled = false;
+  });
+  $("#lockBtn").addEventListener("click", () => { adminPw = ""; try { sessionStorage.removeItem(PW); } catch (e) {} showLogin(""); });
+
   async function init() {
     try { live = await fetchLive(); } catch (e) { live = null; setMsg(e.message, "err"); }
     let draft = null;
@@ -315,7 +353,6 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
     else { data = clone(live || {}); dirty = false; }
     if (!data.sections) data.sections = {};
     render();
-    updateTokenState();
     $("#publishPanel").classList.add("open");
   }
 
@@ -325,35 +362,18 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
     window.open("./?preview=1", "_blank");
   });
 
-  /* ---------- token ---------- */
-  function updateTokenState() { let t = ""; try { t = localStorage.getItem(TOKEN) || ""; } catch (e) {} $("#tokenState").textContent = t ? "Token saved in this browser" : "No token saved"; }
-  $("#saveToken").addEventListener("click", () => { const v = $("#token").value.trim(); if (!v) { setMsg("Paste a token first.", "err"); return; } try { localStorage.setItem(TOKEN, v); } catch (e) {} $("#token").value = ""; updateTokenState(); setMsg("Token saved in this browser only.", "ok"); });
-  $("#forgetToken").addEventListener("click", () => { try { localStorage.removeItem(TOKEN); } catch (e) {} $("#token").value = ""; updateTokenState(); setMsg("Token removed from this browser.", "ok"); });
-
   /* ---------- publish ---------- */
-  const b64encode = str => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); };
-  const b64decode = b64 => { const bin = atob(String(b64).replace(/\n/g, "")); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); };
-
   $("#publishBtn").addEventListener("click", async () => {
-    let token = ""; try { token = localStorage.getItem(TOKEN) || ""; } catch (e) {}
-    if (!token) { const v = $("#token").value.trim(); if (v) { token = v; try { localStorage.setItem(TOKEN, v); } catch (e) {} $("#token").value = ""; updateTokenState(); } }
-    if (!token) { $("#publishPanel").classList.add("open"); setMsg("Add your GitHub token in Publish & Backup first.", "err"); $("#token").focus(); return; }
+    if (!adminPw) { showLogin("Enter your admin password to publish."); return; }
     if (!confirm("Publish these changes to the live website?")) return;
     const btn = $("#publishBtn"); btn.disabled = true; setMsg("Publishing…");
-    const api = "https://api.github.com/repos/" + REPO + "/contents/data.json";
-    const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     try {
-      let sha;
-      const g = await fetch(api + "?ref=main&t=" + Date.now(), { headers, cache: "no-store" });
-      if (g.status === 200) sha = (await g.json()).sha;
-      else if (g.status !== 404) { const j = await g.json().catch(() => ({})); throw new Error("GitHub read failed (" + g.status + "): " + (j.message || "")); }
       const out = clone(data); delete out.__preview;
-      const body = { message: "Update site content from admin dashboard", content: b64encode(JSON.stringify(out, null, 2) + "\n"), branch: "main" };
-      if (sha) body.sha = sha;
-      const p = await fetch(api, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers), body: JSON.stringify(body) });
-      if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error("Publish failed (" + p.status + "): " + (j.message || "")); }
+      const p = await fetch(API + "?action=publish", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-password": adminPw }, body: JSON.stringify(out) });
+      if (p.status === 401) { adminPw = ""; try { sessionStorage.removeItem(PW); } catch (e) {} showLogin("Invalid password", "err"); throw new Error("Invalid password"); }
+      if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error("Publish failed (" + p.status + "): " + (j.error || "")); }
       live = clone(out); try { localStorage.removeItem(DRAFT); } catch (e) {} dirty = false; updateStatus();
-      setMsg("Published! The live site updates in about a minute: https://devameer0.github.io/", "ok");
+      setMsg("Published! The live website is updated now: https://devameer0.github.io/", "ok");
     } catch (e) { setMsg(e.message || String(e), "err"); }
     btn.disabled = false;
   });
@@ -383,7 +403,13 @@ code{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#141516;
     data = clone(live || {}); dirty = false; render(); setMsg("Draft discarded.", "ok");
   });
 
-  init();
+  (async () => {
+    if (adminPw) {
+      try { if (await verifyPassword(adminPw)) { unlock(); await init(); return; } } catch (e) {}
+      adminPw = ""; try { sessionStorage.removeItem(PW); } catch (e) {}
+    }
+    showLogin("");
+  })();
 })();
 </script>
 </body>
