@@ -97,6 +97,33 @@ body.locked .login { display: flex; }
 .login-card .btn { margin-top: 4px; min-height: 42px; }
 .lock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0; font-size: .82rem; color: #b3b3b3; }
 a, a:hover, a:focus, a:visited { text-decoration: none !important; }
+html,body{max-width:100%;overflow-x:hidden}
+.jump{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 0 2px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid #2c2e30;background:#141516;color:#ddd;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.jump button:active{background:#2a2b2c}
+.sec-note{font-size:.76rem;margin-top:8px;padding:8px 10px;border-radius:5px;background:#141516;color:var(--muted);line-height:1.45}
+.sec-note.warn{color:#fca5a5;border:1px dashed #7f1d1d}
+.btn.edit{min-height:34px;padding:5px 10px;font-size:.78rem}
+.item.open .btn.edit{background:#fff;color:#0b0d0e}
+.upload-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.upload-thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #2c2e30;background:#101112;flex-shrink:0}
+.upload-thumb.wide{width:96px;height:56px}
+.upload-badge{font-size:.74rem;color:#d4d4d4;border:1px dashed #444;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.item-actions{flex-wrap:wrap;justify-content:flex-end}
+.acc{scroll-margin-top:70px}
+.jump{position:sticky;top:57px;z-index:40;background:var(--bg);padding-bottom:6px}
+.toastbar{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(78px + env(safe-area-inset-bottom));z-index:80;background:#1a1b1c;color:#fff;border-radius:8px;padding:10px 14px;font-size:.84rem;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 24px);text-align:center}
+.toastbar.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toastbar.ok{color:#86efac}.toastbar.err{color:#fca5a5}
+@media (max-width:480px){
+  input[type=text],input[type=url],input[type=password],input[type=number],textarea,select{font-size:16px}
+  .btn.icon{width:40px;min-height:40px}
+  .btn.edit{min-height:40px}
+  .wrap{padding:12px 10px}
+  .acc-body{padding:0 10px 12px}
+  .top-in{padding:10px 12px}
+}
 
 .avatar-upload{display:flex;align-items:center;gap:14px;padding:4px 0 12px;flex-wrap:wrap}
 .avatar-thumb{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px dashed #444;background:#141516;flex-shrink:0}
@@ -126,6 +153,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
 <main class="wrap">
   <div class="status" id="statusBox"><span id="statusText">Loading…</span><span id="statusDirty"></span></div>
   <p class="note">Edit anything below. <b>Preview Changes</b> shows your edits on the real site design without publishing. <b>Publish Live</b> puts your changes on the website instantly, with no GitHub token needed. Your edits are auto-saved in this browser as a draft.</p>
+  <div class="jump" id="jump" aria-label="Jump to a section"></div>
   <div id="panels"></div>
 
   <section class="acc" id="publishPanel">
@@ -143,6 +171,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     </div>
   </section>
 </main>
+<div class="toastbar" id="toastbar" role="status" aria-live="polite"></div>
 
 <div class="bar">
   <div class="bar-in">
@@ -168,7 +197,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
   const SECTION_LABELS = [
     ["bio", "Bio bullets"], ["socialCards", "Social cards (X & Telegram)"], ["topics", "What I Post About (scrolling rows)"],
     ["collabsTimeline", "Collabs & Partnerships timeline"], ["githubCalendar", "GitHub contribution calendar"], ["topPosts", "Top Posts"],
-    ["projects", "My Projects"], ["collabFormats", "Collab formats (/collabs)"], ["analytics", "Analytics stats & chart"],
+    ["projects", "My Projects"], ["collabFormats", "Collab formats (/collabs)"], ["analytics", "Analytics stats & chart"], ["traffic", "Website traffic box (live visitors)"],
     ["audience", "Audience country & age bars"], ["connect", "Let's Connect"], ["footer", "Footer"], ["bgDots", "Moving background dots"]
   ];
   const ICONS = ["x", "telegram", "star", "youtube", "github", "instagram", "linkedin", "tiktok", "discord", "email", "website", "link"];
@@ -176,13 +205,13 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
   // field schemas: [key, label, type]  type: text | area | number | bool | icon | list (comma) | lines
   const SCHEMA = {
     bioBullets: { kind: "strings", label: "Bio bullet", hint: "Wrap words in **double asterisks** to make them bold." },
-    socialCards: { kind: "objects", title: "title", fields: [["platform", "Platform (x, telegram, youtube, github, instagram…)", "text"], ["title", "Title", "text"], ["subtitle", "Subtitle", "text"], ["buttonText", "Button text", "text"], ["url", "Link URL", "text"], ["verified", "Show verified badge", "bool"], ["logo", "Custom logo image URL (optional)", "text"]] },
+    socialCards: { kind: "objects", title: "title", fields: [["platform", "Platform (x, telegram, youtube, github, instagram…)", "text"], ["title", "Title", "text"], ["subtitle", "Subtitle", "text"], ["buttonText", "Button text", "text"], ["url", "Link URL", "text"], ["verified", "Show verified badge", "bool"], ["logo", "Custom logo image URL (optional)", "image"]] },
     actionLinks: { kind: "objects", title: "label", fields: [["label", "Label (tooltip)", "text"], ["icon", "Icon", "icon"], ["url", "Link URL", "text"]] },
     topicsRow1: { kind: "strings", label: "Topic" },
     topicsRow2: { kind: "strings", label: "Topic" },
-    partnerships: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["role", "Role / subtitle", "text"], ["badge", "Badge text", "text"], ["active", "Active (green dot)", "bool"], ["period", "Period / right text", "text"], ["url", "Link URL (optional)", "text"], ["logo", "Logo image URL (optional)", "text"], ["details", "Details (one per line)", "lines"]] },
+    partnerships: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["role", "Role / subtitle", "text"], ["badge", "Badge text", "text"], ["active", "Active (green dot)", "bool"], ["period", "Period / right text", "text"], ["url", "Link URL (optional)", "text"], ["logo", "Logo image URL (optional)", "image"], ["details", "Details (one per line)", "lines"]] },
     topPosts: { kind: "objects", title: "text", fields: [["text", "Post text", "area"], ["date", "Date (e.g. Dec 12)", "text"], ["url", "Post URL on X", "text"], ["views", "Views", "number"], ["likes", "Likes", "number"], ["reposts", "Reposts", "number"], ["bookmarks", "Bookmarks", "number"], ["replies", "Replies", "number"], ["pinned", "Pinned", "bool"]] },
-    projects: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["description", "Description", "area"], ["image", "Screenshot URL (e.g. assets/projects/freeline.webp)", "text"], ["badge", "Badge on screenshot", "text"], ["liveUrl", "Live URL", "text"], ["liveLabel", "Live button label", "text"], ["githubUrl", "GitHub URL", "text"], ["tags", "Highlights (comma separated)", "list"]] },
+    projects: { kind: "objects", title: "name", fields: [["name", "Name", "text"], ["description", "Description", "area"], ["image", "Screenshot URL (e.g. assets/projects/freeline.webp)", "image"], ["badge", "Badge on screenshot", "text"], ["liveUrl", "Live URL", "text"], ["liveLabel", "Live button label", "text"], ["githubUrl", "GitHub URL", "text"], ["tags", "Highlights (comma separated)", "list"]] },
     collabFormats: { kind: "objects", title: "title", fields: [["title", "Title", "text"], ["description", "Description", "area"]] },
     analyticsStats: { kind: "objects", title: "label", fields: [["label", "Label", "text"], ["value", "Value", "text"], ["sublabel", "Small note under value", "text"]] },
     audienceCountries: { kind: "objects", title: "name", fields: [["name", "Country", "text"], ["percent", "Percent", "number"]] },
@@ -190,6 +219,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     connectLinks: { kind: "objects", title: "label", fields: [["label", "Label", "text"], ["icon", "Icon", "icon"], ["url", "Link URL", "text"]] }
   };
 
+  const SITE_URL = (location.origin && /^https?:/.test(location.origin)) ? location.origin + "/" : "https://devameer0.vercel.app/";
   const clone = o => JSON.parse(JSON.stringify(o));
   function setMsg(t, cls) { const m = $("#msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); }
   function updateStatus() {
@@ -206,6 +236,21 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     const id = "f_" + path.replace(/[^a-z0-9]/gi, "_");
     if (type === "bool") return '<div class="toggle-row"><span class="t">' + esc(label) + '</span><label class="switch"><input type="checkbox" data-path="' + esc(path) + '" data-type="bool"' + (value ? " checked" : "") + '><i></i></label></div>';
     let field;
+    const isData = typeof value === "string" && /^data:/i.test(value);
+    if (type === "image") {
+      field = '<input type="text" id="' + id + '" data-path="' + esc(path) + '" data-type="text" placeholder="' + (isData ? "Uploaded image (or paste a URL)" : "Paste an image URL or upload below") + '" value="' + esc(isData ? "" : (value || "")) + '">' +
+        '<div class="upload-row">' + (value ? '<img class="upload-thumb' + (/\.image$/.test(path) ? ' wide' : '') + '" src="' + esc(value) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+        (isData ? '<span class="upload-badge">✓ Uploaded image</span>' : '') +
+        '<button class="btn small" type="button" data-upload="' + esc(path) + '">Upload image</button>' +
+        (value ? '<button class="btn small danger" type="button" data-clear-img="' + esc(path) + '">Remove</button>' : '') +
+        '<input type="file" accept="image/*" hidden data-file-for="' + esc(path) + '"></div>';
+      return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' + field + '</div>';
+    }
+    if (path === "profile.avatarUrl") {
+      field = '<input type="text" id="' + id + '" data-path="profile.avatarUrl" data-type="text" placeholder="' + (isData ? "Uploaded photo (or paste a URL)" : "assets/avatar.jpg or an image URL") + '" value="' + esc(isData ? "" : (value || "")) + '">' +
+        (isData ? '<div class="upload-row"><span class="upload-badge">✓ Uploaded photo is in use</span><button class="btn small danger" type="button" id="avatarRemoveBtn">Remove uploaded photo</button></div>' : '');
+      return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' + field + '</div>';
+    }
     if (type === "area" || type === "lines") field = '<textarea id="' + id + '" data-path="' + esc(path) + '" data-type="' + type + '">' + esc(Array.isArray(value) ? value.join("\n") : value) + '</textarea>';
     else if (type === "icon") field = '<select id="' + id + '" data-path="' + esc(path) + '" data-type="text">' + ICONS.map(ic => '<option value="' + ic + '"' + (String(value || "") === ic ? " selected" : "") + '>' + ic + '</option>').join("") + '</select>';
     else if (type === "number") field = '<input type="number" step="any" id="' + id + '" data-path="' + esc(path) + '" data-type="number" value="' + esc(value) + '">';
@@ -226,7 +271,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
       }
       return '<div class="item" data-key="' + key + '" data-i="' + i + '"><div class="item-head">' +
         '<span class="name" data-toggle-item>' + (i + 1) + '. ' + esc(title) + '</span>' +
-        '<span class="item-actions"><button class="btn icon" type="button" data-move="-1" aria-label="Move up"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
+        '<span class="item-actions"><button class="btn edit" type="button" data-toggle-item aria-expanded="false">Edit</button><button class="btn icon" type="button" data-move="-1" aria-label="Move up"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
         '<button class="btn icon" type="button" data-move="1" aria-label="Move down"' + (i === list.length - 1 ? " disabled" : "") + '>↓</button>' +
         '<button class="btn icon danger" type="button" data-del aria-label="Delete">✕</button></span></div>' +
         '<div class="item-body">' + fields + '</div></div>';
@@ -245,31 +290,61 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     const P = data.profile || {}, F = data.footer || {}, T = data.titles || {}, G = data.github || {}, S = data.sections || {};
     let h = "";
     h += accordion("sections", "Show / Hide Sections", SECTION_LABELS.map(([k, label]) => '<div class="toggle-row"><span class="t">' + esc(label) + '</span><label class="switch"><input type="checkbox" data-path="sections.' + k + '" data-type="bool"' + (S[k] !== false ? " checked" : "") + '><i></i></label></div>').join(""));
-    const IN = data.intro || {};
-    h += accordion("intro", "Intro Video", inputFor("intro.enabled", "Intro video enabled (shows the Watch Intro button)", "bool", IN.enabled !== false) + inputFor("intro.autoplay", "Play automatically when someone opens the site", "bool", IN.autoplay !== false) + inputFor("intro.title", "Opening title (blank = profile name)", "text", IN.title || "") + inputFor("intro.roleText", "Opening role / tagline (blank = first bio line)", "text", IN.roleText || "") + inputFor("intro.endText", "Closing headline (blank = Let's Connect title)", "text", IN.endText || "") + inputFor("intro.ctaText", "Closing button text (blank = collab button text)", "text", IN.ctaText || "") + '<div class="hint">The intro is an 18-second motion video built live from this site\'s content, so every edit you publish updates the video too. <a href="./?intro=1" target="_blank" rel="noopener">Preview intro on the site ↗</a></div>');
     h += accordion("profile", "Profile", [
       inputFor("profile.name", "Name", "text", P.name), inputFor("profile.handle", "Handle", "text", P.handle),
       inputFor("profile.verified", "Show verified badge", "bool", P.verified !== false),
       inputFor("profile.statusText", "Status text (green dot)", "text", P.statusText), inputFor("profile.sinceText", "Since text", "text", P.sinceText),
       '<div class="avatar-upload"><img class="avatar-thumb" id="avatarThumb" src="' + esc(P.avatar || P.avatarUrl || "assets/avatar.jpg") + '" alt="Current profile photo"><div class="avatar-upload-side"><button class="btn small" type="button" id="avatarUploadBtn">Upload Profile Photo</button><span class="hint" id="avatarUploadMsg">Pick a photo from your gallery or files. It is cropped square and compressed automatically.</span><input type="file" id="avatarFile" accept="image/*" hidden></div></div>', inputFor("profile.avatarUrl", "Avatar image URL", "text", P.avatarUrl), inputFor("profile.qrUrl", "QR code image URL", "text", P.qrUrl),
-      inputFor("profile.dmUrl", "Profile / DM URL", "text", P.dmUrl), inputFor("profile.dmLabel", "DM button label", "text", P.dmLabel)
+      inputFor("profile.dmUrl", "Profile / DM URL", "text", P.dmUrl), inputFor("profile.dmLabel", "DM button label", "text", P.dmLabel),
+      inputFor("profile.dmTooltip", "DM button tooltip (hover text)", "text", P.dmTooltip != null ? P.dmTooltip : "Send a collab DM on X")
     ].join(""));
     h += accordion("bio", "Bio Bullets", listEditor("bioBullets"), cnt("bioBullets"));
     h += accordion("social", "Social Cards", listEditor("socialCards"), cnt("socialCards"));
     h += accordion("actions", "Icon Links Row (under social cards)", listEditor("actionLinks"), cnt("actionLinks"));
     h += accordion("topics", "What I Post About (scrolling rows)", inputFor("titles.topics", "Section title", "text", T.topics) + '<div class="lbl" style="margin-top:12px">Row 1 (scrolls left)</div>' + listEditor("topicsRow1") + '<div class="lbl" style="margin-top:14px">Row 2 (scrolls right)</div>' + listEditor("topicsRow2"), (cnt("topicsRow1") || 0) + (cnt("topicsRow2") || 0));
     h += accordion("collabs", "Collabs & Partnerships Timeline", inputFor("titles.collabs", "Section title", "text", T.collabs) + listEditor("partnerships"), cnt("partnerships"));
-    h += accordion("github", "GitHub Contribution Calendar", inputFor("github.username", "GitHub username", "text", G.username) + inputFor("github.contributionsText", "Text under the calendar", "text", G.contributionsText) + '<div class="hint">The calendar squares come from a snapshot saved in data.json.</div>');
+    h += accordion("github", "GitHub Contribution Calendar", inputFor("github.username", "GitHub username", "text", G.username) + inputFor("github.startDate", "Calendar start date (YYYY-MM-DD)", "text", G.startDate || "2025-12-21") + inputFor("github.contributionsText", "Text under the calendar", "text", G.contributionsText) + '<div class="hint">The calendar squares come from a snapshot saved in data.json.</div>');
     h += accordion("posts", "Top Posts", inputFor("titles.topPosts", "Section title", "text", T.topPosts) + listEditor("topPosts"), cnt("topPosts"));
     h += accordion("projects", "My Projects", inputFor("titles.projects", "Section title", "text", T.projects) + listEditor("projects") + inputFor("projectsMoreText", "Bottom link text", "text", data.projectsMoreText) + inputFor("projectsMoreUrl", "Bottom link URL", "text", data.projectsMoreUrl), cnt("projects"));
     h += accordion("formats", "Collab Formats (/collabs)", inputFor("titles.collabFormats", "Section title", "text", T.collabFormats) + inputFor("collabIntro", "Intro text", "area", data.collabIntro) + listEditor("collabFormats") + inputFor("collabCtaText", "Button text", "text", data.collabCtaText) + inputFor("collabCtaUrl", "Button URL", "text", data.collabCtaUrl), cnt("collabFormats"));
     h += accordion("analytics", "Analytics Stats & Chart", inputFor("titles.analytics", "Section title", "text", T.analytics) + listEditor("analyticsStats") + '<div class="hint">The chart uses the Top Posts numbers.</div>', cnt("analyticsStats"));
-    h += accordion("audience", "Audience", '<div class="lbl" style="margin-top:10px">Countries</div>' + listEditor("audienceCountries") + '<div class="lbl" style="margin-top:14px">Age groups</div>' + listEditor("audienceAges"), (cnt("audienceCountries") || 0) + (cnt("audienceAges") || 0));
+    const NB = data.navbar || {}, TR = data.traffic || {}, AU = data.audience || {}, CH = data.chart || {}, SEO = data.seo || {};
+    h += accordion("audience", "Audience", inputFor("audience.countriesTitle", "Countries card heading", "text", AU.countriesTitle != null ? AU.countriesTitle : "Where the audience is") + inputFor("audience.agesTitle", "Age card heading", "text", AU.agesTitle != null ? AU.agesTitle : "Audience age") + inputFor("audience.source", "Source label on both cards", "text", AU.source != null ? AU.source : "unfair.so") + '<div class="lbl" style="margin-top:10px">Countries</div>' + listEditor("audienceCountries") + '<div class="lbl" style="margin-top:14px">Age groups</div>' + listEditor("audienceAges"), (cnt("audienceCountries") || 0) + (cnt("audienceAges") || 0));
     h += accordion("connect", "Let's Connect", inputFor("connectTitle", "Title", "text", data.connectTitle) + inputFor("connectDescription", "Description", "text", data.connectDescription) + listEditor("connectLinks"), cnt("connectLinks"));
+    const dv = (v, d) => v != null ? v : d;
+    h += accordion("topbar", "Top Bar & Menu", [
+      inputFor("navbar.githubText", "GitHub button text", "text", dv(NB.githubText, "GitHub")),
+      inputFor("navbar.githubTooltip", "GitHub button tooltip (hover text)", "text", dv(NB.githubTooltip, "See what I build")),
+      inputFor("navbar.githubUrl", "GitHub button link", "text", dv(NB.githubUrl, "https://github.com/devameer0")),
+      '<div class="lbl" style="margin-top:14px">Menu labels</div>',
+      inputFor("navbar.home", "Menu: Home", "text", dv(NB.home, "Home")),
+      inputFor("navbar.posts", "Menu: Top Posts", "text", dv(NB.posts, "Top Posts")),
+      inputFor("navbar.projects", "Menu: Projects", "text", dv(NB.projects, "Projects")),
+      inputFor("navbar.analytics", "Menu: Analytics", "text", dv(NB.analytics, "Analytics")),
+      inputFor("navbar.connect", "Menu: Connect", "text", dv(NB.connect, "Connect")),
+      '<div class="hint">A menu item hides by itself when its section is turned off.</div>'
+    ].join(""));
+    h += accordion("traffic", "Website Traffic Box", [
+      inputFor("sections.traffic", "Show the Website traffic box", "bool", S.traffic !== false),
+      inputFor("traffic.title", "Box heading", "text", dv(TR.title, "Website traffic")),
+      inputFor("traffic.badgeText", "Badge text", "text", dv(TR.badgeText, "LIVE")),
+      inputFor("traffic.visitorsLabel", "Visitors label", "text", dv(TR.visitorsLabel, "Live Visitors")),
+      inputFor("traffic.viewsLabel", "Page views label", "text", dv(TR.viewsLabel, "Live Page Views")),
+      '<div class="hint">The box sits inside the Analytics section, so turning off Analytics also hides it.</div>'
+    ].join(""));
+    h += accordion("chart", "Analytics Chart Labels", [
+      inputFor("chart.label", "Chart label (top left of the chart)", "text", dv(CH.label, "~/top-posts.tsx")),
+      inputFor("chart.legendText", "Chart legend text (after the metric name)", "text", dv(CH.legendText, "top 6 posts, December"))
+    ].join(""));
+    h += accordion("seo", "Browser Tab & Search Description", [
+      inputFor("seo.title", "Browser tab title", "text", dv(SEO.title, "Devameer | AI & Tech Creator | Media Kit")),
+      inputFor("seo.description", "Meta description (shown in search results)", "area", dv(SEO.description, "Devameer (@devameer0), AI & Tech Creator and Developer. Creator media kit with real X reach, top posts, audience breakdown and collaboration formats."))
+    ].join(""));
     h += accordion("footer", "Footer", inputFor("footer.quote", "Quote", "text", F.quote) + inputFor("footer.creditText", "Credit text", "text", F.creditText) + inputFor("footer.creditUrl", "Credit link URL", "text", F.creditUrl) + inputFor("footer.copyright", "Copyright line", "text", F.copyright));
     $("#panels").innerHTML = h;
     openIds.forEach(id => { const a = document.getElementById(id); if (a) { a.classList.add("open"); $(".acc-head", a).setAttribute("aria-expanded", "true"); } });
     openItems.forEach(k => { const [key, i] = k.split(":"); const it = document.querySelector('.item[data-key="' + key + '"][data-i="' + i + '"]'); if (it) it.classList.add("open"); });
+    syncEditLabels(); buildJump();
     updateStatus();
   }
 
@@ -278,7 +353,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     const head = e.target.closest(".acc-head");
     if (head) { const acc = head.parentElement; const open = acc.classList.toggle("open"); head.setAttribute("aria-expanded", String(open)); return; }
     const t = e.target.closest("[data-toggle-item]");
-    if (t) { t.closest(".item").classList.toggle("open"); return; }
+    if (t) { t.closest(".item").classList.toggle("open"); syncEditLabels(); return; }
     const mv = e.target.closest("[data-move]");
     if (mv) {
       const item = mv.closest(".item"), key = item.dataset.key, i = +item.dataset.i, j = i + (+mv.dataset.move);
@@ -359,14 +434,110 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
       data.profile.avatar = durl; data.profile.avatarUrl = durl;
       saveDraft();
       const th = $("#avatarThumb"); if (th) th.src = durl;
-      const inp = document.querySelector('input[data-path="profile.avatarUrl"]'); if (inp) inp.value = durl;
-      const pv = inp && inp.parentElement && inp.parentElement.querySelector(".preview-img"); if (pv) { pv.src = durl; pv.style.display = ""; }
+      render();
+      toast("Photo ready. Tap Publish Live.", "ok");
       if (msg) msg.textContent = "Photo ready (" + Math.round(durl.length * 0.75 / 1024) + " KB). Tap Publish Live to put it on the website.";
     } catch (err) { if (msg) msg.textContent = err.message || "Upload failed"; }
     e.target.value = "";
   });
   document.addEventListener("input", e => {
     if (e.target && e.target.dataset && e.target.dataset.path === "profile.avatarUrl" && data.profile) { data.profile.avatar = e.target.value; const th = $("#avatarThumb"); if (th) th.src = e.target.value || "assets/avatar.jpg"; saveDraft(); }
+  });
+
+
+  /* ---------- toast pop-up ---------- */
+  let toastT;
+  function toast(t, cls) {
+    const el = $("#toastbar"); if (!el) return;
+    el.textContent = t || ""; el.className = "toastbar show" + (cls ? " " + cls : "");
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  /* ---------- jump-to-section bar ---------- */
+  function buildJump() {
+    const j = $("#jump"); if (!j) return;
+    j.innerHTML = [...document.querySelectorAll("main .acc")].map(a => {
+      const t = $(".acc-title", a); const name = t ? (t.childNodes[0].textContent || "").trim() : a.id;
+      return '<button type="button" data-jump="' + esc(a.id) + '">' + esc(name) + '</button>';
+    }).join("");
+  }
+  document.addEventListener("click", e => {
+    const jb = e.target.closest && e.target.closest("[data-jump]"); if (!jb) return;
+    const acc = document.getElementById(jb.dataset.jump); if (!acc) return;
+    if (!acc.classList.contains("open")) { acc.classList.add("open"); const hd = $(".acc-head", acc); if (hd) hd.setAttribute("aria-expanded", "true"); }
+    const top = ($(".top") ? $(".top").offsetHeight : 0) + ($("#jump") ? $("#jump").offsetHeight : 0) + 8;
+    const y = acc.getBoundingClientRect().top + window.scrollY - top;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    jb.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  });
+
+  /* ---------- Edit button labels ---------- */
+  function syncEditLabels() {
+    document.querySelectorAll(".item").forEach(it => {
+      const b = $(".btn.edit", it); if (!b) return;
+      const open = it.classList.contains("open");
+      b.textContent = open ? "Close" : "Edit"; b.setAttribute("aria-expanded", String(open));
+    });
+  }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-toggle-item]")) setTimeout(syncEditLabels, 0); });
+
+  /* ---------- image uploads (projects, partnerships, social cards) ---------- */
+  function resizeImage(file, maxSide, maxLen) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          const ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = c.toDataURL("image/webp", 0.82);
+          if (!/^data:image\/webp/.test(out)) out = c.toDataURL("image/png");
+          let q = 0.82;
+          while (out.length > maxLen && q > 0.4) { q -= 0.1; const t = c.toDataURL("image/webp", q); if (/^data:image\/webp/.test(t)) out = t; else break; }
+          if (out.length > maxLen) { let t = c.toDataURL("image/jpeg", 0.7); if (t.length < out.length && !/png/.test(file.type)) out = t; }
+          URL.revokeObjectURL(url); resolve(out);
+        } catch (err) { URL.revokeObjectURL(url); reject(err); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not read that image")); };
+      img.src = url;
+    });
+  }
+  function setByPath(path, v) {
+    const m = path.match(/^([a-zA-Z0-9]+)\.(\d+)$/);
+    if (m && SCHEMA[m[1]] && SCHEMA[m[1]].kind === "strings") data[m[1]][+m[2]] = v; else setPath(data, path, v);
+  }
+  document.addEventListener("click", e => {
+    const up = e.target.closest && e.target.closest("[data-upload]");
+    if (up) { const f = document.querySelector('input[type=file][data-file-for="' + up.dataset.upload + '"]'); if (f) f.click(); return; }
+    const cl = e.target.closest && e.target.closest("[data-clear-img]");
+    if (cl) { setByPath(cl.dataset.clearImg, ""); saveDraft(); render(); toast("Image removed"); return; }
+    if (e.target.closest && e.target.closest("#avatarRemoveBtn")) {
+      if (!data.profile) data.profile = {};
+      data.profile.avatar = "assets/avatar.jpg"; data.profile.avatarUrl = "assets/avatar.jpg";
+      saveDraft(); render(); toast("Back to the default photo"); return;
+    }
+  });
+  document.addEventListener("change", async e => {
+    const f = e.target; if (!f || !f.dataset || !f.dataset.fileFor) return;
+    const file = f.files && f.files[0]; if (!file) return;
+    const path = f.dataset.fileFor;
+    if (!/^image\//.test(file.type)) { toast("Please choose an image file.", "err"); f.value = ""; return; }
+    try {
+      const small = /\.image$/.test(path);
+      const durl = await resizeImage(file, small ? 1200 : 320, small ? 160000 : 60000);
+      setByPath(path, durl); saveDraft(); render();
+      toast("Image ready (" + Math.round(durl.length * 0.75 / 1024) + " KB). Tap Publish Live.", "ok");
+    } catch (err) { toast(err.message || "Upload failed", "err"); }
+    f.value = "";
+  });
+  // typing a URL into an image field refreshes its preview after leaving the field
+  document.addEventListener("change", e => {
+    const el = e.target; if (!el || !el.dataset || !el.dataset.path) return;
+    if (el.parentElement && el.parentElement.querySelector(".upload-row") && el.type === "text") setTimeout(render, 0);
+    if (el.dataset.path === "profile.avatarUrl") setTimeout(render, 0);
   });
 
   /* ---------- load ---------- */
@@ -413,6 +584,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
   $("#previewBtn").addEventListener("click", () => {
     try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {}
     window.open("./?preview=1", "_blank");
+    toast("Preview opened in a new tab");
   });
 
   /* ---------- publish ---------- */
@@ -426,7 +598,7 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
       if (p.status === 401) { adminPw = ""; try { sessionStorage.removeItem(PW); } catch (e) {} showLogin("Invalid password", "err"); throw new Error("Invalid password"); }
       if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error("Publish failed (" + p.status + "): " + (j.error || "")); }
       live = clone(out); try { localStorage.removeItem(DRAFT); } catch (e) {} dirty = false; updateStatus();
-      setMsg("Published! The live website is updated now: https://devameer0.github.io/", "ok");
+      setMsg("Published! The live website is updated now: " + SITE_URL, "ok"); toast("Published live ✓", "ok");
     } catch (e) { setMsg(e.message || String(e), "err"); }
     btn.disabled = false;
   });

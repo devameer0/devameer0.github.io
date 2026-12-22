@@ -91,7 +91,7 @@
   const VERIFIED = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 1.8l2.4 2 3.1-.4 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.4-2.4 2-2.4-2-3.1.4-1-3L2.7 14l1-3-1-3 2.8-1.5 1-3 3.1.4z" fill="#1d9bf0"/><path d="m8.2 12.2 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const EXT = ' target="_blank" rel="noopener noreferrer"';
   const iconFor = (l) => ICON[String(l.icon || "").toLowerCase()] || ICON[String(l.label || "").toLowerCase()] || ICON.link;
-  const safeUrl = u => { u = String(u || "").trim(); return /^\s*javascript:/i.test(u) ? "#" : u; };
+  const safeUrl = u => { u = String(u || "").trim(); if (/^\s*javascript:/i.test(u)) return "#"; if (/^[^\s@:]+@[^\s@:]+\.[^\s@:]+$/.test(u)) return "mailto:" + u; return u; };
   const boldify = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<span class="bio-highlight">$1</span>');
   const setText = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
   const hide = (sel, hidden) => { const el = $(sel); if (el) el.style.display = hidden ? "none" : ""; };
@@ -197,6 +197,30 @@
     const fm = $(".footer-made"); if (fm) fm.innerHTML = 'Made by <a href="' + esc(safeUrl(f.creditUrl || "#")) + '"' + EXT + '>' + esc(f.creditText || "") + '</a>';
     setText(".footer-copyright", f.copyright);
 
+    // top bar: nav labels + GitHub button
+    const NB = DATA.navbar || {};
+    $$(".navbar-link").forEach(a => { const v = NB[a.dataset.nav]; if (v != null && String(v).trim() !== "") a.textContent = v; });
+    const ghBtn = $(".navbar-star");
+    if (ghBtn) {
+      if (NB.githubUrl) ghBtn.href = safeUrl(NB.githubUrl);
+      const gs = $("span", ghBtn); if (gs && NB.githubText != null && String(NB.githubText).trim() !== "") gs.textContent = NB.githubText;
+      const gtb = ghBtn.parentElement && $(".tooltip-bubble", ghBtn.parentElement);
+      if (gtb && NB.githubTooltip != null) { gtb.textContent = NB.githubTooltip; gtb.style.display = NB.githubTooltip ? "" : "none"; }
+    }
+    // DM button tooltip
+    if (dm && profile.dmTooltip != null) { const dtb = dm.parentElement && $(".tooltip-bubble", dm.parentElement); if (dtb) { dtb.textContent = profile.dmTooltip; dtb.style.display = profile.dmTooltip ? "" : "none"; } }
+    // audience card headings + source label
+    const AU = DATA.audience || {};
+    const aheads = $$(".audience-head");
+    [[aheads[0], AU.countriesTitle], [aheads[1], AU.agesTitle]].forEach(([h, t]) => { if (!h) return; const sp = $("span", h); if (sp && t != null) sp.textContent = t; const src = $(".src", h); if (src && AU.source != null) { src.textContent = AU.source; src.style.display = AU.source ? "" : "none"; } });
+    // chart code label
+    const CH = DATA.chart || {};
+    if (CH.label != null) setText(".analytics-chart-codelabel", CH.label);
+    // browser tab title + meta description
+    const SEO = DATA.seo || {};
+    if (SEO.title) document.title = SEO.title;
+    if (SEO.description != null && SEO.description !== "") { const md = $('meta[name="description"]'); if (md) md.setAttribute("content", SEO.description); }
+
     // section visibility
     hide(".about-me-content", sectionFlags.bio === false);
     hide(".community-links", sectionFlags.socialCards === false);
@@ -208,6 +232,7 @@
     hide("#projects", sectionFlags.projects === false);
     hide("#formats", sectionFlags.collabFormats === false);
     hide(".analytics-stats", sectionFlags.analytics === false);
+    hide("#liveVisits", sectionFlags.analytics === false || sectionFlags.traffic === false);
     hide(".analytics-chart-card", sectionFlags.analytics === false);
     hide(".audience-grid", sectionFlags.audience === false);
     hide("#analytics", sectionFlags.analytics === false && sectionFlags.audience === false);
@@ -403,7 +428,7 @@
     });
   }
   function legend() {
-    $("#chartLegend").innerHTML = '<span class="analytics-legend-item"><i class="analytics-legend-dot" style="background:' + METRICS[metric].color + '"></i>' + METRICS[metric].label + ' · top 6 posts, December</span>';
+    $("#chartLegend").innerHTML = '<span class="analytics-legend-item"><i class="analytics-legend-dot" style="background:' + METRICS[metric].color + '"></i>' + esc(METRICS[metric].label) + ((DATA.chart && DATA.chart.legendText != null) ? (DATA.chart.legendText ? ' · ' + esc(DATA.chart.legendText) : '') : ' · top 6 posts, December') + '</span>';
   }
   function animateChart() {
     if (reduce) { progress = 1; drawChart(); return; }
@@ -439,10 +464,13 @@
     const stats = $(".analytics-stats"); if (!stats) return;
     const box = document.createElement("div");
     box.className = "live-visits"; box.id = "liveVisits";
-    box.innerHTML = '<div class="live-visits-head"><span class="live-badge"><i></i>LIVE</span><span class="live-visits-title">Website traffic</span></div>' +
-      '<div class="live-visits-grid"><div class="live-visit"><span class="live-visit-value" id="liveVisitors">–</span><span class="live-visit-label">Live Visitors</span></div>' +
-      '<div class="live-visit"><span class="live-visit-value" id="liveViews">–</span><span class="live-visit-label">Live Page Views</span></div></div>';
+    const TR = DATA.traffic || {};
+    const tv = (v, d) => esc(v != null && String(v).trim() !== "" ? v : d);
+    box.innerHTML = '<div class="live-visits-head"><span class="live-badge"><i></i>' + tv(TR.badgeText, "LIVE") + '</span><span class="live-visits-title">' + tv(TR.title, "Website traffic") + '</span></div>' +
+      '<div class="live-visits-grid"><div class="live-visit"><span class="live-visit-value" id="liveVisitors">–</span><span class="live-visit-label">' + tv(TR.visitorsLabel, "Live Visitors") + '</span></div>' +
+      '<div class="live-visit"><span class="live-visit-value" id="liveViews">–</span><span class="live-visit-label">' + tv(TR.viewsLabel, "Live Page Views") + '</span></div></div>';
     stats.parentNode.insertBefore(box, stats);
+    if (sectionFlags.analytics === false || sectionFlags.traffic === false) box.style.display = "none";
     const fmt = n => Number(n || 0).toLocaleString("en-US");
     const show = v => { if (!v) return; $("#liveVisitors").textContent = fmt(v.unique_visitors); $("#liveViews").textContent = fmt(v.total_views); };
     show(REMOTE_VISITS);
