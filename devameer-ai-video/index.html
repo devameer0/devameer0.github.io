@@ -188,24 +188,42 @@ input::placeholder{color:#7de8d4}
 #realLink{background:#7c3aed;color:#ffffff}
 #realLink[aria-disabled="true"]{background:#4c2a85;color:#ede9fe}
 *{border:none;box-shadow:none;text-shadow:none}
-/* Natural colours corrected: brand only, rest normal teal */
-.brand,h1,.stepno,.panel[data-panel="2"] .stepno,.panel[data-panel="3"] .stepno,.panel[data-panel="4"] .stepno{color:#2ee6c8}
-.card h2,.panel[data-panel="2"] h2,.panel[data-panel="3"] h2,.panel[data-panel="4"] h2{color:#ffffff}
+/* Natural colours: each part its own natural colour */
+.brand{color:#2ee6c8}
+h1{color:#ffffff}
+.stepno{color:#2ee6c8}
+.panel[data-panel="2"] .stepno{color:#ffffff}
+.panel[data-panel="3"] .stepno{color:#229ed9}
+.panel[data-panel="4"] .stepno{color:#d97757}
+.card h2{color:#ffffff}
+.panel[data-panel="3"] h2{color:#7dd3fc}
+.panel[data-panel="4"] h2{color:#f0b49a}
 .card p,.note,.msg{color:#d7f5ef}
-.msg.ok{color:#2ee6c8}.msg.bad{color:#ffffff}
-.segs i{background:#0f4c4c}.segs i.on{background:#2ee6c8}
+.msg.ok{color:#00ba7c}.msg.bad{color:#ff7a93}
+.segs i{background:#134e4a}.segs i.on{background:#2ee6c8}
 input[type=text]{background:#0a2e3d;color:#ffffff}
 input[type=text]:focus{background:#0d3a4d}
 input::placeholder{color:#7de8d4}
 .models{background:#0a2e3d}
-.models div,.models div:nth-child(2),.models div:nth-child(3),.models div:nth-child(4),.models div:nth-child(5){background:#0a3542;color:#ffffff}
-.models span,.models span.hot,.models div:nth-child(2) span,.models div:nth-child(3) span,.models div:nth-child(4) span{color:#2ee6c8}
-.btn,.btn.back,#followConfirm,#tgConfirm,#realLink{background:#2ee6c8;color:#03141f}
-.btn.primary{background:#2ee6c8;color:#03141f}
-.btn[disabled],.btn.primary[disabled],#followConfirm[disabled],#tgConfirm[disabled]{background:#177a68;color:#d7f5ef;opacity:1}
-#realLink[aria-disabled="true"]{background:#177a68;color:#d7f5ef}
+.models div{background:#0a3542;color:#ffffff}
+.models div:nth-child(2){background:#3a241c}
+.models div:nth-child(3){background:#102a4d}
+.models div:nth-child(4){background:#172554}
+.models div:nth-child(5){background:#123f35}
+.models span{color:#2ee6c8}
+.models div:nth-child(2) span{color:#f0b49a}
+.models div:nth-child(3) span{color:#93c5fd}
+.models div:nth-child(4) span{color:#93c5fd}
+.models div:nth-child(5) span{color:#6ee7b7}
+.btn{background:#2ee6c8;color:#03141f}
+.btn.primary{background:#00c896;color:#03141f}
+.btn.back{background:#334155;color:#ffffff}
 #followBtn{background:#000000;color:#ffffff}
 #tgBtn{background:#229ed9;color:#ffffff}
+#followConfirm,#tgConfirm{background:#00ba7c;color:#ffffff}
+.btn[disabled],.btn.primary[disabled],#followConfirm[disabled],#tgConfirm[disabled]{background:#14532d;color:#d7f5ef;opacity:.55}
+#realLink{background:#d97757;color:#ffffff}
+#realLink[aria-disabled="true"]{background:#7c4a3a;color:#ffffff;opacity:.65}
 *{border:none;box-shadow:none;text-shadow:none}
 </style></head>
 <body>
