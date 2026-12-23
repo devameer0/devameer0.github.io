@@ -144,10 +144,50 @@ h1{font-size:clamp(34px,9vw,44px);font-weight:700;line-height:1.08}
 input[type=text]{font-size:15px;padding:12px 14px;min-height:48px;font-weight:400}
 .navrow{margin-top:16px}
 *{border:none;box-shadow:none;text-shadow:none}
-/* Follow button colour */
-#followBtn{background:#2ee6c8;color:#03141f}
-/* Telegram button colour */
-#tgBtn{background:#2ee6c8;color:#03141f}
+/* Natural colours for every part and button */
+.brand{color:#2ee6c8}
+h1{color:#2ee6c8}
+.card{background:linear-gradient(165deg,#0a3542,#03141f 62%)}
+.stepno{color:#2ee6c8}
+.panel[data-panel="2"] .stepno{color:#ffffff}
+.panel[data-panel="3"] .stepno{color:#229ed9}
+.panel[data-panel="4"] .stepno{color:#a78bfa}
+.card h2{color:#ffffff}
+.panel[data-panel="2"] h2{color:#ffffff}
+.panel[data-panel="3"] h2{color:#7dd3fc}
+.panel[data-panel="4"] h2{color:#c4b5fd}
+.card p,.note{color:#d7f5ef}
+.segs i{background:#0f4c4c}
+.segs i.on{background:#2ee6c8}
+input[type=text]{background:#0a2e3d;color:#ffffff}
+input[type=text]:focus{background:#0d3a4d}
+input::placeholder{color:#7de8d4}
+.msg{color:#a7f3ea}
+.msg.ok{color:#2ee6c8}
+.msg.bad{color:#ff7a93}
+.models{background:#0a2e3d}
+.models div{background:#0a3542;color:#ffffff}
+.models div:nth-child(2){background:#3a241c}
+.models div:nth-child(3){background:#102a4d}
+.models div:nth-child(4){background:#172554}
+.models div:nth-child(5){background:#123f35}
+.models span{color:#d7f5ef}
+.models span.hot{color:#2ee6c8}
+.models div:nth-child(2) span{color:#f0b49a}
+.models div:nth-child(3) span{color:#93c5fd}
+.models div:nth-child(4) span{color:#93c5fd}
+.btn{background:#155e75;color:#ffffff}
+.btn.primary{background:#2ee6c8;color:#03141f}
+.btn.primary[disabled]{background:#177a68;color:#d7f5ef;opacity:1}
+.btn.back{background:#1d4ed8;color:#ffffff}
+#followBtn{background:#000000;color:#ffffff}
+#tgBtn{background:#229ed9;color:#ffffff}
+#followConfirm,#tgConfirm{background:#00ba7c;color:#ffffff}
+#followConfirm[disabled],#tgConfirm[disabled]{background:#0b6b4f;color:#d7f5ef;opacity:1}
+.btn[disabled]{opacity:1}
+#realLink{background:#7c3aed;color:#ffffff}
+#realLink[aria-disabled="true"]{background:#4c2a85;color:#ede9fe}
+*{border:none;box-shadow:none;text-shadow:none}
 </style></head>
 <body>
 <main class="wrap">
