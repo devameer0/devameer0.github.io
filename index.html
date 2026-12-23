@@ -11,6 +11,47 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
+
+<style>
+/* ===== sexy polish layer (same old site, elevated) ===== */
+:root{--teal:#14e0c8;--cyan:#22d3ee;--blue:#1d9bf0}
+::selection{background:var(--teal);color:#04211c}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+body::before{width:420px;height:420px;left:-140px;top:-120px;background:radial-gradient(circle,rgba(20,224,200,.34),transparent 65%);animation:aurora 11s ease-in-out infinite alternate}
+body::after{width:460px;height:460px;right:-170px;top:34%;background:radial-gradient(circle,rgba(29,155,240,.30),transparent 65%);animation:aurora 13s ease-in-out infinite alternate-reverse}
+@keyframes aurora{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,34px) scale(1.14)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes sheen{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(52,199,89,.55)}70%{box-shadow:0 0 0 9px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+.navbar{backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);background:rgba(8,12,14,.62)!important;border-bottom:1px solid rgba(20,224,200,.18);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.navbar-link{transition:all .25s;border-radius:999px}
+.navbar-link:hover{color:#fff!important;background:rgba(20,224,200,.14);box-shadow:inset 0 0 0 1px rgba(20,224,200,.35);transform:translateY(-1px)}
+.hero-section-avatar-wrapper{position:relative;animation:floaty 5s ease-in-out infinite}
+.hero-section-avatar-wrapper::before{content:"";position:absolute;inset:-5px;border-radius:26px;background:conic-gradient(from 0deg,var(--teal),var(--blue),transparent 32%,transparent 62%,var(--teal));animation:ringSpin 5s linear infinite;z-index:0;opacity:.95}
+.hero-section-avatar{position:relative;z-index:1;box-shadow:0 18px 44px rgba(20,224,200,.22)}
+.hero-section-profile-name{text-shadow:0 0 26px rgba(20,224,200,.22)}
+.bio-highlight{background:linear-gradient(90deg,var(--teal),var(--cyan),var(--blue),var(--teal));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sheen 5s linear infinite;font-weight:700}
+.status-dot,.discord-online-dot{animation:pulseRing 2s ease-out infinite}
+.twitter-card,.discord-invite,.exp-card,.analytics-stat-card,.analytics-chart-card,.audience-card,.contact-me-card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s!important}
+.twitter-card:hover,.discord-invite:hover,.exp-card:hover,.analytics-stat-card:hover,.analytics-chart-card:hover,.audience-card:hover,.contact-me-card:hover{transform:translateY(-4px);border-color:rgba(20,224,200,.45)!important;box-shadow:0 20px 44px rgba(0,0,0,.42),0 0 0 1px rgba(20,224,200,.12),0 12px 34px rgba(20,224,200,.10)}
+.twitter-card::after,.discord-invite::after,.exp-card::after,.analytics-stat-card::after,.audience-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.09) 50%,transparent 58%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.twitter-card:hover::after,.discord-invite:hover::after,.exp-card:hover::after,.analytics-stat-card:hover::after,.audience-card:hover::after{transform:translateX(120%)}
+.contact-btn,.twitter-follow-btn,.discord-join-btn,.view-all-btn{background:linear-gradient(90deg,#0fbfa9,var(--blue))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 26px rgba(20,224,200,.26);transition:transform .25s,box-shadow .25s,filter .25s!important}
+.contact-btn:hover,.twitter-follow-btn:hover,.discord-join-btn:hover,.view-all-btn:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.12);box-shadow:0 16px 34px rgba(20,224,200,.36)}
+.contact-link-btn{transition:all .25s!important}
+.contact-link-btn:hover{transform:translateY(-3px) scale(1.1);color:var(--teal)!important;border-color:rgba(20,224,200,.5)!important;box-shadow:0 10px 22px rgba(20,224,200,.22)}
+.card-title{text-shadow:0 0 22px rgba(20,224,200,.20)}
+.card-title .corner{border-color:var(--teal)!important;filter:drop-shadow(0 0 5px rgba(20,224,200,.75))}
+.analytics-stat-value{background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.exp-timeline-dot.present{box-shadow:0 0 0 5px rgba(20,224,200,.16),0 0 18px rgba(20,224,200,.8)}
+.footer-quote{background:linear-gradient(90deg,var(--teal),var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:700}
+.sexy-reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.sexy-reveal.in{opacity:1;transform:none}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#0b0d0e}::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--blue));border-radius:99px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.sexy-reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <canvas id="bg-dots" aria-hidden="true"></canvas>
@@ -311,5 +352,12 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied @devameer0</div>
 <script src="app.js?v=7"></script>
+
+<script>
+(function(){var els=document.querySelectorAll('section,.exp-card,.analytics-stat-card,.audience-card,.twitter-card,.discord-invite');
+els.forEach(function(el,i){el.classList.add('sexy-reveal');el.style.transitionDelay=((i%5)*60)+'ms'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+els.forEach(function(el){io.observe(el)});})();
+</script>
 </body>
 </html>
