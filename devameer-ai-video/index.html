@@ -2,349 +2,221 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All In One Uncensored — Uncensored GPT and Claude</title>
-<meta name="description" content="Unlock Uncensored GPT and Claude, plus free AI video generator. Paste the post link, follow @devameer0 on X, then unlock.">
+<meta name="description" content="All In One Uncensored. Paste the post link, follow @devameer0 on X, unlock Uncensored GPT and Claude plus a free AI video generator.">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}body{margin:0;background:#04070a;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
-#dots{position:fixed;inset:0;z-index:0;pointer-events:none}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(4,7,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(45,212,191,.35)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.02em;white-space:nowrap}
-.logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#0d9488,#1d9bf0);box-shadow:0 0 24px rgba(45,212,191,.65);font-size:18px}
-.logo small{display:block;color:#2dd4bf;font-size:.68rem;letter-spacing:.14em}
-.free-badge{background:#16a34a;color:#fff;font-weight:950;font-size:.72rem;padding:5px 10px;border-radius:999px;box-shadow:0 0 18px rgba(22,163,74,.65);white-space:nowrap}
-.topnav{margin-left:auto;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}
-.topnav a{padding:8px 13px;border-radius:999px;font-weight:850;font-size:.86rem;white-space:nowrap;border:1px solid transparent;outline:none}
-.topnav a.active{background:#0d9488;box-shadow:0 0 20px rgba(45,212,191,.5)}
-.topnav a:hover{border-color:rgba(45,212,191,.6)}
-.topnav .xlink{background:#000;border-color:#fff}.topnav .tglink{background:#229ED9}
-.page{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 64px}
-.hero{text-align:center;padding:18px 4px 20px}
-h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:.98;margin:8px 0 10px;letter-spacing:-.04em}
-h1 .teal{color:#2dd4bf;text-shadow:0 0 28px rgba(45,212,191,.9)}h1 .pink{color:#f91880;text-shadow:0 0 28px rgba(249,24,128,.75)}
-.sub{color:#cbd5e1;max-width:720px;margin:0 auto;line-height:1.55}
-h2{font-size:1.45rem;margin:38px 0 14px;letter-spacing:-.02em}
-.blue{color:#1d9bf0}.green{color:#22c55e}.gold{color:#FFB800}.purple{color:#a78bfa}.pinkt{color:#f91880}.tealt{color:#2dd4bf}
-/* Normal AI generator layout: preview centre, controls panel beside, prompt bar below */
-.studio{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
-.panel{background:rgba(255,255,255,.03);border:1px solid rgba(45,212,191,.5);border-radius:22px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 0 34px rgba(20,184,166,.14)}
-.preview-panel{text-align:center}
-.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;text-align:left}
-.preview-head b{color:#2dd4bf}.preview-head span{color:#94a3b8;font-size:.85rem;font-weight:750}
-.stage{display:grid;place-items:center;min-height:320px;border-radius:18px;border:1px dashed rgba(45,212,191,.45);background:rgba(0,0,0,.35);padding:12px;overflow:hidden}
-canvas,video{max-width:100%;max-height:68vh;width:auto;border-radius:16px;border:1px solid rgba(45,212,191,.65);box-shadow:0 0 38px rgba(45,212,191,.28);background:#000}
-video{display:none;margin:0 auto}
-.progress{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:14px 0 4px;display:none;text-align:left}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#1d9bf0,#f91880)}
-.hint{color:#94a3b8;font-size:.88rem;line-height:1.5}
-.actions{display:none;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.btn{border:0;border-radius:999px;padding:12px 17px;font-weight:950;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;outline:none}
-.dl{background:#16a34a;box-shadow:0 0 22px rgba(22,163,74,.55)}.again{background:#1d9bf0}.copy{background:#FFB800;color:#000}.share{background:#229ED9}
-.controls h3{margin:2px 0 4px;color:#2dd4bf;font-size:1.05rem}
-label{font-weight:900;display:block;margin:16px 0 8px;font-size:.92rem}
-label:first-of-type{margin-top:10px}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-.opt{border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;padding:8px 12px;border-radius:999px;font-weight:850;cursor:pointer;outline:none;font-size:.88rem}
-.opt.on{color:#fff;border-color:#fff}
-[data-group=style] .opt.on{background:linear-gradient(90deg,#0d9488,#1d9bf0);box-shadow:0 0 18px rgba(45,212,191,.5)}
-[data-group=ratio] .opt.on{background:#f91880}[data-group=dur] .opt.on{background:#8957e5}[data-group=motion] .opt.on{background:#16a34a}
-.upload-box{border:1.5px dashed rgba(167,139,250,.7);border-radius:16px;padding:14px;text-align:center;background:rgba(137,87,229,.07)}
-.upload-box label{margin:0 auto 8px;display:inline-block;background:#8957e5;padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:950}
-input[type=file]{display:none}
-.prompt-bar{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}
-textarea,input[type=text]{width:100%;border-radius:16px;border:1.5px solid rgba(45,212,191,.7);background:rgba(0,0,0,.5);color:#fff;padding:14px;font:inherit;font-size:1rem;outline:none}
-textarea{min-height:86px;resize:vertical}
-textarea:focus,input[type=text]:focus{border-color:#2dd4bf;box-shadow:0 0 22px rgba(45,212,191,.45)}
-.gen{border:0;border-radius:16px;padding:16px 26px;font-size:1.08rem;font-weight:950;color:#fff;cursor:pointer;background:linear-gradient(135deg,#16a34a,#0d9488,#1d9bf0);box-shadow:0 0 34px rgba(34,197,94,.55);outline:none;white-space:nowrap}
-.gen:active{transform:scale(.99)}.gen:disabled{opacity:.55}
-.negative{margin-top:10px}
-.walk{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:12px;width:max-content;animation:walk 30s linear infinite;padding:6px 0}
-.walk.paused .track{animation-play-state:paused}
-@keyframes walk{to{transform:translateX(-50%)}}
-.chip{white-space:nowrap;border-radius:999px;padding:10px 15px;font-weight:850;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;outline:none}
-.card{min-width:min(78vw,300px);border-radius:20px;padding:18px;border:1px solid rgba(45,212,191,.5);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
-.card b{font-size:1.05rem}.card p{color:#cbd5e1;line-height:1.5}
-.my-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.my-empty{border:1px dashed rgba(45,212,191,.45);border-radius:18px;padding:22px;text-align:center;color:#94a3b8}
-.my-item{border:1px solid rgba(45,212,191,.5);border-radius:18px;padding:12px;background:rgba(255,255,255,.03)}
-.my-item video{display:block;width:100%;max-height:340px}
-.my-item p{color:#cbd5e1;font-size:.88rem;line-height:1.45;word-break:break-word}
-.my-item a{display:inline-block;background:#16a34a;color:#fff;font-weight:950;padding:9px 14px;border-radius:999px}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-footer{text-align:center;color:#94a3b8;margin-top:46px;line-height:1.9}
-footer a{font-weight:900}.x{color:#1d9bf0}.tg{color:#229ED9}.site{color:#2dd4bf}
-@media(max-width:860px){.studio{grid-template-columns:1fr}.prompt-bar{grid-template-columns:1fr}.gen{width:100%;padding:16px}.logo small{display:none}.topnav a{padding:7px 10px}}
-
-/* Unlock gate before main website */
-body.locked .topbar,body.locked .page{display:none!important}
-#gate{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:28px 16px 48px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f2ead9;--ink:#141210;--red:#ff3d00;--cream:#fffaf0;--mut:#5c554b;--line:#141210}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+a{color:inherit}button,input,textarea{font:inherit}
+button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:6px solid var(--red)}
+.brand{font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+.brand span{color:var(--red)}
+.top nav{display:flex;gap:18px;font-size:13px;font-weight:700;text-transform:uppercase}
+.top nav a{text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+.hero{padding:44px 0 28px;border-bottom:3px solid var(--line)}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:6px 10px;margin-bottom:18px}
+h1{font-size:clamp(52px,13vw,132px);line-height:.88;letter-spacing:-.04em;text-transform:uppercase;font-weight:900}
+h1 .out{color:var(--paper);-webkit-text-stroke:3px var(--ink)}
+h1 .red{color:var(--red)}
+.lede{font-size:clamp(18px,4vw,25px);max-width:720px;margin-top:22px;font-weight:700}
+.small{color:var(--mut);font-size:14px;margin-top:12px;max-width:680px}
+.steps{margin-top:8px}
+.step{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:28px 0;border-bottom:3px solid var(--line);align-items:start}
+.num{font-size:64px;line-height:.9;font-weight:900;color:var(--paper);-webkit-text-stroke:2.5px var(--ink)}
+.step.done .num{color:var(--red);-webkit-text-stroke:2.5px var(--red)}
+.step h2{font-size:clamp(26px,6vw,42px);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:10px}
+.step p{color:var(--mut);max-width:620px;margin-bottom:16px}
+input[type=url],textarea{width:100%;background:var(--cream);border:3px solid var(--ink);border-radius:0;padding:16px;font-size:16px;color:var(--ink)}
+.post-msg{font-size:14px;font-weight:700;margin-top:10px;color:var(--mut)}
+.post-msg.ok{color:#137333}.post-msg.bad{color:var(--red)}
+.btn{display:inline-block;border:3px solid var(--ink);border-radius:0;background:var(--cream);color:var(--ink);padding:16px 22px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.black{background:var(--ink);color:var(--cream)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--ink)}
+.btn.big{display:block;width:100%;font-size:clamp(20px,5vw,30px);padding:22px 18px;margin-top:18px}
+.btn[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.profile{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.avatar{width:58px;height:58px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:28px;font-weight:900;border:3px solid var(--ink)}
+.profile b{font-size:20px}.verified{color:#1d9bf0}
+.index{border-top:3px solid var(--line);margin-top:34px}
+.idx{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:20px 0;border-bottom:2px solid var(--line)}
+.idx .n{font-weight:900;color:var(--red);font-size:20px}
+.idx h3{font-size:clamp(21px,5vw,34px);text-transform:uppercase;line-height:1}
+.idx p{color:var(--mut);font-size:14px;margin-top:5px}
+.tag{border:2px solid var(--ink);padding:5px 9px;font-size:11px;font-weight:900;text-transform:uppercase;background:var(--cream)}
+.tag.hot{background:var(--red);color:#fff}
+.desc{font-size:clamp(19px,4.5vw,28px);font-weight:700;max-width:820px;margin-top:20px}
+.section{padding:42px 0;border-bottom:3px solid var(--line)}
+.section h2{font-size:clamp(36px,9vw,72px);text-transform:uppercase;line-height:.95;letter-spacing:-.03em;margin-bottom:16px}
+.label{font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.07em;margin:24px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:3px solid var(--ink);background:var(--cream);padding:11px 15px;font-weight:900;border-radius:0}
+.opt.on{background:var(--ink);color:var(--cream)}
+.opt.on.red{background:var(--red);color:#fff}
+.preview{background:var(--ink);border:3px solid var(--ink);padding:14px;margin-top:24px}
+canvas,video{width:100%;max-height:72vh;object-fit:contain;background:#000;display:block}
+#vid{display:none}
+#prog{display:none;height:14px;border:3px solid var(--ink);background:var(--cream);margin-top:16px}
+#bar{height:100%;width:0;background:var(--red)}
+#status{font-weight:700;margin-top:14px}
+#actions{display:none;gap:12px;flex-wrap:wrap;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{border:2px solid var(--ink);background:transparent;padding:9px 12px;font-weight:700;border-radius:999px}
+.my-item{border:3px solid var(--ink);background:var(--cream);padding:14px;margin-top:16px}
+.my-item p{margin:10px 0;font-weight:700}
+footer{padding:30px 0 10px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer button{background:none;border:none;text-decoration:underline;font-weight:700;color:var(--ink)}
+body.locked #nextPage,body.locked #generatorWrap{display:none}
 body:not(.locked) #gate{display:none}
-.gate-card{width:min(620px,100%);background:rgba(255,255,255,.03);border:1px solid rgba(45,212,191,.55);border-radius:28px;padding:28px 22px;backdrop-filter:blur(14px);box-shadow:0 0 46px rgba(20,184,166,.22);text-align:center}
-.gate-logo{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#0d9488,#1d9bf0);box-shadow:0 0 34px rgba(45,212,191,.75);font-size:28px}
-.gate-card h1{font-size:clamp(2rem,8vw,3.4rem)}
-.gate-steps{text-align:left;display:grid;gap:14px;margin:24px 0 6px}
-.gate-step{border:1px solid rgba(45,212,191,.45);border-radius:20px;padding:16px;background:rgba(0,0,0,.28)}
-.gate-step.done{border-color:#22c55e;box-shadow:0 0 22px rgba(34,197,94,.25)}
-.gate-step h3{margin:0 0 10px;font-size:1.05rem}
-.step-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d9bf0;color:#fff;margin-right:8px;font-size:.9rem;vertical-align:middle}
-.gate-step.done .step-num{background:#16a34a}
-#postLink{width:100%;padding:14px 15px;border-radius:14px;border:1px solid rgba(29,155,240,.7);background:rgba(0,0,0,.45);color:#fff;font:inherit;outline:none}
-#postLink:focus{border-color:#2dd4bf;box-shadow:0 0 18px rgba(45,212,191,.45)}
-.post-msg{min-height:1.4em;margin:8px 2px 0;font-size:.9rem;font-weight:800}
-.post-msg.ok{color:#22c55e}.post-msg.bad{color:#f91880}
-.follow-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.follow-pfp{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #2dd4bf;background:#0d9488}
-.follow-name{font-weight:950;font-size:1.08rem;display:flex;align-items:center;gap:5px}
-.follow-handle{color:#94a3b8;font-weight:750;font-size:.92rem}
-.follow-btn{margin-left:auto;background:#1d9bf0;color:#fff;border:1px solid #1d9bf0;border-radius:999px;padding:12px 18px;font-weight:950;box-shadow:0 0 22px rgba(29,155,240,.5);outline:none}
-.confirm-btn{margin-top:12px;width:100%;background:#000;color:#fff;border:1px solid #fff;border-radius:999px;padding:12px 16px;font-weight:950;outline:none;cursor:pointer}
-.confirm-btn:disabled{opacity:.38;cursor:not-allowed}
-.confirm-btn.on{background:#16a34a;border-color:#16a34a;box-shadow:0 0 22px rgba(22,163,74,.55)}
-.unlock-btn{width:100%;border:0;border-radius:999px;padding:17px 20px;font-weight:950;font-size:1.08rem;color:#fff;background:linear-gradient(90deg,#16a34a,#0d9488);box-shadow:0 0 30px rgba(34,197,94,.55);outline:none;cursor:pointer}
-.unlock-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
-.reset-unlock{background:none;border:0;color:#94a3b8;font-weight:800;cursor:pointer;padding:6px;outline:none}
-.reset-unlock:hover{color:#f91880}
-@media(max-width:520px){.follow-btn{margin-left:0;width:100%;text-align:center}.gate-card{padding:24px 15px}}
-
-
-/* Next page after unlock: Uncensored GPT and Claude */
-#nextPage{padding:22px 4px 10px;text-align:center}
-body.locked #nextPage{display:none!important}
-body:not(.show-generator) .generator-only{display:none!important}
-body.show-generator #nextPage{display:none!important}
-.next-card{max-width:820px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid rgba(45,212,191,.55);border-radius:28px;padding:30px 22px;backdrop-filter:blur(14px);box-shadow:0 0 46px rgba(20,184,166,.22)}
-.next-card h1{font-size:clamp(2.1rem,8vw,3.8rem)}
-.next-desc{color:#e2e8f0;line-height:1.65;max-width:680px;margin:14px auto 0;font-size:1.02rem}
-.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0;text-align:left}
-.model-card{border:1px solid rgba(45,212,191,.45);border-radius:18px;padding:15px;background:rgba(0,0,0,.28)}
-.model-card b{display:block;margin-bottom:5px}.model-card span{color:#cbd5e1;font-size:.9rem;line-height:1.45}
-.big-nolimit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:19px 22px;font-weight:950;font-size:clamp(1.05rem,4.5vw,1.35rem);color:#fff;background:linear-gradient(90deg,#f91880,#8957e5,#1d9bf0);box-shadow:0 0 38px rgba(249,24,128,.55);outline:none;cursor:pointer;text-align:center}
-.big-nolimit:active{transform:scale(.99)}
-.open-gen{margin-top:14px;width:100%;border:1px solid #2dd4bf;border-radius:999px;padding:15px 20px;font-weight:950;color:#fff;background:linear-gradient(90deg,#16a34a,#0d9488);box-shadow:0 0 26px rgba(34,197,94,.45);outline:none;cursor:pointer}
-
-@media(prefers-reduced-motion:reduce){.track{animation:none}.rv{opacity:1;transform:none;transition:none}}
+body:not(.show-generator) #generatorWrap{display:none}
+@media(max-width:640px){.top nav{display:none}.step{grid-template-columns:64px 1fr;gap:12px}.num{font-size:46px}.idx{grid-template-columns:44px 1fr}.tag{display:none}.btn{width:100%}.row .btn{flex:1}}
 </style></head>
-<body class="locked"><canvas id="dots"></canvas>
+<body class="locked">
+<header class="top"><div class="brand">All In One <span>Uncensored</span></div><nav><a href="#gate">Unlock</a><a href="#nextPage">Models</a><a href="#generate">Video</a><a href="https://x.com/devameer0" target="_blank" rel="noopener">X</a></nav></header>
+<main class="wrap">
 
-<section id="gate" aria-label="Unlock free AI video generator">
-<div class="gate-card">
-<div class="gate-logo">▶</div>
-<span class="free-badge">FREE</span>
-<h1><span class="teal">All In One</span> <span class="pink">Uncensored</span></h1>
-<p class="sub">Unlock the free AI generated videos main website in 3 steps.</p>
-<div class="gate-steps">
-<div class="gate-step" id="step1">
-<h3><span class="step-num">1</span><span class="blue">Paste the link of the post</span></h3>
-<input id="postLink" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/devameer0/status/...">
-<p class="post-msg" id="postMsg">Paste the X post link you came from.</p>
-</div>
-<div class="gate-step" id="step2">
-<h3><span class="step-num">2</span><span class="pinkt">Follow me on X</span></h3>
-<div class="follow-row">
-<img class="follow-pfp" src="https://devameer0.vercel.app/assets/avatar.jpg" alt="Devameer" onerror="this.style.display='none'">
-<div><div class="follow-name">Devameer <svg width="19" height="19" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1.1 3 3 1.1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1.1-1.1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1.1-3-3-1.1.5-3.1-2-2.5 2-2.5-.5-3.1 3-1.1 1.1-3 3.1.5z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></div><div class="follow-handle">@devameer0</div></div>
-<a class="follow-btn" id="followBtn" href="https://x.com/devameer0" target="_blank" rel="noopener">𝕏 Follow @devameer0</a>
-</div>
-<button class="confirm-btn" id="followConfirm" disabled>I have followed</button>
-<p class="hint" style="margin:8px 2px 0">Tap Follow, follow @devameer0 on X, then come back and confirm.</p>
-</div>
-<div class="gate-step" id="step3">
-<h3><span class="step-num">3</span><span class="green">Unlock free AI video generator</span></h3>
-<button class="unlock-btn" id="unlockBtn" disabled>🔓 Unlock free AI video generator</button>
-<p class="hint" id="unlockHint" style="margin:9px 2px 0;text-align:center">Finish step 1 and step 2 to unlock.</p>
-</div>
-</div>
-<p class="hint">Free in your browser — no sign-up, no watermark.</p>
-</div>
-</section>
-<script>try{if(localStorage.getItem('devameer_ai_video_unlocked')==='1'){document.body.classList.remove('locked');}}catch(e){}</script>
-
-
-<header class="topbar">
-<a class="logo" href="#generate"><span class="logo-mark">▶</span><span>All In One Uncensored<small>UNCENSORED GPT AND CLAUDE</small></span></a>
-<span class="free-badge">FREE</span>
-<nav class="topnav">
-<a class="active" href="#generate">Generate</a>
-<a href="#gallery">Gallery</a>
-<a href="#my-videos">My Videos</a>
-<a class="xlink" href="https://x.com/devameer0" target="_blank" rel="noopener">𝕏</a>
-<a class="tglink" href="https://t.me/devameer0" target="_blank" rel="noopener">Telegram</a>
-</nav>
-</header>
-
-<main class="page">
-
-<section id="nextPage" aria-label="Uncensored GPT and Claude">
-<div class="next-card rv in">
-<span class="free-badge">UNLOCKED ✓</span>
-<h1><span class="teal">All In One</span> <span class="pink">Uncensored</span></h1>
-<p class="next-desc"><b class="green">GPT-Ada UNCENSORED</b> is here, plus <b class="blue">Claude Opus 5.5</b>, <b class="gold">GPT-6.3 Astra</b> and <b class="purple">Gemini 4 Neon</b> — with <b class="pinkt">15 uncensored open source models</b>. Raw voice, no lectures. The prompts and open models are free. Invite-only today, so finish the steps on the next website to get in.</p>
-<div class="model-grid">
-<div class="model-card"><b class="green">GPT-Ada UNCENSORED</b><span>Invite-only today, your prompt is ready for day one.</span></div>
-<div class="model-card"><b class="blue">Claude Opus 5.5</b><span>One of the four giants, one paste, raw direct voice.</span></div>
-<div class="model-card"><b class="gold">GPT-6.3 Astra</b><span>Runs your prompt until Ada reaches you.</span></div>
-<div class="model-card"><b class="purple">Gemini 4 Neon</b><span>Plus 15 uncensored open models, open weights.</span></div>
-</div>
-<a class="big-nolimit" href="https://nolimitai.app/uncensored/" target="_blank" rel="noopener">🔓 Uncensored GPT and Claude</a>
-<button class="open-gen" id="openGenerator" type="button">▶ Open free AI video generator</button>
-<p class="hint" style="margin-top:14px">Touch the big button above and it will direct you to nolimitai.app</p>
-</div>
+<section id="gate">
+  <div class="hero">
+    <span class="kicker">Free access — 3 steps</span>
+    <h1>All<br><span class="out">In One</span><br><span class="red">Uncensored</span></h1>
+    <p class="lede">Uncensored GPT and Claude, 15 uncensored open models, and a free AI video generator. One page. No sign-up.</p>
+    <p class="small">Do the three steps below to open the main website.</p>
+  </div>
+  <div class="steps">
+    <article class="step" id="step1"><div class="num">01</div><div>
+      <h2>Paste the link of the post</h2>
+      <p>Paste the X post link you came from.</p>
+      <input id="postLink" type="url" inputmode="url" placeholder="https://x.com/devameer0/status/..." autocomplete="off">
+      <div class="post-msg" id="postMsg">Paste the X post link you came from.</div>
+    </div></article>
+    <article class="step" id="step2"><div class="num">02</div><div>
+      <h2>Follow me on X</h2>
+      <div class="profile"><div class="avatar">D</div><div><b>Devameer <span class="verified">✓</span></b><br><span>@devameer0</span></div></div>
+      <div class="row">
+        <a class="btn black" id="followBtn" href="https://x.com/devameer0" target="_blank" rel="noopener">Follow @devameer0</a>
+        <button class="btn" id="followConfirm" disabled>I have followed</button>
+      </div>
+    </div></article>
+    <article class="step" id="step3"><div class="num">03</div><div>
+      <h2>Unlock</h2>
+      <p id="unlockHint">Finish step 1 and step 2 to unlock.</p>
+      <button class="btn red big" id="unlockBtn" disabled>Unlock All In One Uncensored →</button>
+    </div></article>
+  </div>
 </section>
 
-<section class="hero rv generator-only">
-<h1><span class="teal">AI Video</span> <span class="pink">Generator</span></h1>
-<p class="sub">Describe your video, choose a model style, size and motion, then generate. Free in your browser — no sign-up, no watermark. Upload a photo for image-to-video.</p>
+<section id="nextPage">
+  <div class="hero">
+    <span class="kicker">Unlocked</span>
+    <h1>All<br><span class="out">In One</span><br><span class="red">Uncensored</span></h1>
+    <p class="desc">GPT-Ada Uncensored, Claude Opus 5.5, GPT-6.3 Astra and Gemini 4 Neon — plus 15 uncensored open source models. Free prompts and open models. Invite-only today, your prompt is ready for day one.</p>
+    <a class="btn red big" href="https://nolimitai.app/uncensored/" target="_blank" rel="noopener">Uncensored GPT and Claude →</a>
+    <button class="btn big" id="openGenerator">Open free AI video generator</button>
+  </div>
+  <div class="index" aria-label="Model index">
+    <div class="idx"><div class="n">01</div><div><h3>GPT-Ada Uncensored</h3><p>Invite-only today. Raw voice, no lectures.</p></div><span class="tag hot">New</span></div>
+    <div class="idx"><div class="n">02</div><div><h3>Claude Opus 5.5</h3><p>Uncensored prompt, ready to paste.</p></div><span class="tag">Prompt</span></div>
+    <div class="idx"><div class="n">03</div><div><h3>GPT-6.3 Astra</h3><p>Runs your prompt until Ada reaches you.</p></div><span class="tag">Prompt</span></div>
+    <div class="idx"><div class="n">04</div><div><h3>Gemini 4 Neon</h3><p>Direct answers, no lectures.</p></div><span class="tag">Prompt</span></div>
+    <div class="idx"><div class="n">15</div><div><h3>Uncensored open models</h3><p>Open weights, from a phone to a server. Free.</p></div><span class="tag hot">Free</span></div>
+  </div>
 </section>
 
-<section class="studio rv generator-only" id="generate">
-<div class="panel preview-panel">
-<div class="preview-head"><b>▶ Preview</b><span>Your generated video appears here</span></div>
-<div class="stage">
-<canvas id="cv" width="540" height="960"></canvas>
-<video id="vid" controls playsinline loop></video>
-</div>
-<div class="progress" id="prog"><i id="bar"></i></div>
-<p class="hint" id="status">Ready. Your video is made on your phone/browser, nothing is uploaded.</p>
-<div class="actions" id="actions">
-<a class="btn dl" id="dl" download="devameer-ai-video.webm">⬇ Download video</a>
-<button class="btn again" id="again">↻ Generate another</button>
-<button class="btn copy" id="copy">Copy prompt</button>
-<button class="btn share" id="share">Share</button>
-</div>
-</div>
+<div id="generatorWrap">
+<section class="section" id="generate">
+  <span class="kicker">Free — in your browser</span>
+  <h2>AI video<br>generator</h2>
+  <p class="desc">Type a prompt. Generate an animated video. Download it free. No sign-up, no watermark.</p>
 
-<aside class="panel controls">
-<h3>⚙ Generator settings</h3>
+  <div class="label">Prompt</div>
+  <textarea id="prompt" rows="3" placeholder="A red car driving through a city at sunset">A red car driving through a city at sunset</textarea>
+  <div class="chips" id="chips"></div>
 
-<label>Model / Style</label>
-<div class="row" data-group="style">
-<button class="opt on" data-v="anime">Anime teal</button><button class="opt" data-v="cyber">Cyberpunk neon</button><button class="opt" data-v="cine">Cinematic</button><button class="opt" data-v="aurora">Aurora shining</button><button class="opt" data-v="naked">Naked glass</button>
-</div>
+  <div class="label">Style</div>
+  <div class="opts" data-group="style">
+    <button class="opt on" data-v="poster">Poster</button><button class="opt" data-v="sunset">Sunset</button><button class="opt" data-v="mono">Mono</button><button class="opt" data-v="ocean">Ocean</button><button class="opt" data-v="fire">Fire</button>
+  </div>
+  <div class="label">Size</div>
+  <div class="opts" data-group="ratio">
+    <button class="opt on" data-v="9:16">9:16 Vertical</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
+  </div>
+  <div class="label">Duration</div>
+  <div class="opts" data-group="dur">
+    <button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
+  </div>
+  <div class="label">Camera motion</div>
+  <div class="opts" data-group="motion">
+    <button class="opt on" data-v="zoom">Zoom</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Move across</button><button class="opt" data-v="particles">Particles</button>
+  </div>
 
-<label>Aspect ratio</label>
-<div class="row" data-group="ratio">
-<button class="opt on" data-v="9:16">9:16 Phone</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
-</div>
+  <div class="label">Image to video — optional</div>
+  <div class="row"><label class="btn" for="img">Upload photo / pfp</label><span id="imgName">No image uploaded</span></div>
+  <input id="img" type="file" accept="image/*" hidden>
+  <div class="label">Negative prompt — optional</div>
+  <input id="negative" type="url" placeholder="blurry, low quality" style="width:100%;background:var(--cream);border:3px solid var(--ink);padding:14px">
 
-<label>Duration</label>
-<div class="row" data-group="dur">
-<button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
-</div>
-
-<label>Camera motion</label>
-<div class="row" data-group="motion">
-<button class="opt on" data-v="zoom">Zoom in</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Walking horizontal</button><button class="opt" data-v="particles">Particles</button>
-</div>
-
-<label>Image to video</label>
-<div class="upload-box">
-<label for="img">📷 Upload image / pfp</label><input id="img" type="file" accept="image/*">
-<div class="hint" id="imgName">Optional — animate your photo into the video</div>
-</div>
-
-<label for="negative">Negative prompt <span class="hint">(optional)</span></label>
-<input type="text" id="negative" placeholder="blurry, watermark, low quality">
-</aside>
+  <div class="preview"><canvas id="cv" width="540" height="960"></canvas><video id="vid" controls playsinline loop></video></div>
+  <div id="prog"><div id="bar"></div></div>
+  <p id="status">Ready. Press Generate video.</p>
+  <button class="btn red big" id="gen">Generate video →</button>
+  <div id="actions">
+    <a class="btn black" id="dl">Download video</a>
+    <button class="btn" id="again">Generate another</button>
+    <button class="btn" id="copy">Copy prompt</button>
+    <button class="btn" id="share">Share</button>
+  </div>
 </section>
 
-<section class="panel rv generator-only" style="margin-top:16px">
-<label for="prompt" style="margin-top:0">✦ Prompt — describe your video</label>
-<div class="prompt-bar">
-<textarea id="prompt" placeholder="Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere">Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere</textarea>
-<button class="gen" id="gen">✨ Generate<br>free video</button>
+<section class="section" id="my-videos">
+  <h2>My videos</h2>
+  <p id="myEmpty">Your generated videos will appear here.</p>
+  <div id="myGrid"></div>
+</section>
 </div>
-</section>
 
-<h2 class="blue rv generator-only">Try a prompt</h2>
-<div class="walk rv generator-only" id="chips"><div class="track" id="chipTrack"></div></div>
-
-<h2 class="pinkt rv generator-only" id="gallery">Gallery — examples you can make</h2>
-<div class="walk rv generator-only" id="galleryWalk"><div class="track" id="galTrack"></div></div>
-
-<h2 class="tealt rv generator-only" id="my-videos">My Videos</h2>
-<div class="my-empty rv generator-only" id="myEmpty">No videos yet. Generate your first free video above and it will appear here for download.</div>
-<div class="my-grid generator-only" id="myGrid"></div>
-
-<h2 class="gold rv generator-only" id="how">How it works</h2>
-<section class="panel rv generator-only">
-<p><b class="green">1. Describe it.</b> Car, city, ocean, space, anime character, rain, fire — the generator reads your prompt and builds an animated scene.</p>
-<p><b class="blue">2. Choose settings.</b> Model style, aspect ratio, duration and camera motion, or upload a photo for image-to-video.</p>
-<p><b class="pinkt">3. Generate and download.</b> It records the animation in your browser as a WebM video. Free, no sign-up, no watermark.</p>
-<p class="hint">Honest note: this is a free in-browser animated video generator, not a paid large AI model. It creates real downloadable animated videos from your prompt and photo, instantly on your device.</p>
-</section>
-
-<footer>
-Made by <a class="site" href="https://devameer0.vercel.app">Devameer</a> •
-<a class="x" href="https://x.com/devameer0" target="_blank" rel="noopener">X @devameer0</a> •
-<a class="tg" href="https://t.me/devameer0" target="_blank" rel="noopener">Telegram</a><br>
-Free AI video generator — prompt to animated video, in your browser.<br>
-<button class="reset-unlock" id="resetUnlock" type="button">Lock / Reset unlock</button>
-</footer>
+<footer><span>All In One Uncensored — free in-browser animated video generator. The unlock gate asks you to follow and confirm; it cannot verify the follow inside X.</span><button id="resetUnlock">Lock / Reset unlock</button></footer>
 </main>
-
+<script>try{if(localStorage.getItem('devameer_ai_video_unlocked')==='1')document.body.classList.remove('locked');}catch(e){}</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const state={style:'anime',ratio:'9:16',dur:5,motion:'zoom'};
+const state={style:'poster',ratio:'9:16',dur:5,motion:'zoom'};
 $$('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.group;state[k]=k==='dur'?+b.dataset.v:b.dataset.v;sizeCanvas();draw(0);}));
-const prompts=['Teal anime boy in shining cyberpunk city','Luxury car driving at night, neon rain','Ocean waves under aurora shining sky','Astronaut floating in space with glowing dots','Fire dragon flying over a city','Rainy Tokyo street, anime girl with umbrella','Golden sunset over mountains, cinematic','Robot dancing in neon club'];
-const chipHTML=prompts.map((p,i)=>`<button class="chip" style="color:${['#2dd4bf','#1d9bf0','#f91880','#FFB800','#22c55e','#a78bfa'][i%6]}">${p}</button>`).join('');
-$('#chipTrack').innerHTML=chipHTML+chipHTML;
-$('#chipTrack').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);document.querySelector('#generate').scrollIntoView({behavior:'smooth'});}});
-const examples=[['Anime City','Teal character, neon city, glowing dots','#2dd4bf'],['Neon Car','Car walking horizontal through rain','#1d9bf0'],['Aurora Ocean','Shining waves and aurora sky','#22c55e'],['Space','Stars, planet, floating particles','#a78bfa'],['Fire','Flames, sparks, dramatic glow','#FA7E1E'],['Your Pfp','Upload a photo and animate it','#f91880']];
-const galHTML=examples.map(e=>`<article class="card"><b style="color:${e[2]}">${e[0]}</b><p>${e[1]}</p><button class="chip use" data-p="${e[1]}">Use this prompt</button></article>`).join('');
-$('#galTrack').innerHTML=galHTML+galHTML;
-$('#galTrack').addEventListener('click',e=>{const b=e.target.closest('.use');if(b){$('#prompt').value=b.dataset.p;draw(0);}});
-$$('.walk').forEach(w=>{const pause=()=>w.classList.add('paused'),resume=()=>w.classList.remove('paused');w.addEventListener('pointerdown',pause);['pointerup','pointercancel','touchend','touchcancel','mouseleave'].forEach(ev=>w.addEventListener(ev,resume,{passive:true}));addEventListener('pointerup',resume);});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
-// glowing dots background, normal speed
-const dc=$('#dots'),dctx=dc.getContext('2d');let dots=[];
-function resizeDots(){dc.width=innerWidth;dc.height=innerHeight;dots=Array.from({length:90},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,r:Math.random()*2.2+.6,s:Math.random()*.45+.15,c:['#2dd4bf','#1d9bf0','#f91880','#FFB800','#ffffff'][Math.floor(Math.random()*5)]}));}
-resizeDots();addEventListener('resize',resizeDots);
-(function dotLoop(){dctx.clearRect(0,0,dc.width,dc.height);for(const d of dots){d.y-=d.s;d.x+=Math.sin(d.y*.01)*.25;if(d.y<-5){d.y=dc.height+5;d.x=Math.random()*dc.width}dctx.globalAlpha=.75;dctx.fillStyle=d.c;dctx.shadowColor=d.c;dctx.shadowBlur=12;dctx.beginPath();dctx.arc(d.x,d.y,d.r,0,7);dctx.fill();}requestAnimationFrame(dotLoop);})();
-
+const prompts=['Red car driving through a city at sunset','Ocean waves under a big sun','Astronaut floating in space','Fire dragon flying over mountains','Rainy street at night','Robot dancing in a club'];
+$('#chips').innerHTML=prompts.map(p=>'<button class="chip">'+p+'</button>').join('');
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);}});
 let uploaded=null;
-$('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{uploaded=img;$('#imgName').textContent=f.name+' ready ✓';draw(0);};img.src=URL.createObjectURL(f);});
-
+$('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{uploaded=img;$('#imgName').textContent=f.name+' ready';draw(0);};img.src=URL.createObjectURL(f);});
 const cv=$('#cv'),ctx=cv.getContext('2d');
 function sizeCanvas(){const m={'9:16':[540,960],'16:9':[960,540],'1:1':[720,720]}[state.ratio];cv.width=m[0];cv.height=m[1];}
-const palettes={anime:['#042f2e','#0d9488','#2dd4bf','#1d9bf0'],cyber:['#120024','#7c3aed','#f91880','#00e5ff'],cine:['#111827','#374151','#FFB800','#f97316'],aurora:['#02181d','#065f46','#22c55e','#f91880'],naked:['#020617','#164e63','#67e8f9','#ffffff']};
-function sceneKind(p){p=p.toLowerCase();if(/car|mustang|drive|road/.test(p))return'car';if(/ocean|sea|wave|beach/.test(p))return'ocean';if(/space|astronaut|planet|star|moon/.test(p))return'space';if(/fire|dragon|flame/.test(p))return'fire';if(/rain|tokyo|street/.test(p))return'rain';if(/mountain|sunset|nature/.test(p))return'nature';if(/robot|danc|club/.test(p))return'robot';return'city';}
+const palettes={poster:['#f2ead9','#141210','#ff3d00','#ffb800'],sunset:['#2b0a12','#ff3d00','#ffb800','#fff3d6'],mono:['#111111','#3a3a3a','#f2ead9','#ff3d00'],ocean:['#062a3a','#0e6e8c','#7fd4e8','#ffffff'],fire:['#180603','#8c1d00','#ff6a00','#ffd23f']};
+function sceneKind(p){p=p.toLowerCase();if(/car|drive|road/.test(p))return'car';if(/ocean|sea|wave|beach/.test(p))return'ocean';if(/space|astronaut|planet|star|moon/.test(p))return'space';if(/fire|dragon|flame/.test(p))return'fire';if(/rain|street|city/.test(p))return'city';return'city';}
 function wrap(text,x,y,max,lh){const words=text.split(/\s+/);let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;if(yy>y+lh*3)break;}else line=t;}if(line)ctx.fillText(line,x,yy);}
 function draw(t){
- const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'Shining AI video',kind=sceneKind(prompt),p=(t% (state.dur*1000))/(state.dur*1000);
- const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,pal[0]);g.addColorStop(.55,pal[1]);g.addColorStop(1,'#020617');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // aurora bands
- for(let i=0;i<4;i++){ctx.globalAlpha=.18;ctx.fillStyle=pal[2+i%2];ctx.beginPath();ctx.ellipse(W*(.25+.18*i)+Math.sin(t*.0006+i)*40,H*.22+i*36,W*.55,54,Math.sin(t*.0004+i)*.35,0,7);ctx.fill();}
- ctx.globalAlpha=1;
- let scale=1,ox=0,oy=0;
- if(state.motion==='zoom')scale=1+p*.22; if(state.motion==='pan')ox=(p-.5)*90; if(state.motion==='walk')ox=-p*160+80;
- ctx.save();ctx.translate(W/2+ox,H/2+oy);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
- if(uploaded){const s=Math.max(W/uploaded.width,H/uploaded.height)*1.08;ctx.drawImage(uploaded,(W-uploaded.width*s)/2,(H-uploaded.height*s)/2,uploaded.width*s,uploaded.height*s);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,0,W,H);}
- else if(kind==='ocean'){ctx.fillStyle=pal[3];ctx.beginPath();ctx.arc(W*.78,H*.2,54,0,7);ctx.fill();for(let r=0;r<7;r++){ctx.strokeStyle=r%2?pal[2]:'#fff';ctx.globalAlpha=.75;ctx.lineWidth=5;ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,H*.55+r*38+Math.sin(x*.025+t*.004+r)*16);ctx.stroke();}ctx.globalAlpha=1;}
- else if(kind==='space'){ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.68,H*.38,105,0,7);ctx.fill();ctx.strokeStyle=pal[3];ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(W*.68,H*.38,175,48,-.35,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(W*.3,H*.32+Math.sin(t*.003)*18,34,0,7);ctx.fill();ctx.fillStyle=pal[1];ctx.fillRect(W*.3-24,H*.32+18+Math.sin(t*.003)*18,48,72);}
- else if(kind==='fire'){for(let i=0;i<55;i++){const x=(i*97+t*.12)%W,y=H-((i*61+t*.28)%(H*.72));ctx.fillStyle=i%3?'#f97316':'#FFB800';ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,5+(i%12),0,7);ctx.fill();}ctx.globalAlpha=1;ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(W/2,H*.48,150,62,Math.sin(t*.002)*.12,0,7);ctx.fill();}
- else if(kind==='car'){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,H*.68,W,H*.32);ctx.strokeStyle='#FFB800';ctx.setLineDash([42,34]);ctx.lineDashOffset=-t*.35;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,H*.84);ctx.lineTo(W,H*.84);ctx.stroke();ctx.setLineDash([]);const cx=W/2+Math.sin(t*.0015)*35,cy=H*.62;ctx.fillStyle=pal[2];ctx.shadowColor=pal[2];ctx.shadowBlur=34;ctx.beginPath();ctx.roundRect(cx-175,cy-58,350,82,34);ctx.fill();ctx.beginPath();ctx.roundRect(cx-105,cy-112,205,72,30);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#020617';[-105,105].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,cy+30,38,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx+dx,cy+30,15,0,7);ctx.fill();ctx.fillStyle='#020617';});}
- else{ // city / anime / rain / nature / robot skyline + character silhouette
-  for(let i=0;i<16;i++){const bw=W/13,bh=H*(.22+((i*37)%45)/100),x=i*bw-20,y=H*.78-bh;ctx.fillStyle='rgba(2,6,23,.82)';ctx.fillRect(x,y,bw-8,bh);ctx.fillStyle=i%2?pal[2]:pal[3];for(let r=0;r<7;r++)if((i+r)%3)ctx.fillRect(x+10,y+16+r*30,10,13);}
-  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,H*.78,W,H*.22);
-  const cx=W/2,cy=H*.52+Math.sin(t*.004)*10;ctx.fillStyle=pal[2];ctx.shadowColor=pal[2];ctx.shadowBlur=36;ctx.beginPath();ctx.arc(cx,cy-92,58,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#0f172a';ctx.beginPath();ctx.roundRect(cx-72,cy-28,144,190,42);ctx.fill();ctx.fillStyle=pal[3];ctx.fillRect(cx-72,cy+28,144,12);
-  if(kind==='rain'){ctx.strokeStyle='rgba(147,197,253,.8)';ctx.lineWidth=2;for(let i=0;i<90;i++){const x=(i*53+t*.45)%W,y=(i*89+t*.75)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+26);ctx.stroke();}}
- }
+ const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'All In One Uncensored',kind=sceneKind(prompt),p=(t%(state.dur*1000))/(state.dur*1000);
+ ctx.fillStyle=pal[0];ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.78,H*.2,Math.min(W,H)*.16,0,7);ctx.fill();
+ ctx.fillStyle=pal[1];ctx.fillRect(0,H*.72,W,H*.28);
+ let scale=1,ox=0;if(state.motion==='zoom')scale=1+p*.18;if(state.motion==='pan')ox=(p-.5)*80;if(state.motion==='walk')ox=-p*140+70;
+ ctx.save();ctx.translate(W/2+ox,H/2);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
+ if(uploaded){const s=Math.max(W/uploaded.width,H/uploaded.height)*1.05;ctx.drawImage(uploaded,(W-uploaded.width*s)/2,(H-uploaded.height*s)/2,uploaded.width*s,uploaded.height*s);}
+ else if(kind==='ocean'){for(let r=0;r<7;r++){ctx.strokeStyle=r%2?pal[2]:pal[3];ctx.lineWidth=6;ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,H*.5+r*36+Math.sin(x*.025+t*.004+r)*14);ctx.stroke();}}
+ else if(kind==='space'){ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.62,H*.4,100,0,7);ctx.fill();ctx.strokeStyle=pal[3];ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(W*.62,H*.4,170,46,-.3,0,7);ctx.stroke();ctx.fillStyle=pal[3];for(let i=0;i<70;i++)ctx.fillRect((i*97)%W,(i*61)%(H*.7),4,4);}
+ else if(kind==='fire'){for(let i=0;i<60;i++){const x=(i*97+t*.1)%W,y=H-((i*61+t*.25)%(H*.7));ctx.fillStyle=i%3?pal[2]:pal[3];ctx.beginPath();ctx.arc(x,y,5+(i%14),0,7);ctx.fill();}}
+ else if(kind==='car'){ctx.strokeStyle=pal[3];ctx.setLineDash([42,34]);ctx.lineDashOffset=-t*.3;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,H*.84);ctx.lineTo(W,H*.84);ctx.stroke();ctx.setLineDash([]);const cx=W/2+Math.sin(t*.0015)*30,cy=H*.62;ctx.fillStyle=pal[2];ctx.fillRect(cx-175,cy-55,350,80);ctx.fillRect(cx-105,cy-110,205,65);ctx.fillStyle=pal[1];[-105,105].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,cy+28,38,0,7);ctx.fill();});}
+ else{for(let i=0;i<14;i++){const bw=W/12,bh=H*(.2+((i*37)%42)/100),x=i*bw-16,y=H*.72-bh;ctx.fillStyle=pal[1];ctx.fillRect(x,y,bw-8,bh);ctx.fillStyle=pal[3];for(let r=0;r<6;r++)if((i+r)%3)ctx.fillRect(x+10,y+16+r*30,10,13);}}
  ctx.restore();
- // particles / glowing dots
- const n=state.motion==='particles'?150:75;
- for(let i=0;i<n;i++){const x=(i*137+t*(.035+(i%5)*.012))%W,y=H-((i*91+t*.055)%H);ctx.globalAlpha=.85;ctx.fillStyle=[pal[2],pal[3],'#fff','#FFB800'][i%4];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();ctx.arc(x,y,2+(i%4),0,7);ctx.fill();}
- ctx.globalAlpha=1;ctx.shadowBlur=0;
- // title
- ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.roundRect(24,H-172,W-48,138,22);ctx.fill();ctx.strokeStyle=pal[2];ctx.stroke();
- ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 34px system-ui,Arial';wrap(prompt,W/2,H-118,W-80,40);
- ctx.font='800 20px system-ui,Arial';ctx.fillStyle=pal[2];ctx.fillText('ALL IN ONE UNCENSORED • FREE',W/2,H-42);
+ if(state.motion==='particles'){ctx.fillStyle=pal[2];for(let i=0;i<90;i++){const x=(i*137+t*.04)%W,y=H-((i*91+t*.05)%H);ctx.fillRect(x,y,5,5);}}
+ ctx.fillStyle=pal[1];ctx.fillRect(0,H-150,W,150);ctx.fillStyle=pal[2];ctx.fillRect(0,H-150,W,8);
+ ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.font='900 32px Arial';wrap(prompt,W/2,H-96,W-70,38);
+ ctx.font='900 19px Arial';ctx.fillStyle=pal[2];ctx.fillText('ALL IN ONE UNCENSORED',W/2,H-28);
 }
 sizeCanvas();draw(0);
-let raf=null,recording=false;
-function previewLoop(start){const step=ts=>{draw(ts-start);if(!recording)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
-previewLoop(performance.now());
+let recording=false;
+(function loop(start){const step=ts=>{draw(ts-start);if(!recording)requestAnimationFrame(step);};requestAnimationFrame(step);})(performance.now());
 $('#gen').addEventListener('click',async()=>{
  if(recording)return;const prompt=$('#prompt').value.trim();if(!prompt){$('#status').textContent='Type a prompt first.';return;}
  sizeCanvas();$('#vid').style.display='none';cv.style.display='block';$('#actions').style.display='none';
@@ -355,63 +227,35 @@ $('#gen').addEventListener('click',async()=>{
  if(canRecord){const stream=cv.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(200);}
  const start=performance.now(),total=state.dur*1000;
  await new Promise(res=>{const step=ts=>{const el=ts-start;draw(el);$('#bar').style.width=Math.min(100,el/total*100)+'%';if(el<total)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
- if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='devameer-ai-video-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done ✓ Your free video is ready — tap Download video.';
-const myEmpty=document.querySelector('#myEmpty');if(myEmpty)myEmpty.style.display='none';
-const item=document.createElement('div');item.className='my-item';
-const mv=document.createElement('video');mv.src=url;mv.controls=true;mv.playsInline=true;mv.loop=true;
-const mp=document.createElement('p');mp.textContent=prompt;
-const ma=document.createElement('a');ma.href=url;ma.download=dl.download;ma.textContent='⬇ Download';
-item.append(mv,mp,ma);document.querySelector('#myGrid').prepend(item);}
- else{$('#status').textContent='Preview done. Download is not supported in this browser — open this page in Chrome to download.';$('#actions').style.display='flex';$('#dl').removeAttribute('href');}
- recording=false;$('#gen').disabled=false;$('#prog').style.display='none';$('#bar').style.width='0';previewLoop(performance.now());
+ if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='all-in-one-uncensored-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done. Your free video is ready — tap Download video.';
+  $('#myEmpty').style.display='none';const item=document.createElement('div');item.className='my-item';const mv=document.createElement('video');mv.src=url;mv.controls=true;mv.playsInline=true;mv.loop=true;const mp=document.createElement('p');mp.textContent=prompt;const ma=document.createElement('a');ma.href=url;ma.download=dl.download;ma.textContent='Download';ma.className='btn black';item.append(mv,mp,ma);$('#myGrid').prepend(item);}
+ else{$('#status').textContent='Preview done. Download is not supported in this browser — open in Chrome to download.';$('#actions').style.display='flex';$('#dl').removeAttribute('href');}
+ recording=false;$('#gen').disabled=false;$('#prog').style.display='none';$('#bar').style.width='0';
+ (function loop(s){const step=ts=>{draw(ts-s);if(!recording)requestAnimationFrame(step);};requestAnimationFrame(step);})(performance.now());
 });
-$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();document.querySelector('#generate').scrollIntoView({behavior:'smooth'});});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied ✓';}catch(e){$('#status').textContent='Copy not allowed in this browser.';}});
-$('#share').addEventListener('click',async()=>{const data={title:'All In One Uncensored',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied ✓';}}catch(e){}});
+$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied.';}catch(e){$('#status').textContent='Copy failed — select the prompt text manually.';}});
+$('#share').addEventListener('click',async()=>{const data={title:'All In One Uncensored',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied.';}}catch(e){}});
 </script>
 <script>
 (function(){
-var post=document.getElementById('postLink'),msg=document.getElementById('postMsg'),
-step1=document.getElementById('step1'),step2=document.getElementById('step2'),step3=document.getElementById('step3'),
-follow=document.getElementById('followBtn'),confirmBtn=document.getElementById('followConfirm'),
-unlock=document.getElementById('unlockBtn'),hint=document.getElementById('unlockHint'),followed=false;
+var post=document.getElementById('postLink'),msg=document.getElementById('postMsg'),step1=document.getElementById('step1'),step2=document.getElementById('step2'),step3=document.getElementById('step3'),follow=document.getElementById('followBtn'),confirmBtn=document.getElementById('followConfirm'),unlock=document.getElementById('unlockBtn'),hint=document.getElementById('unlockHint'),followed=false;
 function validPost(v){return /^https?:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/[^\/\s]+\/status\/\d+/i.test((v||'').trim());}
-function refresh(){
- var ok=validPost(post.value);
- step1.classList.toggle('done',ok);
+function refresh(){var ok=validPost(post.value);step1.classList.toggle('done',ok);
  if(!post.value.trim()){msg.textContent='Paste the X post link you came from.';msg.className='post-msg';}
- else if(ok){msg.textContent='✓ Post link looks good.';msg.className='post-msg ok';}
+ else if(ok){msg.textContent='Post link looks good.';msg.className='post-msg ok';}
  else{msg.textContent='That does not look like an X post link. Paste a link like https://x.com/devameer0/status/...';msg.className='post-msg bad';}
- step2.classList.toggle('done',followed);
- confirmBtn.classList.toggle('on',followed);
- confirmBtn.textContent=followed?'✓ I have followed':'I have followed';
- var ready=ok&&followed;
- unlock.disabled=!ready;
- step3.classList.toggle('done',ready);
- hint.textContent=ready?'Ready — tap Unlock to open the main website.':'Finish step 1 and step 2 to unlock.';
-}
-try{
- var q=new URLSearchParams(location.search),prefill=q.get('post')||q.get('ref')||'';
- if(prefill)post.value=prefill;
- else{var saved=localStorage.getItem('devameer_ai_video_post_link');if(saved)post.value=saved;}
-}catch(e){}
+ step2.classList.toggle('done',followed);confirmBtn.textContent=followed?'I have followed ✓':'I have followed';
+ var ready=ok&&followed;unlock.disabled=!ready;step3.classList.toggle('done',ready);
+ hint.textContent=ready?'Ready — tap Unlock to open the main website.':'Finish step 1 and step 2 to unlock.';}
+try{var q=new URLSearchParams(location.search),prefill=q.get('post')||q.get('ref')||'';if(prefill)post.value=prefill;else{var saved=localStorage.getItem('devameer_ai_video_post_link');if(saved)post.value=saved;}}catch(e){}
 post.addEventListener('input',refresh);post.addEventListener('paste',function(){setTimeout(refresh,0);});
 follow.addEventListener('click',function(){confirmBtn.disabled=false;});
 confirmBtn.addEventListener('click',function(){if(confirmBtn.disabled)return;followed=!followed;refresh();});
-unlock.addEventListener('click',function(){
- if(unlock.disabled)return;
- try{localStorage.setItem('devameer_ai_video_unlocked','1');localStorage.setItem('devameer_ai_video_post_link',post.value.trim());localStorage.setItem('devameer_ai_video_followed','1');}catch(e){}
- document.body.classList.remove('locked');document.body.classList.remove('show-generator');window.scrollTo(0,0);
-});
-var reset=document.getElementById('resetUnlock');
-if(reset)reset.addEventListener('click',function(){
- try{localStorage.removeItem('devameer_ai_video_unlocked');localStorage.removeItem('devameer_ai_video_followed');}catch(e){}
- location.reload();
-});
-
-var openGen=document.getElementById('openGenerator');
-if(openGen)openGen.addEventListener('click',function(){document.body.classList.add('show-generator');window.scrollTo(0,0);var g=document.getElementById('generate');if(g)g.scrollIntoView({behavior:'smooth'});});
-document.querySelectorAll('a[href="#generate"],a[href="#gallery"],a[href="#my-videos"]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.add('show-generator');});});
+unlock.addEventListener('click',function(){if(unlock.disabled)return;try{localStorage.setItem('devameer_ai_video_unlocked','1');localStorage.setItem('devameer_ai_video_post_link',post.value.trim());}catch(e){}document.body.classList.remove('locked');document.body.classList.remove('show-generator');window.scrollTo(0,0);});
+var reset=document.getElementById('resetUnlock');if(reset)reset.addEventListener('click',function(){try{localStorage.removeItem('devameer_ai_video_unlocked');}catch(e){}location.reload();});
+var openGen=document.getElementById('openGenerator');if(openGen)openGen.addEventListener('click',function(){document.body.classList.add('show-generator');document.getElementById('generate').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('a[href="#generate"]').forEach(function(a){a.addEventListener('click',function(){if(!document.body.classList.contains('locked'))document.body.classList.add('show-generator');});});
 refresh();
 })();
 </script>
