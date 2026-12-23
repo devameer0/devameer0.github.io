@@ -213,6 +213,19 @@ ul.about li::before{animation:pulseDot 2.4s ease-in-out infinite}
 .row:hover .row-logo,.row:hover .row-logo-fallback{transform:scale(1.1) rotate(-3deg)}
 .palette-back.open .palette{animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ===== natural brand colors for buttons ===== */
+.btn,.connect-grid a{color:#fff;border:1px solid transparent}
+.btn[href*="x.com"],.connect-grid a[href*="x.com"]{background:#000;border-color:#333}
+.btn[href^="mailto:"],.connect-grid a[href^="mailto:"]{background:#ea4335}
+.connect-grid a[href*="t.me"]{background:#229ed9}
+.btn[href*="github.com"],.connect-grid a[href*="github.com"]{background:#24292f}
+.connect-grid a[href*="youtube.com"]{background:#ff0000}
+.connect-grid a[href*="unfair.so"]{background:#f59e0b;color:#1a1200}
+.pill-links a:first-child{background:#16a34a;color:#fff;border-color:#16a34a}
+.pill-links a[href*="github.com"]{background:#24292f;color:#fff;border-color:#24292f}
+.pill-links a:hover{opacity:.88}
+.switch.on{background:#34c759}
 </style>
 </head>
 <body>
