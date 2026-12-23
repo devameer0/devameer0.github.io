@@ -335,6 +335,37 @@ html[data-theme="dark"] #countries .bar-row:nth-child(2)>span:first-child{color:
 .dotband{background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:12px 12px;background-position:center;opacity:1}
 .toggle-pill{background:var(--pill)}
 .burger{color:var(--text)}
+
+/* ===== About spotlight (unique) ===== */
+#about{margin-top:44px}
+.about-spot{max-width:720px;margin:0 auto;padding:0 16px}
+.about-card{position:relative;border-radius:22px;padding:2px;background:linear-gradient(120deg,#7c3aed,#2563eb,#0891b2,#16a34a,#f59e0b,#db2777,#7c3aed);background-size:300% 300%;animation:aboutGlow 7s ease infinite;box-shadow:0 22px 48px rgba(124,58,237,.22)}
+@keyframes aboutGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.about-in{position:relative;overflow:hidden;border-radius:20px;background:var(--bg);padding:30px 28px 24px}
+.about-in::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 82%,rgba(124,58,237,.14) 90%,transparent 100%);animation:spinSlow 9s linear infinite;pointer-events:none}
+.about-in::after{content:"✦";position:absolute;right:18px;top:10px;font-size:44px;color:#f59e0b;opacity:.9;animation:floaty 3.6s ease-in-out infinite}
+.about-tag{display:inline-flex;gap:7px;align-items:center;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 13px;border-radius:999px;position:relative;z-index:1}
+.about-head{position:relative;z-index:1;display:flex;gap:18px;align-items:center;margin-top:18px}
+.about-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #7c3aed;animation:floaty 4.5s ease-in-out infinite}
+.about-head h2{font-size:29px;line-height:1.18;font-weight:600;letter-spacing:-.02em}
+.about-head h2 span{background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-points{position:relative;z-index:1;display:grid;gap:10px;margin-top:22px}
+.about-point{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);transition:transform .3s,box-shadow .3s}
+.about-point:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.about-point .ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:#fff}
+.about-point:nth-child(1) .ico{background:#7c3aed}
+.about-point:nth-child(2) .ico{background:#1d9bf0}
+.about-point:nth-child(3) .ico{background:#16a34a}
+.about-point p{font-size:15.5px;line-height:1.65;color:var(--muted)}
+.about-point b{color:var(--text)}
+.about-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;text-align:center}
+.about-stats div{border-radius:13px;padding:13px 6px;color:#fff}
+.about-stats div:nth-child(1){background:#1d9bf0}
+.about-stats div:nth-child(2){background:#7c3aed}
+.about-stats div:nth-child(3){background:#16a34a}
+.about-stats b{display:block;font-size:20px;line-height:1.15}
+.about-stats span{font-size:12px;opacity:.92}
+@media(max-width:480px){.about-in{padding:24px 18px 18px}.about-head h2{font-size:24px}.about-head img{width:58px;height:58px}}
 </style>
 </head>
 <body>
@@ -380,15 +411,25 @@ html[data-theme="dark"] #countries .bar-row:nth-child(2)>span:first-child{color:
   <p class="handle"><a href="https://x.com/devameer0" target="_blank" rel="noopener">@devameer0</a> · On X since 2019 · Building in AI and TECH</p>
 </div>
 
+
 <section id="about">
-  <div class="band"><div class="band-in"><h2>About</h2></div></div>
-  <div class="sec-body">
-    <ul class="about">
-      <li>Hi, I am an <b>AI &amp; Tech Creator</b> and <b>Developer</b> — I find, test and share the tools worth your time.</li>
-      <li>I post <b>free AI tools</b>, new model releases and hands-on tech finds on X, where <b>10,786</b> people follow along.</li>
-      <li>I also <b>build</b> the tools I talk about — from AI tool finders to scanners and reputation reports.</li>
-    </ul>
-  </div>
+  <div class="about-spot"><div class="about-card"><div class="about-in">
+    <span class="about-tag">★ ABOUT ME</span>
+    <div class="about-head">
+      <img src="assets/avatar.jpg" alt="Devameer">
+      <h2>Hi, I'm Devameer — I find the AI tools <span>worth your time.</span></h2>
+    </div>
+    <div class="about-points">
+      <div class="about-point"><span class="ico">🎨</span><p><b>AI &amp; Tech Creator</b> and <b>Developer</b> — I find, test and share the tools worth your time.</p></div>
+      <div class="about-point"><span class="ico">𝕏</span><p>I post <b>free AI tools</b>, new model releases and hands-on tech finds on X, where <b>10,786</b> people follow along.</p></div>
+      <div class="about-point"><span class="ico">🛠</span><p>I also <b>build</b> the tools I talk about — from AI tool finders to scanners and reputation reports.</p></div>
+    </div>
+    <div class="about-stats">
+      <div><b>10,786</b><span>X followers</span></div>
+      <div><b>281,747</b><span>Total posts</span></div>
+      <div><b>4.5%</b><span>Engagement</span></div>
+    </div>
+  </div></div></div>
 </section>
 
 <section id="connect">
