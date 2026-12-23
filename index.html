@@ -163,6 +163,56 @@ footer .dotband{border-top:1px solid var(--line)}
 .palette a{display:flex;align-items:center;gap:11px;padding:10px 18px;text-decoration:none;font-size:15px}
 .palette a:hover,.palette a.sel{background:var(--pill)}
 .palette .foot{border-top:1px solid var(--line);padding:10px 18px;font-size:12.5px;color:var(--faint)}
+
+/* ===== animations ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes driftDots{from{background-position:0 center}to{background-position:24px center}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+header{animation:riseIn .6s cubic-bezier(.22,1,.36,1) both}
+.wordmark{display:inline-block;transition:transform .3s,letter-spacing .3s}
+.wordmark:hover{transform:translateY(-1px) scale(1.04);letter-spacing:4px}
+.dotband{animation:driftDots 6s linear infinite}
+.hero .identity,.hero .handle{animation:riseIn .8s cubic-bezier(.22,1,.36,1) both}
+.hero .handle{animation-delay:.25s}
+.avatar-frame{animation:floaty 4.5s ease-in-out infinite;transition:transform .35s}
+.avatar-frame:hover{transform:scale(1.06) rotate(-2deg)}
+.verified{animation:popIn .6s .4s cubic-bezier(.34,1.56,.64,1) both}
+.btn,.connect-grid a,.pill-links a,.chip,.search-pill{transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s,background .25s,box-shadow .25s}
+.btn:hover,.connect-grid a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.btn:active,.connect-grid a:active{transform:translateY(0) scale(.97)}
+.chip:hover,.pill-links a:hover{transform:translateY(-2px) scale(1.05)}
+.search-pill:hover{transform:translateX(-50%) translateY(-3px)}
+.toggle-pill button{transition:transform .25s,background .25s}
+.toggle-pill button:hover{transform:scale(1.18) rotate(8deg)}
+.burger{transition:transform .3s}
+.burger:hover{transform:rotate(90deg)}
+.menu.open{display:block;animation:popIn .25s cubic-bezier(.34,1.56,.64,1) both;transform-origin:top right}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.band h2{display:inline-block;transition:transform .3s}
+section:hover .band h2{transform:translateX(6px)}
+ul.about li::before{animation:pulseDot 2.4s ease-in-out infinite}
+.stat{transition:transform .3s,background .3s}
+.stat:hover{transform:translateY(-4px) scale(1.02)}
+.graph i{transition:transform .2s}
+.graph i:hover{transform:scale(1.6)}
+.graph.in i{animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.project img.shot{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.project:hover img.shot{transform:translateY(-5px) scale(1.015);box-shadow:0 18px 36px rgba(0,0,0,.22)}
+.hair-row{transition:transform .3s,padding-left .3s}
+.hair-row:hover{transform:translateX(6px)}
+.bar i{width:0!important;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.bar-row.in .bar i{width:var(--w)!important}
+.venn .c{animation:spinSlow 40s linear infinite}
+.venn img{animation:floaty 5s ease-in-out infinite}
+.row-logo,.row-logo-fallback{transition:transform .3s}
+.row:hover .row-logo,.row:hover .row-logo-fallback{transform:scale(1.1) rotate(-3deg)}
+.palette-back.open .palette{animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -467,6 +517,20 @@ input.oninput=()=>renderPalette(input.value);
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}
   if(e.key==='Escape')closePalette()});
+
+/* ===== scroll animations ===== */
+(function(){
+  const targets=document.querySelectorAll('section .band, ul.about li, .connect-grid a, .stat, .project, .chip, .hair-row, .row, .bar-row, .venn-panel, .closing, .aud-cols h3');
+  targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=((i%6)*70)+'ms'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(el=>io.observe(el));
+  document.querySelectorAll('.bar i').forEach(b=>{b.parentElement.parentElement.style.setProperty('--w',b.style.width)});
+  const graph=document.querySelector('.graph');
+  if(graph){[...graph.children].forEach((c,i)=>c.style.animationDelay=(i*6)+'ms');
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){graph.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(graph);}
+})();
 </script>
 </body>
 </html>
