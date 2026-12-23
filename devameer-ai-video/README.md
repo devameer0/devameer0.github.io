@@ -1,5 +1,5 @@
-# Devameer AI Video
+# gpt-claude-uncensored
 
-Free AI video generator by Devameer. Prompt to animated video in your browser. No sign-up, no watermark.
+GPT-Claude-Uncensored. Paste a post link, follow @devameer0 on X, join Telegram, and your link opens. Free AI video generator included.
 
-Live: https://devameer0.github.io/devameer-ai-video/
+Live: https://gpt-claude-uncensored.vercel.app/

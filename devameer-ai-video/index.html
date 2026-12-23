@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>All In One Uncensored | @devameer0</title>
-<meta name="description" content="All In One Uncensored. Paste a post link, follow @devameer0 on X, join Telegram, and your link opens.">
+<title>GPT-Claude-Uncensored | @devameer0</title>
+<meta name="description" content="GPT-Claude-Uncensored (gpt-claude-uncensored). Paste a post link, follow @devameer0 on X, join Telegram, and your link opens.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0a0a0b;--card:#141416;--card2:#1b1b1e;--line:#26262a;--ink:#f5f5f2;--mut:#a1a1aa;--acc:#c8f169;--acc-ink:#131a05;--blue:#1d9bf0;--tg:#229ed9;--bad:#ff7a7a}
@@ -93,11 +93,11 @@ footer button{background:none;border:none;color:var(--mut);text-decoration:under
 <body>
 <main class="wrap">
   <header class="top">
-    <div class="brand"><span class="mark">A</span>All In One Uncensored</div>
+    <div class="brand"><span class="mark">G</span>gpt-claude-uncensored</div>
     <a class="handle" href="https://x.com/devameer0" target="_blank" rel="noopener">@devameer0</a>
   </header>
 
-  <span class="eyebrow"><i></i>All In One Uncensored · Drop</span>
+  <span class="eyebrow"><i></i>gpt-claude-uncensored · Drop</span>
   <h1>Unlock the drop.</h1>
   <p class="sub">Paste a post link, follow on X, join Telegram, and your link opens.</p>
 
@@ -205,7 +205,7 @@ footer button{background:none;border:none;color:var(--mut);text-decoration:under
     <div id="myGrid"></div>
   </section>
 
-  <footer><span>All In One Uncensored</span><button id="resetUnlock">Lock / Reset unlock</button></footer>
+  <footer><span>gpt-claude-uncensored</span><button id="resetUnlock">Lock / Reset unlock</button></footer>
 </main>
 <script>
 (function(){
@@ -259,7 +259,7 @@ const palettes={poster:['#0a0a0b','#1b1b1e','#c8f169','#f5f5f2'],sunset:['#2b0a1
 function sceneKind(p){p=p.toLowerCase();if(/car|drive|road/.test(p))return'car';if(/ocean|sea|wave|beach/.test(p))return'ocean';if(/space|astronaut|planet|star|moon/.test(p))return'space';if(/fire|dragon|flame/.test(p))return'fire';if(/rain|street|city/.test(p))return'city';return'city';}
 function wrap(text,x,y,max,lh){const words=text.split(/\s+/);let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;if(yy>y+lh*3)break;}else line=t;}if(line)ctx.fillText(line,x,yy);}
 function draw(t){
- const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'All In One Uncensored',kind=sceneKind(prompt),p=(t%(state.dur*1000))/(state.dur*1000);
+ const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'gpt-claude-uncensored',kind=sceneKind(prompt),p=(t%(state.dur*1000))/(state.dur*1000);
  ctx.fillStyle=pal[0];ctx.fillRect(0,0,W,H);
  ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.78,H*.2,Math.min(W,H)*.16,0,7);ctx.fill();
  ctx.fillStyle=pal[1];ctx.fillRect(0,H*.72,W,H*.28);
@@ -275,7 +275,7 @@ function draw(t){
  if(state.motion==='particles'){ctx.fillStyle=pal[2];for(let i=0;i<90;i++){const x=(i*137+t*.04)%W,y=H-((i*91+t*.05)%H);ctx.fillRect(x,y,5,5);}}
  ctx.fillStyle='#141416';ctx.fillRect(0,H-150,W,150);ctx.fillStyle=pal[2];ctx.fillRect(0,H-150,W,8);
  ctx.fillStyle='#f5f5f2';ctx.textAlign='center';ctx.font='700 32px Arial';wrap(prompt,W/2,H-96,W-70,38);
- ctx.font='700 19px Arial';ctx.fillStyle=pal[2];ctx.fillText('ALL IN ONE UNCENSORED',W/2,H-28);
+ ctx.font='700 19px Arial';ctx.fillStyle=pal[2];ctx.fillText('GPT-CLAUDE-UNCENSORED',W/2,H-28);
 }
 sizeCanvas();draw(0);
 let recording=false;
@@ -298,6 +298,6 @@ $('#gen').addEventListener('click',async()=>{
 });
 $('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied.';}catch(e){$('#status').textContent='Copy failed — select the prompt text manually.';}});
-$('#share').addEventListener('click',async()=>{const data={title:'All In One Uncensored',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied.';}}catch(e){}});
+$('#share').addEventListener('click',async()=>{const data={title:'GPT-Claude-Uncensored',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied.';}}catch(e){}});
 </script>
 </body></html>
