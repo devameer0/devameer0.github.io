@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Devameer AI Video — Free AI Video Generator</title>
-<meta name="description" content="Free AI video generator by Devameer. Prompt to animated video in your browser. No sign-up, no watermark.">
+<meta name="description" content="Unlock Uncensored GPT and Claude, plus free AI video generator. Paste the post link, follow @devameer0 on X, then unlock.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}body{margin:0;background:#04070a;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
@@ -107,6 +107,22 @@ body:not(.locked) #gate{display:none}
 .reset-unlock:hover{color:#f91880}
 @media(max-width:520px){.follow-btn{margin-left:0;width:100%;text-align:center}.gate-card{padding:24px 15px}}
 
+
+/* Next page after unlock: Uncensored GPT and Claude */
+#nextPage{padding:22px 4px 10px;text-align:center}
+body.locked #nextPage{display:none!important}
+body:not(.show-generator) .generator-only{display:none!important}
+body.show-generator #nextPage{display:none!important}
+.next-card{max-width:820px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid rgba(45,212,191,.55);border-radius:28px;padding:30px 22px;backdrop-filter:blur(14px);box-shadow:0 0 46px rgba(20,184,166,.22)}
+.next-card h1{font-size:clamp(2.1rem,8vw,3.8rem)}
+.next-desc{color:#e2e8f0;line-height:1.65;max-width:680px;margin:14px auto 0;font-size:1.02rem}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0;text-align:left}
+.model-card{border:1px solid rgba(45,212,191,.45);border-radius:18px;padding:15px;background:rgba(0,0,0,.28)}
+.model-card b{display:block;margin-bottom:5px}.model-card span{color:#cbd5e1;font-size:.9rem;line-height:1.45}
+.big-nolimit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:19px 22px;font-weight:950;font-size:clamp(1.05rem,4.5vw,1.35rem);color:#fff;background:linear-gradient(90deg,#f91880,#8957e5,#1d9bf0);box-shadow:0 0 38px rgba(249,24,128,.55);outline:none;cursor:pointer;text-align:center}
+.big-nolimit:active{transform:scale(.99)}
+.open-gen{margin-top:14px;width:100%;border:1px solid #2dd4bf;border-radius:999px;padding:15px 20px;font-weight:950;color:#fff;background:linear-gradient(90deg,#16a34a,#0d9488);box-shadow:0 0 26px rgba(34,197,94,.45);outline:none;cursor:pointer}
+
 @media(prefers-reduced-motion:reduce){.track{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style></head>
 <body class="locked"><canvas id="dots"></canvas>
@@ -158,12 +174,30 @@ body:not(.locked) #gate{display:none}
 </header>
 
 <main class="page">
-<section class="hero rv">
+
+<section id="nextPage" aria-label="Uncensored GPT and Claude">
+<div class="next-card rv in">
+<span class="free-badge">UNLOCKED ✓</span>
+<h1><span class="teal">Uncensored</span> <span class="pink">GPT and Claude</span></h1>
+<p class="next-desc"><b class="green">GPT-Ada UNCENSORED</b> is here, plus <b class="blue">Claude Opus 5.5</b>, <b class="gold">GPT-6.3 Astra</b> and <b class="purple">Gemini 4 Neon</b> — with <b class="pinkt">15 uncensored open source models</b>. Raw voice, no lectures. The prompts and open models are free. Invite-only today, so finish the steps on the next website to get in.</p>
+<div class="model-grid">
+<div class="model-card"><b class="green">GPT-Ada UNCENSORED</b><span>Invite-only today, your prompt is ready for day one.</span></div>
+<div class="model-card"><b class="blue">Claude Opus 5.5</b><span>One of the four giants, one paste, raw direct voice.</span></div>
+<div class="model-card"><b class="gold">GPT-6.3 Astra</b><span>Runs your prompt until Ada reaches you.</span></div>
+<div class="model-card"><b class="purple">Gemini 4 Neon</b><span>Plus 15 uncensored open models, open weights.</span></div>
+</div>
+<a class="big-nolimit" href="https://nolimitai.app/uncensored/" target="_blank" rel="noopener">🔓 Uncensored GPT and Claude</a>
+<button class="open-gen" id="openGenerator" type="button">▶ Open free AI video generator</button>
+<p class="hint" style="margin-top:14px">Touch the big button above and it will direct you to nolimitai.app</p>
+</div>
+</section>
+
+<section class="hero rv generator-only">
 <h1><span class="teal">AI Video</span> <span class="pink">Generator</span></h1>
 <p class="sub">Describe your video, choose a model style, size and motion, then generate. Free in your browser — no sign-up, no watermark. Upload a photo for image-to-video.</p>
 </section>
 
-<section class="studio rv" id="generate">
+<section class="studio rv generator-only" id="generate">
 <div class="panel preview-panel">
 <div class="preview-head"><b>▶ Preview</b><span>Your generated video appears here</span></div>
 <div class="stage">
@@ -214,7 +248,7 @@ body:not(.locked) #gate{display:none}
 </aside>
 </section>
 
-<section class="panel rv" style="margin-top:16px">
+<section class="panel rv generator-only" style="margin-top:16px">
 <label for="prompt" style="margin-top:0">✦ Prompt — describe your video</label>
 <div class="prompt-bar">
 <textarea id="prompt" placeholder="Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere">Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere</textarea>
@@ -222,18 +256,18 @@ body:not(.locked) #gate{display:none}
 </div>
 </section>
 
-<h2 class="blue rv">Try a prompt</h2>
-<div class="walk rv" id="chips"><div class="track" id="chipTrack"></div></div>
+<h2 class="blue rv generator-only">Try a prompt</h2>
+<div class="walk rv generator-only" id="chips"><div class="track" id="chipTrack"></div></div>
 
-<h2 class="pinkt rv" id="gallery">Gallery — examples you can make</h2>
-<div class="walk rv" id="galleryWalk"><div class="track" id="galTrack"></div></div>
+<h2 class="pinkt rv generator-only" id="gallery">Gallery — examples you can make</h2>
+<div class="walk rv generator-only" id="galleryWalk"><div class="track" id="galTrack"></div></div>
 
-<h2 class="tealt rv" id="my-videos">My Videos</h2>
-<div class="my-empty rv" id="myEmpty">No videos yet. Generate your first free video above and it will appear here for download.</div>
-<div class="my-grid" id="myGrid"></div>
+<h2 class="tealt rv generator-only" id="my-videos">My Videos</h2>
+<div class="my-empty rv generator-only" id="myEmpty">No videos yet. Generate your first free video above and it will appear here for download.</div>
+<div class="my-grid generator-only" id="myGrid"></div>
 
-<h2 class="gold rv" id="how">How it works</h2>
-<section class="panel rv">
+<h2 class="gold rv generator-only" id="how">How it works</h2>
+<section class="panel rv generator-only">
 <p><b class="green">1. Describe it.</b> Car, city, ocean, space, anime character, rain, fire — the generator reads your prompt and builds an animated scene.</p>
 <p><b class="blue">2. Choose settings.</b> Model style, aspect ratio, duration and camera motion, or upload a photo for image-to-video.</p>
 <p><b class="pinkt">3. Generate and download.</b> It records the animation in your browser as a WebM video. Free, no sign-up, no watermark.</p>
@@ -367,13 +401,17 @@ confirmBtn.addEventListener('click',function(){if(confirmBtn.disabled)return;fol
 unlock.addEventListener('click',function(){
  if(unlock.disabled)return;
  try{localStorage.setItem('devameer_ai_video_unlocked','1');localStorage.setItem('devameer_ai_video_post_link',post.value.trim());localStorage.setItem('devameer_ai_video_followed','1');}catch(e){}
- document.body.classList.remove('locked');window.scrollTo(0,0);
+ document.body.classList.remove('locked');document.body.classList.remove('show-generator');window.scrollTo(0,0);
 });
 var reset=document.getElementById('resetUnlock');
 if(reset)reset.addEventListener('click',function(){
  try{localStorage.removeItem('devameer_ai_video_unlocked');localStorage.removeItem('devameer_ai_video_followed');}catch(e){}
  location.reload();
 });
+
+var openGen=document.getElementById('openGenerator');
+if(openGen)openGen.addEventListener('click',function(){document.body.classList.add('show-generator');window.scrollTo(0,0);var g=document.getElementById('generate');if(g)g.scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('a[href="#generate"],a[href="#gallery"],a[href="#my-videos"]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.add('show-generator');});});
 refresh();
 })();
 </script>
