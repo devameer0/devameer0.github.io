@@ -7,100 +7,105 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}body{margin:0;background:#04070a;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
 #dots{position:fixed;inset:0;z-index:0;pointer-events:none}
-.page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 60px}
-a{color:inherit;text-decoration:none}
-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 28px}
-.pill{padding:7px 14px;border-radius:999px;font-weight:800;font-size:.85rem;border:1.5px solid transparent;box-shadow:0 0 18px rgba(20,184,166,.25)}
-.home{background:#4285F4}.posts{background:#1d9bf0}.proj{background:#8957e5}.ana{background:#f91880}.conn{background:#229ED9}.gh{background:#181717;border-color:#fff}
-.hero{text-align:center;padding:18px 4px 8px}
-.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:#16a34a;font-weight:900;font-size:.8rem;box-shadow:0 0 24px rgba(22,163,74,.65)}
-h1{font-size:clamp(2.4rem,9vw,5rem);line-height:.95;margin:16px 0 10px;letter-spacing:-.04em}
-h1 .teal{color:#2dd4bf;text-shadow:0 0 28px rgba(45,212,191,.9)}h1 .pink{color:#f91880;text-shadow:0 0 28px rgba(249,24,128,.8)}
-.sub{color:#cbd5e1;font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.55}
-h2{font-size:1.55rem;margin:38px 0 14px}.blue{color:#1d9bf0}.green{color:#22c55e}.gold{color:#FFB800}.purple{color:#a78bfa}.pinkt{color:#f91880}.tealt{color:#2dd4bf}
-.glass{background:rgba(255,255,255,.035);border:1px solid rgba(45,212,191,.55);border-radius:24px;padding:18px;backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 34px rgba(20,184,166,.18)}
-label{font-weight:900;display:block;margin:14px 0 8px}
-textarea{width:100%;min-height:96px;resize:vertical;border-radius:16px;border:1.5px solid rgba(45,212,191,.7);background:rgba(0,0,0,.45);color:#fff;padding:14px;font:inherit;font-size:1rem;outline:none}
-textarea:focus{border-color:#2dd4bf;box-shadow:0 0 22px rgba(45,212,191,.45)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.opt{border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;padding:9px 13px;border-radius:999px;font-weight:850;cursor:pointer}
-.opt.on{color:#fff;border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.25)}
-[data-group=style] .opt.on{background:linear-gradient(90deg,#0d9488,#1d9bf0)}[data-group=ratio] .opt.on{background:#f91880}[data-group=dur] .opt.on{background:#8957e5}[data-group=motion] .opt.on{background:#16a34a}
-.gen{width:100%;margin-top:20px;border:0;border-radius:999px;padding:16px 20px;font-size:1.1rem;font-weight:950;color:#fff;cursor:pointer;background:linear-gradient(90deg,#0d9488,#1d9bf0,#f91880);box-shadow:0 0 34px rgba(29,155,240,.55)}
-.gen:active{transform:scale(.99)}.gen:disabled{opacity:.55}
-.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.upload label{margin:0;background:#8957e5;padding:10px 14px;border-radius:999px;cursor:pointer}
-input[type=file]{display:none}.hint{color:#94a3b8;font-size:.88rem}
-.stage{margin-top:20px;text-align:center}
-canvas,video{max-width:100%;border-radius:20px;border:1px solid rgba(45,212,191,.65);box-shadow:0 0 38px rgba(45,212,191,.28);background:#000}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(4,7,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(45,212,191,.35)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#0d9488,#1d9bf0);box-shadow:0 0 24px rgba(45,212,191,.65);font-size:18px}
+.logo small{display:block;color:#2dd4bf;font-size:.68rem;letter-spacing:.14em}
+.free-badge{background:#16a34a;color:#fff;font-weight:950;font-size:.72rem;padding:5px 10px;border-radius:999px;box-shadow:0 0 18px rgba(22,163,74,.65);white-space:nowrap}
+.topnav{margin-left:auto;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:8px 13px;border-radius:999px;font-weight:850;font-size:.86rem;white-space:nowrap;border:1px solid transparent;outline:none}
+.topnav a.active{background:#0d9488;box-shadow:0 0 20px rgba(45,212,191,.5)}
+.topnav a:hover{border-color:rgba(45,212,191,.6)}
+.topnav .xlink{background:#000;border-color:#fff}.topnav .tglink{background:#229ED9}
+.page{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 64px}
+.hero{text-align:center;padding:18px 4px 20px}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:.98;margin:8px 0 10px;letter-spacing:-.04em}
+h1 .teal{color:#2dd4bf;text-shadow:0 0 28px rgba(45,212,191,.9)}h1 .pink{color:#f91880;text-shadow:0 0 28px rgba(249,24,128,.75)}
+.sub{color:#cbd5e1;max-width:720px;margin:0 auto;line-height:1.55}
+h2{font-size:1.45rem;margin:38px 0 14px;letter-spacing:-.02em}
+.blue{color:#1d9bf0}.green{color:#22c55e}.gold{color:#FFB800}.purple{color:#a78bfa}.pinkt{color:#f91880}.tealt{color:#2dd4bf}
+/* Normal AI generator layout: preview centre, controls panel beside, prompt bar below */
+.studio{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.panel{background:rgba(255,255,255,.03);border:1px solid rgba(45,212,191,.5);border-radius:22px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 0 34px rgba(20,184,166,.14)}
+.preview-panel{text-align:center}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;text-align:left}
+.preview-head b{color:#2dd4bf}.preview-head span{color:#94a3b8;font-size:.85rem;font-weight:750}
+.stage{display:grid;place-items:center;min-height:320px;border-radius:18px;border:1px dashed rgba(45,212,191,.45);background:rgba(0,0,0,.35);padding:12px;overflow:hidden}
+canvas,video{max-width:100%;max-height:68vh;width:auto;border-radius:16px;border:1px solid rgba(45,212,191,.65);box-shadow:0 0 38px rgba(45,212,191,.28);background:#000}
 video{display:none;margin:0 auto}
-.progress{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:14px 0;display:none}
+.progress{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:14px 0 4px;display:none;text-align:left}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#1d9bf0,#f91880)}
+.hint{color:#94a3b8;font-size:.88rem;line-height:1.5}
 .actions{display:none;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:950;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.dl{background:#16a34a}.again{background:#1d9bf0}.copy{background:#FFB800;color:#000}.share{background:#229ED9}
+.btn{border:0;border-radius:999px;padding:12px 17px;font-weight:950;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;outline:none}
+.dl{background:#16a34a;box-shadow:0 0 22px rgba(22,163,74,.55)}.again{background:#1d9bf0}.copy{background:#FFB800;color:#000}.share{background:#229ED9}
+.controls h3{margin:2px 0 4px;color:#2dd4bf;font-size:1.05rem}
+label{font-weight:900;display:block;margin:16px 0 8px;font-size:.92rem}
+label:first-of-type{margin-top:10px}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.opt{border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;padding:8px 12px;border-radius:999px;font-weight:850;cursor:pointer;outline:none;font-size:.88rem}
+.opt.on{color:#fff;border-color:#fff}
+[data-group=style] .opt.on{background:linear-gradient(90deg,#0d9488,#1d9bf0);box-shadow:0 0 18px rgba(45,212,191,.5)}
+[data-group=ratio] .opt.on{background:#f91880}[data-group=dur] .opt.on{background:#8957e5}[data-group=motion] .opt.on{background:#16a34a}
+.upload-box{border:1.5px dashed rgba(167,139,250,.7);border-radius:16px;padding:14px;text-align:center;background:rgba(137,87,229,.07)}
+.upload-box label{margin:0 auto 8px;display:inline-block;background:#8957e5;padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:950}
+input[type=file]{display:none}
+.prompt-bar{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}
+textarea,input[type=text]{width:100%;border-radius:16px;border:1.5px solid rgba(45,212,191,.7);background:rgba(0,0,0,.5);color:#fff;padding:14px;font:inherit;font-size:1rem;outline:none}
+textarea{min-height:86px;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:#2dd4bf;box-shadow:0 0 22px rgba(45,212,191,.45)}
+.gen{border:0;border-radius:16px;padding:16px 26px;font-size:1.08rem;font-weight:950;color:#fff;cursor:pointer;background:linear-gradient(135deg,#16a34a,#0d9488,#1d9bf0);box-shadow:0 0 34px rgba(34,197,94,.55);outline:none;white-space:nowrap}
+.gen:active{transform:scale(.99)}.gen:disabled{opacity:.55}
+.negative{margin-top:10px}
 .walk{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:12px;width:max-content;animation:walk 28s linear infinite;padding:6px 0}
+.track{display:flex;gap:12px;width:max-content;animation:walk 30s linear infinite;padding:6px 0}
 .walk.paused .track{animation-play-state:paused}
 @keyframes walk{to{transform:translateX(-50%)}}
-.chip{white-space:nowrap;border-radius:999px;padding:10px 15px;font-weight:850;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);cursor:pointer}
-.card{min-width:min(78vw,300px);border-radius:20px;padding:18px;border:1px solid rgba(45,212,191,.5);background:rgba(255,255,255,.035);backdrop-filter:blur(8px)}
+.chip{white-space:nowrap;border-radius:999px;padding:10px 15px;font-weight:850;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;outline:none}
+.card{min-width:min(78vw,300px);border-radius:20px;padding:18px;border:1px solid rgba(45,212,191,.5);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
 .card b{font-size:1.05rem}.card p{color:#cbd5e1;line-height:1.5}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-footer{text-align:center;color:#94a3b8;margin-top:44px;line-height:1.8}
+.my-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.my-empty{border:1px dashed rgba(45,212,191,.45);border-radius:18px;padding:22px;text-align:center;color:#94a3b8}
+.my-item{border:1px solid rgba(45,212,191,.5);border-radius:18px;padding:12px;background:rgba(255,255,255,.03)}
+.my-item video{display:block;width:100%;max-height:340px}
+.my-item p{color:#cbd5e1;font-size:.88rem;line-height:1.45;word-break:break-word}
+.my-item a{display:inline-block;background:#16a34a;color:#fff;font-weight:950;padding:9px 14px;border-radius:999px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+footer{text-align:center;color:#94a3b8;margin-top:46px;line-height:1.9}
 footer a{font-weight:900}.x{color:#1d9bf0}.tg{color:#229ED9}.site{color:#2dd4bf}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.prompt-bar{grid-template-columns:1fr}.gen{width:100%;padding:16px}.logo small{display:none}.topnav a{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style></head>
-<body><canvas id="dots"></canvas><main class="page">
-<nav>
-<a class="pill home" href="https://devameer0.vercel.app">Home</a>
-<a class="pill posts" href="#create">Create</a>
-<a class="pill proj" href="#examples">Examples</a>
-<a class="pill ana" href="#how">How it works</a>
-<a class="pill conn" href="https://t.me/devameer0" target="_blank" rel="noopener">Connect</a>
-<a class="pill gh" href="https://github.com/devameer0" target="_blank" rel="noopener">GitHub</a>
-</nav>
+<body><canvas id="dots"></canvas>
 
+<header class="topbar">
+<a class="logo" href="#generate"><span class="logo-mark">▶</span><span>Devameer AI Video<small>TEXT TO VIDEO</small></span></a>
+<span class="free-badge">FREE</span>
+<nav class="topnav">
+<a class="active" href="#generate">Generate</a>
+<a href="#gallery">Gallery</a>
+<a href="#my-videos">My Videos</a>
+<a class="xlink" href="https://x.com/devameer0" target="_blank" rel="noopener">𝕏</a>
+<a class="tglink" href="https://t.me/devameer0" target="_blank" rel="noopener">Telegram</a>
+</nav>
+</header>
+
+<main class="page">
 <section class="hero rv">
-<span class="badge">● FREE • NO SIGN-UP • NO WATERMARK</span>
-<h1>Devameer <span class="teal">AI Video</span><br><span class="pink">Generator</span></h1>
-<p class="sub">Prompt to animated video, free in your browser. Type what you want, pick a shining style, generate, then download your video. Upload your pfp and animate it too.</p>
+<h1><span class="teal">AI Video</span> <span class="pink">Generator</span></h1>
+<p class="sub">Describe your video, choose a model style, size and motion, then generate. Free in your browser — no sign-up, no watermark. Upload a photo for image-to-video.</p>
 </section>
 
-<h2 class="tealt rv" id="create">✦ Create your video</h2>
-<section class="glass rv">
-<label for="prompt">What video do you want?</label>
-<textarea id="prompt" placeholder="Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere">Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere</textarea>
-
-<label>Style</label>
-<div class="row" data-group="style">
-<button class="opt on" data-v="anime">Anime teal</button><button class="opt" data-v="cyber">Cyberpunk neon</button><button class="opt" data-v="cine">Cinematic</button><button class="opt" data-v="aurora">Aurora shining</button><button class="opt" data-v="naked">Naked glass</button>
-</div>
-<label>Size</label>
-<div class="row" data-group="ratio">
-<button class="opt on" data-v="9:16">9:16 Phone</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
-</div>
-<label>Duration</label>
-<div class="row" data-group="dur">
-<button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
-</div>
-<label>Motion</label>
-<div class="row" data-group="motion">
-<button class="opt on" data-v="zoom">Zoom</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Walking horizontal</button><button class="opt" data-v="particles">Particles</button>
-</div>
-
-<div class="upload">
-<label for="img">📷 Upload pfp / photo</label><input id="img" type="file" accept="image/*">
-<span class="hint" id="imgName">Optional — animate your photo into the video</span>
-</div>
-
-<button class="gen" id="gen">✨ Generate free video</button>
-<div class="progress" id="prog"><i id="bar"></i></div>
-<p class="hint" id="status">Ready. Your video is made on your phone/browser, nothing is uploaded.</p>
-
+<section class="studio rv" id="generate">
+<div class="panel preview-panel">
+<div class="preview-head"><b>▶ Preview</b><span>Your generated video appears here</span></div>
 <div class="stage">
 <canvas id="cv" width="540" height="960"></canvas>
 <video id="vid" controls playsinline loop></video>
+</div>
+<div class="progress" id="prog"><i id="bar"></i></div>
+<p class="hint" id="status">Ready. Your video is made on your phone/browser, nothing is uploaded.</p>
 <div class="actions" id="actions">
 <a class="btn dl" id="dl" download="devameer-ai-video.webm">⬇ Download video</a>
 <button class="btn again" id="again">↻ Generate another</button>
@@ -108,18 +113,63 @@ footer a{font-weight:900}.x{color:#1d9bf0}.tg{color:#229ED9}.site{color:#2dd4bf}
 <button class="btn share" id="share">Share</button>
 </div>
 </div>
+
+<aside class="panel controls">
+<h3>⚙ Generator settings</h3>
+
+<label>Model / Style</label>
+<div class="row" data-group="style">
+<button class="opt on" data-v="anime">Anime teal</button><button class="opt" data-v="cyber">Cyberpunk neon</button><button class="opt" data-v="cine">Cinematic</button><button class="opt" data-v="aurora">Aurora shining</button><button class="opt" data-v="naked">Naked glass</button>
+</div>
+
+<label>Aspect ratio</label>
+<div class="row" data-group="ratio">
+<button class="opt on" data-v="9:16">9:16 Phone</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
+</div>
+
+<label>Duration</label>
+<div class="row" data-group="dur">
+<button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
+</div>
+
+<label>Camera motion</label>
+<div class="row" data-group="motion">
+<button class="opt on" data-v="zoom">Zoom in</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Walking horizontal</button><button class="opt" data-v="particles">Particles</button>
+</div>
+
+<label>Image to video</label>
+<div class="upload-box">
+<label for="img">📷 Upload image / pfp</label><input id="img" type="file" accept="image/*">
+<div class="hint" id="imgName">Optional — animate your photo into the video</div>
+</div>
+
+<label for="negative">Negative prompt <span class="hint">(optional)</span></label>
+<input type="text" id="negative" placeholder="blurry, watermark, low quality">
+</aside>
 </section>
 
-<h2 class="blue rv">Try a prompt — walking horizontal</h2>
+<section class="panel rv" style="margin-top:16px">
+<label for="prompt" style="margin-top:0">✦ Prompt — describe your video</label>
+<div class="prompt-bar">
+<textarea id="prompt" placeholder="Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere">Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere</textarea>
+<button class="gen" id="gen">✨ Generate<br>free video</button>
+</div>
+</section>
+
+<h2 class="blue rv">Try a prompt</h2>
 <div class="walk rv" id="chips"><div class="track" id="chipTrack"></div></div>
 
-<h2 class="pinkt rv" id="examples">Examples you can make</h2>
-<div class="walk rv" id="gallery"><div class="track" id="galTrack"></div></div>
+<h2 class="pinkt rv" id="gallery">Gallery — examples you can make</h2>
+<div class="walk rv" id="galleryWalk"><div class="track" id="galTrack"></div></div>
+
+<h2 class="tealt rv" id="my-videos">My Videos</h2>
+<div class="my-empty rv" id="myEmpty">No videos yet. Generate your first free video above and it will appear here for download.</div>
+<div class="my-grid" id="myGrid"></div>
 
 <h2 class="gold rv" id="how">How it works</h2>
-<section class="glass rv">
-<p><b class="green">1. Type a prompt.</b> Car, city, ocean, space, anime character, rain, fire — the generator reads your words and builds an animated scene.</p>
-<p><b class="blue">2. Pick style, size and motion.</b> Shining naked glass UI, real colours, glowing dots.</p>
+<section class="panel rv">
+<p><b class="green">1. Describe it.</b> Car, city, ocean, space, anime character, rain, fire — the generator reads your prompt and builds an animated scene.</p>
+<p><b class="blue">2. Choose settings.</b> Model style, aspect ratio, duration and camera motion, or upload a photo for image-to-video.</p>
 <p><b class="pinkt">3. Generate and download.</b> It records the animation in your browser as a WebM video. Free, no sign-up, no watermark.</p>
 <p class="hint">Honest note: this is a free in-browser animated video generator, not a paid large AI model. It creates real downloadable animated videos from your prompt and photo, instantly on your device.</p>
 </section>
@@ -139,7 +189,7 @@ $$('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.cl
 const prompts=['Teal anime boy in shining cyberpunk city','Luxury car driving at night, neon rain','Ocean waves under aurora shining sky','Astronaut floating in space with glowing dots','Fire dragon flying over a city','Rainy Tokyo street, anime girl with umbrella','Golden sunset over mountains, cinematic','Robot dancing in neon club'];
 const chipHTML=prompts.map((p,i)=>`<button class="chip" style="color:${['#2dd4bf','#1d9bf0','#f91880','#FFB800','#22c55e','#a78bfa'][i%6]}">${p}</button>`).join('');
 $('#chipTrack').innerHTML=chipHTML+chipHTML;
-$('#chipTrack').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);scrollTo({top:0,behavior:'smooth'});}});
+$('#chipTrack').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);document.querySelector('#generate').scrollIntoView({behavior:'smooth'});}});
 const examples=[['Anime City','Teal character, neon city, glowing dots','#2dd4bf'],['Neon Car','Car walking horizontal through rain','#1d9bf0'],['Aurora Ocean','Shining waves and aurora sky','#22c55e'],['Space','Stars, planet, floating particles','#a78bfa'],['Fire','Flames, sparks, dramatic glow','#FA7E1E'],['Your Pfp','Upload a photo and animate it','#f91880']];
 const galHTML=examples.map(e=>`<article class="card"><b style="color:${e[2]}">${e[0]}</b><p>${e[1]}</p><button class="chip use" data-p="${e[1]}">Use this prompt</button></article>`).join('');
 $('#galTrack').innerHTML=galHTML+galHTML;
@@ -204,11 +254,17 @@ $('#gen').addEventListener('click',async()=>{
  if(canRecord){const stream=cv.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(200);}
  const start=performance.now(),total=state.dur*1000;
  await new Promise(res=>{const step=ts=>{const el=ts-start;draw(el);$('#bar').style.width=Math.min(100,el/total*100)+'%';if(el<total)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
- if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='devameer-ai-video-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done ✓ Your free video is ready — tap Download video.';}
+ if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='devameer-ai-video-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done ✓ Your free video is ready — tap Download video.';
+const myEmpty=document.querySelector('#myEmpty');if(myEmpty)myEmpty.style.display='none';
+const item=document.createElement('div');item.className='my-item';
+const mv=document.createElement('video');mv.src=url;mv.controls=true;mv.playsInline=true;mv.loop=true;
+const mp=document.createElement('p');mp.textContent=prompt;
+const ma=document.createElement('a');ma.href=url;ma.download=dl.download;ma.textContent='⬇ Download';
+item.append(mv,mp,ma);document.querySelector('#myGrid').prepend(item);}
  else{$('#status').textContent='Preview done. Download is not supported in this browser — open this page in Chrome to download.';$('#actions').style.display='flex';$('#dl').removeAttribute('href');}
  recording=false;$('#gen').disabled=false;$('#prog').style.display='none';$('#bar').style.width='0';previewLoop(performance.now());
 });
-$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();scrollTo({top:0,behavior:'smooth'});});
+$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();document.querySelector('#generate').scrollIntoView({behavior:'smooth'});});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied ✓';}catch(e){$('#status').textContent='Copy not allowed in this browser.';}});
 $('#share').addEventListener('click',async()=>{const data={title:'Devameer AI Video',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied ✓';}}catch(e){}});
 </script></body></html>
