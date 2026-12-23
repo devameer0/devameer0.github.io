@@ -8,9 +8,9 @@
 :root{--bg:#0a0a0b;--card:#141416;--card2:#1b1b1e;--line:#26262a;--ink:#f5f5f2;--mut:#a1a1aa;--acc:#c8f169;--acc-ink:#131a05;--blue:#1d9bf0;--tg:#229ed9;--bad:#ff7a7a}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit}button,input,textarea{font:inherit}
+a{color:inherit}button,input{font:inherit}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:600px;margin:0 auto;padding:20px 20px 56px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 34px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
@@ -43,8 +43,8 @@ h1{font-size:clamp(40px,10vw,56px);line-height:1.04;letter-spacing:-.035em;font-
 .panel.on{display:block;animation:in .28s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .field{margin-top:20px}
-input[type=url],input[type=text],textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;color:var(--ink)}
-input::placeholder,textarea::placeholder{color:#63636b}
+input[type=url],input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;color:var(--ink)}
+input::placeholder{color:#63636b}
 .msg{font-size:13.5px;margin-top:10px;color:var(--mut);min-height:20px}
 .msg.ok{color:var(--acc)}.msg.bad{color:var(--bad)}
 .profile{display:flex;align-items:center;gap:13px;margin-top:20px;border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:14px 16px}
@@ -69,24 +69,6 @@ input::placeholder,textarea::placeholder{color:#63636b}
 .models span{color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap}
 .models span.hot{color:var(--acc)}
 .note{font-size:12.5px;color:#63636b;margin-top:16px;text-align:center}
-.gen{margin-top:44px;display:none}
-.gen.on{display:block}
-.gen h2{font-size:30px;letter-spacing:-.03em;margin:8px 0}
-.label{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 15px;font-weight:600;font-size:14px;border-radius:999px}
-.opt.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--mut);padding:8px 12px;font-size:13px;border-radius:999px}
-.preview{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;margin-top:22px}
-canvas,video{width:100%;max-height:70vh;object-fit:contain;background:#000;display:block}
-#vid{display:none}
-#prog{display:none;height:6px;border-radius:99px;background:#26262a;margin-top:16px;overflow:hidden}
-#bar{height:100%;width:0;background:var(--acc)}
-#status{color:var(--mut);font-size:14px;margin-top:14px}
-#actions{display:none;flex-direction:column}
-.my-item{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-top:14px}
-.my-item p{margin:10px 0;font-weight:600;font-size:14.5px}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:#63636b;font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer button{background:none;border:none;color:var(--mut);text-decoration:underline;font-size:12.5px}
 </style></head>
@@ -155,55 +137,11 @@ footer button{background:none;border:none;color:var(--mut);text-decoration:under
         <div><b>15 uncensored open models</b><span class="hot">Free</span></div>
       </div>
       <a class="btn primary big" href="https://nolimitai.app/" target="_blank" rel="noopener">Uncensored GPT and Claude →</a>
-      <button class="btn" id="openGenerator">Open free AI video generator</button>
       <div class="navrow"><button class="btn back" data-back="3">← Back</button></div>
     </div>
   </section>
   <p class="note">The steps ask you to follow and join, then confirm — this page can't verify them inside X or Telegram.</p>
 
-  <section class="gen" id="generate">
-    <span class="eyebrow"><i></i>Free · In your browser</span>
-    <h2>AI video generator</h2>
-    <p class="sub">Type a prompt. Generate an animated video. Download it free. No sign-up, no watermark.</p>
-    <div class="label">Prompt</div>
-    <textarea id="prompt" rows="3" placeholder="A red car driving through a city at sunset">A red car driving through a city at sunset</textarea>
-    <div class="chips" id="chips"></div>
-    <div class="label">Style</div>
-    <div class="opts" data-group="style">
-      <button class="opt on" data-v="poster">Lime</button><button class="opt" data-v="sunset">Sunset</button><button class="opt" data-v="mono">Mono</button><button class="opt" data-v="ocean">Ocean</button><button class="opt" data-v="fire">Fire</button>
-    </div>
-    <div class="label">Size</div>
-    <div class="opts" data-group="ratio">
-      <button class="opt on" data-v="9:16">9:16 Vertical</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
-    </div>
-    <div class="label">Duration</div>
-    <div class="opts" data-group="dur">
-      <button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
-    </div>
-    <div class="label">Camera motion</div>
-    <div class="opts" data-group="motion">
-      <button class="opt on" data-v="zoom">Zoom</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Move across</button><button class="opt" data-v="particles">Particles</button>
-    </div>
-    <div class="label">Image to video — optional</div>
-    <label class="btn" for="img" style="margin-top:0">Upload photo / pfp</label>
-    <div class="msg" id="imgName">No image uploaded</div>
-    <input id="img" type="file" accept="image/*" hidden>
-    <div class="label">Negative prompt — optional</div>
-    <input id="negative" type="text" placeholder="blurry, low quality">
-    <div class="preview"><canvas id="cv" width="540" height="960"></canvas><video id="vid" controls playsinline loop></video></div>
-    <div id="prog"><div id="bar"></div></div>
-    <p id="status">Ready. Press Generate video.</p>
-    <button class="btn primary big" id="gen">Generate video →</button>
-    <div id="actions">
-      <a class="btn x" id="dl">Download video</a>
-      <button class="btn" id="again">Generate another</button>
-      <button class="btn" id="copy">Copy prompt</button>
-      <button class="btn" id="share">Share</button>
-    </div>
-    <div class="label" style="margin-top:36px">My videos</div>
-    <p class="sub" id="myEmpty" style="font-size:14.5px">Your generated videos will appear here.</p>
-    <div id="myGrid"></div>
-  </section>
 
   <footer><span>gpt-claude-uncensored</span><button id="resetUnlock">Lock / Reset unlock</button></footer>
 </main>
@@ -239,65 +177,8 @@ function wire(btnId,confirmId,nextId,key,label){var clicked=false;
 wire('#followBtn','#followConfirm','#next2',2,'I have followed');
 wire('#tgBtn','#tgConfirm','#next3',3,'I have joined');
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.back);});});
-$('#openGenerator').addEventListener('click',function(){var g=$('#generate');g.classList.add('on');g.scrollIntoView({behavior:'smooth'});});
 $('#resetUnlock').addEventListener('click',function(){try{localStorage.removeItem('devameer_ai_video_unlocked');}catch(e){}location.reload();});
 refreshPost();show(step);
 })();
-</script>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const state={style:'poster',ratio:'9:16',dur:5,motion:'zoom'};
-$$('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.group;state[k]=k==='dur'?+b.dataset.v:b.dataset.v;sizeCanvas();draw(0);}));
-const prompts=['Red car driving through a city at sunset','Ocean waves under a big sun','Astronaut floating in space','Fire dragon flying over mountains','Rainy street at night','Robot dancing in a club'];
-$('#chips').innerHTML=prompts.map(p=>'<button class="chip">'+p+'</button>').join('');
-$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);}});
-let uploaded=null;
-$('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{uploaded=img;$('#imgName').textContent=f.name+' ready';draw(0);};img.src=URL.createObjectURL(f);});
-const cv=$('#cv'),ctx=cv.getContext('2d');
-function sizeCanvas(){const m={'9:16':[540,960],'16:9':[960,540],'1:1':[720,720]}[state.ratio];cv.width=m[0];cv.height=m[1];}
-const palettes={poster:['#0a0a0b','#1b1b1e','#c8f169','#f5f5f2'],sunset:['#2b0a12','#ff3d00','#ffb800','#fff3d6'],mono:['#111111','#3a3a3a','#f5f5f2','#c8f169'],ocean:['#062a3a','#0e6e8c','#7fd4e8','#ffffff'],fire:['#180603','#8c1d00','#ff6a00','#ffd23f']};
-function sceneKind(p){p=p.toLowerCase();if(/car|drive|road/.test(p))return'car';if(/ocean|sea|wave|beach/.test(p))return'ocean';if(/space|astronaut|planet|star|moon/.test(p))return'space';if(/fire|dragon|flame/.test(p))return'fire';if(/rain|street|city/.test(p))return'city';return'city';}
-function wrap(text,x,y,max,lh){const words=text.split(/\s+/);let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;if(yy>y+lh*3)break;}else line=t;}if(line)ctx.fillText(line,x,yy);}
-function draw(t){
- const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'gpt-claude-uncensored',kind=sceneKind(prompt),p=(t%(state.dur*1000))/(state.dur*1000);
- ctx.fillStyle=pal[0];ctx.fillRect(0,0,W,H);
- ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.78,H*.2,Math.min(W,H)*.16,0,7);ctx.fill();
- ctx.fillStyle=pal[1];ctx.fillRect(0,H*.72,W,H*.28);
- let scale=1,ox=0;if(state.motion==='zoom')scale=1+p*.18;if(state.motion==='pan')ox=(p-.5)*80;if(state.motion==='walk')ox=-p*140+70;
- ctx.save();ctx.translate(W/2+ox,H/2);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
- if(uploaded){const s=Math.max(W/uploaded.width,H/uploaded.height)*1.05;ctx.drawImage(uploaded,(W-uploaded.width*s)/2,(H-uploaded.height*s)/2,uploaded.width*s,uploaded.height*s);}
- else if(kind==='ocean'){for(let r=0;r<7;r++){ctx.strokeStyle=r%2?pal[2]:pal[3];ctx.lineWidth=6;ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,H*.5+r*36+Math.sin(x*.025+t*.004+r)*14);ctx.stroke();}}
- else if(kind==='space'){ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.62,H*.4,100,0,7);ctx.fill();ctx.strokeStyle=pal[3];ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(W*.62,H*.4,170,46,-.3,0,7);ctx.stroke();ctx.fillStyle=pal[3];for(let i=0;i<70;i++)ctx.fillRect((i*97)%W,(i*61)%(H*.7),4,4);}
- else if(kind==='fire'){for(let i=0;i<60;i++){const x=(i*97+t*.1)%W,y=H-((i*61+t*.25)%(H*.7));ctx.fillStyle=i%3?pal[2]:pal[3];ctx.beginPath();ctx.arc(x,y,5+(i%14),0,7);ctx.fill();}}
- else if(kind==='car'){ctx.strokeStyle=pal[3];ctx.setLineDash([42,34]);ctx.lineDashOffset=-t*.3;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,H*.84);ctx.lineTo(W,H*.84);ctx.stroke();ctx.setLineDash([]);const cx=W/2+Math.sin(t*.0015)*30,cy=H*.62;ctx.fillStyle=pal[2];ctx.fillRect(cx-175,cy-55,350,80);ctx.fillRect(cx-105,cy-110,205,65);ctx.fillStyle=pal[1];[-105,105].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,cy+28,38,0,7);ctx.fill();});}
- else{for(let i=0;i<14;i++){const bw=W/12,bh=H*(.2+((i*37)%42)/100),x=i*bw-16,y=H*.72-bh;ctx.fillStyle=pal[1];ctx.fillRect(x,y,bw-8,bh);ctx.fillStyle=pal[3];for(let r=0;r<6;r++)if((i+r)%3)ctx.fillRect(x+10,y+16+r*30,10,13);}}
- ctx.restore();
- if(state.motion==='particles'){ctx.fillStyle=pal[2];for(let i=0;i<90;i++){const x=(i*137+t*.04)%W,y=H-((i*91+t*.05)%H);ctx.fillRect(x,y,5,5);}}
- ctx.fillStyle='#141416';ctx.fillRect(0,H-150,W,150);ctx.fillStyle=pal[2];ctx.fillRect(0,H-150,W,8);
- ctx.fillStyle='#f5f5f2';ctx.textAlign='center';ctx.font='700 32px Arial';wrap(prompt,W/2,H-96,W-70,38);
- ctx.font='700 19px Arial';ctx.fillStyle=pal[2];ctx.fillText('GPT-CLAUDE-UNCENSORED',W/2,H-28);
-}
-sizeCanvas();draw(0);
-let recording=false;
-(function loop(start){const step=ts=>{draw(ts-start);if(!recording)requestAnimationFrame(step);};requestAnimationFrame(step);})(performance.now());
-$('#gen').addEventListener('click',async()=>{
- if(recording)return;const prompt=$('#prompt').value.trim();if(!prompt){$('#status').textContent='Type a prompt first.';return;}
- sizeCanvas();$('#vid').style.display='none';cv.style.display='block';$('#actions').style.display='none';
- const canRecord=!!(cv.captureStream&&window.MediaRecorder);
- recording=true;$('#gen').disabled=true;$('#prog').style.display='block';
- $('#status').textContent=canRecord?'Generating and recording your video…':'Generating preview… download is not supported in this browser, try Chrome.';
- let recorder=null,chunks=[];
- if(canRecord){const stream=cv.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(200);}
- const start=performance.now(),total=state.dur*1000;
- await new Promise(res=>{const step=ts=>{const el=ts-start;draw(el);$('#bar').style.width=Math.min(100,el/total*100)+'%';if(el<total)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
- if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='all-in-one-uncensored-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done. Your free video is ready — tap Download video.';
-  $('#myEmpty').style.display='none';const item=document.createElement('div');item.className='my-item';const mv=document.createElement('video');mv.src=url;mv.controls=true;mv.playsInline=true;mv.loop=true;const mp=document.createElement('p');mp.textContent=prompt;const ma=document.createElement('a');ma.href=url;ma.download=dl.download;ma.textContent='Download';ma.className='btn x';item.append(mv,mp,ma);$('#myGrid').prepend(item);}
- else{$('#status').textContent='Preview done. Download is not supported in this browser — open in Chrome to download.';$('#actions').style.display='flex';$('#dl').removeAttribute('href');}
- recording=false;$('#gen').disabled=false;$('#prog').style.display='none';$('#bar').style.width='0';
- (function loop(s){const step=ts=>{draw(ts-s);if(!recording)requestAnimationFrame(step);};requestAnimationFrame(step);})(performance.now());
-});
-$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied.';}catch(e){$('#status').textContent='Copy failed — select the prompt text manually.';}});
-$('#share').addEventListener('click',async()=>{const data={title:'GPT-Claude-Uncensored',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied.';}}catch(e){}});
 </script>
 </body></html>
