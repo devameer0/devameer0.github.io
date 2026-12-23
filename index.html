@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,9 +32,6 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 @media(max-width:480px){.header-in{padding:0 24px}}
 .wordmark{font-family:Silkscreen,monospace;font-size:19px;letter-spacing:2px;text-decoration:none}
 .header-right{display:flex;align-items:center;gap:14px}
-.toggle-pill{display:flex;align-items:center;gap:2px;background:var(--pill);border-radius:999px;padding:3px}
-.toggle-pill button{width:40px;height:30px;border:0;background:transparent;color:var(--text);border-radius:999px;cursor:pointer;font-size:15px;display:grid;place-items:center}
-.toggle-pill button:hover{background:var(--bg)}
 .vdiv{width:1px;height:22px;background:var(--line)}
 .burger{border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer;line-height:1;padding:4px}
 .menu{position:absolute;top:66px;right:max(16px,calc(50% - 344px));width:190px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:8px;display:none;z-index:60}
@@ -170,11 +167,6 @@ footer .dotband{border-top:1px solid var(--line)}
   <div class="header-in">
     <a class="wordmark" href="#">DEVAMEER</a>
     <div class="header-right">
-      <div class="toggle-pill">
-        <button id="soundBtn" title="Interface sounds" aria-label="Toggle sound">🔊</button>
-        <button id="themeBtn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
-      </div>
-      <div class="vdiv"></div>
       <button class="burger" id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -397,14 +389,8 @@ footer .dotband{border-top:1px solid var(--line)}
 
 <script>
 const $=s=>document.querySelector(s);
-/* theme */
-const themeBtn=$('#themeBtn');
-function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀️':'🌙';localStorage.setItem('theme',t)}
-setTheme(localStorage.getItem('theme')||'light');
-themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-/* sound toggle (visual) */
-let sound=true;const soundBtn=$('#soundBtn');
-soundBtn.onclick=()=>{sound=!sound;soundBtn.textContent=sound?'🔊':'🔇'};
+/* dark mode only */
+document.documentElement.dataset.theme='dark';
 /* menu */
 const menu=$('#menu');
 $('#burger').onclick=e=>{e.stopPropagation();menu.classList.toggle('open')};
@@ -445,8 +431,7 @@ const commands=[
  {g:'Socials',label:'X — @devameer0',href:'https://x.com/devameer0'},
  {g:'Socials',label:'Telegram',href:'https://t.me/devameer0'},
  {g:'Socials',label:'GitHub',href:'https://github.com/devameer0'},
- {g:'Socials',label:'YouTube',href:'https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA'},
- {g:'Theme',label:'Toggle dark / light',href:'#theme'}
+ {g:'Socials',label:'YouTube',href:'https://www.youtube.com/channel/UCxwjV5FvxOz_znj2ooNQcGA'}
 ];
 const back=$('#paletteBack'),input=$('#paletteInput'),list=$('#paletteList');
 function renderPalette(q=''){
@@ -456,7 +441,6 @@ function renderPalette(q=''){
     html+=`<a href="${c.href}" data-cmd="${c.href}">${c.label}</a>`}
   list.innerHTML=html||'<div class="group">No results</div>';
   list.querySelectorAll('a').forEach(a=>a.onclick=e=>{
-    if(a.dataset.cmd==='#theme'){e.preventDefault();themeBtn.click()}
     closePalette()});
 }
 function openPalette(){back.classList.add('open');input.value='';renderPalette();setTimeout(()=>input.focus(),30)}
