@@ -167,7 +167,7 @@ input[type=text]{font-size:15px;padding:12px 14px;min-height:48px;font-weight:40
       <h2>Paste a post link</h2>
       <p>Copy the link of a post by @devameer0 on X.</p>
       <div class="field">
-        <input id="postLink" type="text" inputmode="url" placeholder="https://x.com/devameer0/status/..." autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <input id="postLink" type="text" inputmode="url" placeholder="Paste post link" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
         <button class="btn faded" id="pasteBtn" type="button">Paste link</button>
         <div class="msg" id="postMsg">Paste the X post link you came from.</div>
       </div>
@@ -260,7 +260,7 @@ function refreshPost(){
   if(!post.value.trim()){msg.textContent='Paste the X post link you came from.';msg.className='msg';}
   else if(r.ok){msg.textContent='Post link looks good';msg.className='msg ok';}
   else if(r.reason==='wrong-user'){msg.textContent='Paste a @devameer0 post link. That link is from another account.';msg.className='msg bad';}
-  else{msg.textContent='That does not look like an X post link. Paste a link like https://x.com/devameer0/status/...';msg.className='msg bad';}
+  else{msg.textContent='That does not look like an X post link. Paste a @devameer0 post link.';msg.className='msg bad';}
 }
 function resetDownstream(){
   done[2]=false;done[3]=false;clicked[2]=false;clicked[3]=false;
