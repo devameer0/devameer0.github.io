@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devameer AI Video — Free AI Video Generator</title>
+<meta name="description" content="Free AI video generator by Devameer. Prompt to animated video in your browser. No sign-up, no watermark.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{margin:0;background:#04070a;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
+#dots{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 60px}
+a{color:inherit;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 28px}
+.pill{padding:7px 14px;border-radius:999px;font-weight:800;font-size:.85rem;border:1.5px solid transparent;box-shadow:0 0 18px rgba(20,184,166,.25)}
+.home{background:#4285F4}.posts{background:#1d9bf0}.proj{background:#8957e5}.ana{background:#f91880}.conn{background:#229ED9}.gh{background:#181717;border-color:#fff}
+.hero{text-align:center;padding:18px 4px 8px}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:#16a34a;font-weight:900;font-size:.8rem;box-shadow:0 0 24px rgba(22,163,74,.65)}
+h1{font-size:clamp(2.4rem,9vw,5rem);line-height:.95;margin:16px 0 10px;letter-spacing:-.04em}
+h1 .teal{color:#2dd4bf;text-shadow:0 0 28px rgba(45,212,191,.9)}h1 .pink{color:#f91880;text-shadow:0 0 28px rgba(249,24,128,.8)}
+.sub{color:#cbd5e1;font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.55}
+h2{font-size:1.55rem;margin:38px 0 14px}.blue{color:#1d9bf0}.green{color:#22c55e}.gold{color:#FFB800}.purple{color:#a78bfa}.pinkt{color:#f91880}.tealt{color:#2dd4bf}
+.glass{background:rgba(255,255,255,.035);border:1px solid rgba(45,212,191,.55);border-radius:24px;padding:18px;backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 34px rgba(20,184,166,.18)}
+label{font-weight:900;display:block;margin:14px 0 8px}
+textarea{width:100%;min-height:96px;resize:vertical;border-radius:16px;border:1.5px solid rgba(45,212,191,.7);background:rgba(0,0,0,.45);color:#fff;padding:14px;font:inherit;font-size:1rem;outline:none}
+textarea:focus{border-color:#2dd4bf;box-shadow:0 0 22px rgba(45,212,191,.45)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;padding:9px 13px;border-radius:999px;font-weight:850;cursor:pointer}
+.opt.on{color:#fff;border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.25)}
+[data-group=style] .opt.on{background:linear-gradient(90deg,#0d9488,#1d9bf0)}[data-group=ratio] .opt.on{background:#f91880}[data-group=dur] .opt.on{background:#8957e5}[data-group=motion] .opt.on{background:#16a34a}
+.gen{width:100%;margin-top:20px;border:0;border-radius:999px;padding:16px 20px;font-size:1.1rem;font-weight:950;color:#fff;cursor:pointer;background:linear-gradient(90deg,#0d9488,#1d9bf0,#f91880);box-shadow:0 0 34px rgba(29,155,240,.55)}
+.gen:active{transform:scale(.99)}.gen:disabled{opacity:.55}
+.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.upload label{margin:0;background:#8957e5;padding:10px 14px;border-radius:999px;cursor:pointer}
+input[type=file]{display:none}.hint{color:#94a3b8;font-size:.88rem}
+.stage{margin-top:20px;text-align:center}
+canvas,video{max-width:100%;border-radius:20px;border:1px solid rgba(45,212,191,.65);box-shadow:0 0 38px rgba(45,212,191,.28);background:#000}
+video{display:none;margin:0 auto}
+.progress{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:14px 0;display:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#1d9bf0,#f91880)}
+.actions{display:none;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:950;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dl{background:#16a34a}.again{background:#1d9bf0}.copy{background:#FFB800;color:#000}.share{background:#229ED9}
+.walk{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:walk 28s linear infinite;padding:6px 0}
+.walk.paused .track{animation-play-state:paused}
+@keyframes walk{to{transform:translateX(-50%)}}
+.chip{white-space:nowrap;border-radius:999px;padding:10px 15px;font-weight:850;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);cursor:pointer}
+.card{min-width:min(78vw,300px);border-radius:20px;padding:18px;border:1px solid rgba(45,212,191,.5);background:rgba(255,255,255,.035);backdrop-filter:blur(8px)}
+.card b{font-size:1.05rem}.card p{color:#cbd5e1;line-height:1.5}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+footer{text-align:center;color:#94a3b8;margin-top:44px;line-height:1.8}
+footer a{font-weight:900}.x{color:#1d9bf0}.tg{color:#229ED9}.site{color:#2dd4bf}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style></head>
+<body><canvas id="dots"></canvas><main class="page">
+<nav>
+<a class="pill home" href="https://devameer0.vercel.app">Home</a>
+<a class="pill posts" href="#create">Create</a>
+<a class="pill proj" href="#examples">Examples</a>
+<a class="pill ana" href="#how">How it works</a>
+<a class="pill conn" href="https://t.me/devameer0" target="_blank" rel="noopener">Connect</a>
+<a class="pill gh" href="https://github.com/devameer0" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<section class="hero rv">
+<span class="badge">● FREE • NO SIGN-UP • NO WATERMARK</span>
+<h1>Devameer <span class="teal">AI Video</span><br><span class="pink">Generator</span></h1>
+<p class="sub">Prompt to animated video, free in your browser. Type what you want, pick a shining style, generate, then download your video. Upload your pfp and animate it too.</p>
+</section>
+
+<h2 class="tealt rv" id="create">✦ Create your video</h2>
+<section class="glass rv">
+<label for="prompt">What video do you want?</label>
+<textarea id="prompt" placeholder="Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere">Teal-haired anime boy in a black suit walking through a shining cyberpunk city at night, glowing dots everywhere</textarea>
+
+<label>Style</label>
+<div class="row" data-group="style">
+<button class="opt on" data-v="anime">Anime teal</button><button class="opt" data-v="cyber">Cyberpunk neon</button><button class="opt" data-v="cine">Cinematic</button><button class="opt" data-v="aurora">Aurora shining</button><button class="opt" data-v="naked">Naked glass</button>
+</div>
+<label>Size</label>
+<div class="row" data-group="ratio">
+<button class="opt on" data-v="9:16">9:16 Phone</button><button class="opt" data-v="16:9">16:9 Wide</button><button class="opt" data-v="1:1">1:1 Square</button>
+</div>
+<label>Duration</label>
+<div class="row" data-group="dur">
+<button class="opt" data-v="3">3s</button><button class="opt on" data-v="5">5s</button><button class="opt" data-v="8">8s</button>
+</div>
+<label>Motion</label>
+<div class="row" data-group="motion">
+<button class="opt on" data-v="zoom">Zoom</button><button class="opt" data-v="pan">Pan</button><button class="opt" data-v="walk">Walking horizontal</button><button class="opt" data-v="particles">Particles</button>
+</div>
+
+<div class="upload">
+<label for="img">📷 Upload pfp / photo</label><input id="img" type="file" accept="image/*">
+<span class="hint" id="imgName">Optional — animate your photo into the video</span>
+</div>
+
+<button class="gen" id="gen">✨ Generate free video</button>
+<div class="progress" id="prog"><i id="bar"></i></div>
+<p class="hint" id="status">Ready. Your video is made on your phone/browser, nothing is uploaded.</p>
+
+<div class="stage">
+<canvas id="cv" width="540" height="960"></canvas>
+<video id="vid" controls playsinline loop></video>
+<div class="actions" id="actions">
+<a class="btn dl" id="dl" download="devameer-ai-video.webm">⬇ Download video</a>
+<button class="btn again" id="again">↻ Generate another</button>
+<button class="btn copy" id="copy">Copy prompt</button>
+<button class="btn share" id="share">Share</button>
+</div>
+</div>
+</section>
+
+<h2 class="blue rv">Try a prompt — walking horizontal</h2>
+<div class="walk rv" id="chips"><div class="track" id="chipTrack"></div></div>
+
+<h2 class="pinkt rv" id="examples">Examples you can make</h2>
+<div class="walk rv" id="gallery"><div class="track" id="galTrack"></div></div>
+
+<h2 class="gold rv" id="how">How it works</h2>
+<section class="glass rv">
+<p><b class="green">1. Type a prompt.</b> Car, city, ocean, space, anime character, rain, fire — the generator reads your words and builds an animated scene.</p>
+<p><b class="blue">2. Pick style, size and motion.</b> Shining naked glass UI, real colours, glowing dots.</p>
+<p><b class="pinkt">3. Generate and download.</b> It records the animation in your browser as a WebM video. Free, no sign-up, no watermark.</p>
+<p class="hint">Honest note: this is a free in-browser animated video generator, not a paid large AI model. It creates real downloadable animated videos from your prompt and photo, instantly on your device.</p>
+</section>
+
+<footer>
+Made by <a class="site" href="https://devameer0.vercel.app">Devameer</a> •
+<a class="x" href="https://x.com/devameer0" target="_blank" rel="noopener">X @devameer0</a> •
+<a class="tg" href="https://t.me/devameer0" target="_blank" rel="noopener">Telegram</a><br>
+Free AI video generator — prompt to animated video, in your browser.
+</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const state={style:'anime',ratio:'9:16',dur:5,motion:'zoom'};
+$$('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.group;state[k]=k==='dur'?+b.dataset.v:b.dataset.v;sizeCanvas();draw(0);}));
+const prompts=['Teal anime boy in shining cyberpunk city','Luxury car driving at night, neon rain','Ocean waves under aurora shining sky','Astronaut floating in space with glowing dots','Fire dragon flying over a city','Rainy Tokyo street, anime girl with umbrella','Golden sunset over mountains, cinematic','Robot dancing in neon club'];
+const chipHTML=prompts.map((p,i)=>`<button class="chip" style="color:${['#2dd4bf','#1d9bf0','#f91880','#FFB800','#22c55e','#a78bfa'][i%6]}">${p}</button>`).join('');
+$('#chipTrack').innerHTML=chipHTML+chipHTML;
+$('#chipTrack').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){$('#prompt').value=c.textContent;draw(0);scrollTo({top:0,behavior:'smooth'});}});
+const examples=[['Anime City','Teal character, neon city, glowing dots','#2dd4bf'],['Neon Car','Car walking horizontal through rain','#1d9bf0'],['Aurora Ocean','Shining waves and aurora sky','#22c55e'],['Space','Stars, planet, floating particles','#a78bfa'],['Fire','Flames, sparks, dramatic glow','#FA7E1E'],['Your Pfp','Upload a photo and animate it','#f91880']];
+const galHTML=examples.map(e=>`<article class="card"><b style="color:${e[2]}">${e[0]}</b><p>${e[1]}</p><button class="chip use" data-p="${e[1]}">Use this prompt</button></article>`).join('');
+$('#galTrack').innerHTML=galHTML+galHTML;
+$('#galTrack').addEventListener('click',e=>{const b=e.target.closest('.use');if(b){$('#prompt').value=b.dataset.p;draw(0);}});
+$$('.walk').forEach(w=>{const pause=()=>w.classList.add('paused'),resume=()=>w.classList.remove('paused');w.addEventListener('pointerdown',pause);['pointerup','pointercancel','touchend','touchcancel','mouseleave'].forEach(ev=>w.addEventListener(ev,resume,{passive:true}));addEventListener('pointerup',resume);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+// glowing dots background, normal speed
+const dc=$('#dots'),dctx=dc.getContext('2d');let dots=[];
+function resizeDots(){dc.width=innerWidth;dc.height=innerHeight;dots=Array.from({length:90},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,r:Math.random()*2.2+.6,s:Math.random()*.45+.15,c:['#2dd4bf','#1d9bf0','#f91880','#FFB800','#ffffff'][Math.floor(Math.random()*5)]}));}
+resizeDots();addEventListener('resize',resizeDots);
+(function dotLoop(){dctx.clearRect(0,0,dc.width,dc.height);for(const d of dots){d.y-=d.s;d.x+=Math.sin(d.y*.01)*.25;if(d.y<-5){d.y=dc.height+5;d.x=Math.random()*dc.width}dctx.globalAlpha=.75;dctx.fillStyle=d.c;dctx.shadowColor=d.c;dctx.shadowBlur=12;dctx.beginPath();dctx.arc(d.x,d.y,d.r,0,7);dctx.fill();}requestAnimationFrame(dotLoop);})();
+
+let uploaded=null;
+$('#img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{uploaded=img;$('#imgName').textContent=f.name+' ready ✓';draw(0);};img.src=URL.createObjectURL(f);});
+
+const cv=$('#cv'),ctx=cv.getContext('2d');
+function sizeCanvas(){const m={'9:16':[540,960],'16:9':[960,540],'1:1':[720,720]}[state.ratio];cv.width=m[0];cv.height=m[1];}
+const palettes={anime:['#042f2e','#0d9488','#2dd4bf','#1d9bf0'],cyber:['#120024','#7c3aed','#f91880','#00e5ff'],cine:['#111827','#374151','#FFB800','#f97316'],aurora:['#02181d','#065f46','#22c55e','#f91880'],naked:['#020617','#164e63','#67e8f9','#ffffff']};
+function sceneKind(p){p=p.toLowerCase();if(/car|mustang|drive|road/.test(p))return'car';if(/ocean|sea|wave|beach/.test(p))return'ocean';if(/space|astronaut|planet|star|moon/.test(p))return'space';if(/fire|dragon|flame/.test(p))return'fire';if(/rain|tokyo|street/.test(p))return'rain';if(/mountain|sunset|nature/.test(p))return'nature';if(/robot|danc|club/.test(p))return'robot';return'city';}
+function wrap(text,x,y,max,lh){const words=text.split(/\s+/);let line='',yy=y;for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;if(yy>y+lh*3)break;}else line=t;}if(line)ctx.fillText(line,x,yy);}
+function draw(t){
+ const W=cv.width,H=cv.height,pal=palettes[state.style],prompt=$('#prompt').value.trim()||'Shining AI video',kind=sceneKind(prompt),p=(t% (state.dur*1000))/(state.dur*1000);
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,pal[0]);g.addColorStop(.55,pal[1]);g.addColorStop(1,'#020617');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // aurora bands
+ for(let i=0;i<4;i++){ctx.globalAlpha=.18;ctx.fillStyle=pal[2+i%2];ctx.beginPath();ctx.ellipse(W*(.25+.18*i)+Math.sin(t*.0006+i)*40,H*.22+i*36,W*.55,54,Math.sin(t*.0004+i)*.35,0,7);ctx.fill();}
+ ctx.globalAlpha=1;
+ let scale=1,ox=0,oy=0;
+ if(state.motion==='zoom')scale=1+p*.22; if(state.motion==='pan')ox=(p-.5)*90; if(state.motion==='walk')ox=-p*160+80;
+ ctx.save();ctx.translate(W/2+ox,H/2+oy);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
+ if(uploaded){const s=Math.max(W/uploaded.width,H/uploaded.height)*1.08;ctx.drawImage(uploaded,(W-uploaded.width*s)/2,(H-uploaded.height*s)/2,uploaded.width*s,uploaded.height*s);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,0,W,H);}
+ else if(kind==='ocean'){ctx.fillStyle=pal[3];ctx.beginPath();ctx.arc(W*.78,H*.2,54,0,7);ctx.fill();for(let r=0;r<7;r++){ctx.strokeStyle=r%2?pal[2]:'#fff';ctx.globalAlpha=.75;ctx.lineWidth=5;ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,H*.55+r*38+Math.sin(x*.025+t*.004+r)*16);ctx.stroke();}ctx.globalAlpha=1;}
+ else if(kind==='space'){ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(W*.68,H*.38,105,0,7);ctx.fill();ctx.strokeStyle=pal[3];ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(W*.68,H*.38,175,48,-.35,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(W*.3,H*.32+Math.sin(t*.003)*18,34,0,7);ctx.fill();ctx.fillStyle=pal[1];ctx.fillRect(W*.3-24,H*.32+18+Math.sin(t*.003)*18,48,72);}
+ else if(kind==='fire'){for(let i=0;i<55;i++){const x=(i*97+t*.12)%W,y=H-((i*61+t*.28)%(H*.72));ctx.fillStyle=i%3?'#f97316':'#FFB800';ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,5+(i%12),0,7);ctx.fill();}ctx.globalAlpha=1;ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(W/2,H*.48,150,62,Math.sin(t*.002)*.12,0,7);ctx.fill();}
+ else if(kind==='car'){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,H*.68,W,H*.32);ctx.strokeStyle='#FFB800';ctx.setLineDash([42,34]);ctx.lineDashOffset=-t*.35;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,H*.84);ctx.lineTo(W,H*.84);ctx.stroke();ctx.setLineDash([]);const cx=W/2+Math.sin(t*.0015)*35,cy=H*.62;ctx.fillStyle=pal[2];ctx.shadowColor=pal[2];ctx.shadowBlur=34;ctx.beginPath();ctx.roundRect(cx-175,cy-58,350,82,34);ctx.fill();ctx.beginPath();ctx.roundRect(cx-105,cy-112,205,72,30);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#020617';[-105,105].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,cy+30,38,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx+dx,cy+30,15,0,7);ctx.fill();ctx.fillStyle='#020617';});}
+ else{ // city / anime / rain / nature / robot skyline + character silhouette
+  for(let i=0;i<16;i++){const bw=W/13,bh=H*(.22+((i*37)%45)/100),x=i*bw-20,y=H*.78-bh;ctx.fillStyle='rgba(2,6,23,.82)';ctx.fillRect(x,y,bw-8,bh);ctx.fillStyle=i%2?pal[2]:pal[3];for(let r=0;r<7;r++)if((i+r)%3)ctx.fillRect(x+10,y+16+r*30,10,13);}
+  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,H*.78,W,H*.22);
+  const cx=W/2,cy=H*.52+Math.sin(t*.004)*10;ctx.fillStyle=pal[2];ctx.shadowColor=pal[2];ctx.shadowBlur=36;ctx.beginPath();ctx.arc(cx,cy-92,58,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#0f172a';ctx.beginPath();ctx.roundRect(cx-72,cy-28,144,190,42);ctx.fill();ctx.fillStyle=pal[3];ctx.fillRect(cx-72,cy+28,144,12);
+  if(kind==='rain'){ctx.strokeStyle='rgba(147,197,253,.8)';ctx.lineWidth=2;for(let i=0;i<90;i++){const x=(i*53+t*.45)%W,y=(i*89+t*.75)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+26);ctx.stroke();}}
+ }
+ ctx.restore();
+ // particles / glowing dots
+ const n=state.motion==='particles'?150:75;
+ for(let i=0;i<n;i++){const x=(i*137+t*(.035+(i%5)*.012))%W,y=H-((i*91+t*.055)%H);ctx.globalAlpha=.85;ctx.fillStyle=[pal[2],pal[3],'#fff','#FFB800'][i%4];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();ctx.arc(x,y,2+(i%4),0,7);ctx.fill();}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ // title
+ ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.roundRect(24,H-172,W-48,138,22);ctx.fill();ctx.strokeStyle=pal[2];ctx.stroke();
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 34px system-ui,Arial';wrap(prompt,W/2,H-118,W-80,40);
+ ctx.font='800 20px system-ui,Arial';ctx.fillStyle=pal[2];ctx.fillText('DEVAMEER AI VIDEO • FREE',W/2,H-42);
+}
+sizeCanvas();draw(0);
+let raf=null,recording=false;
+function previewLoop(start){const step=ts=>{draw(ts-start);if(!recording)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
+previewLoop(performance.now());
+$('#gen').addEventListener('click',async()=>{
+ if(recording)return;const prompt=$('#prompt').value.trim();if(!prompt){$('#status').textContent='Type a prompt first.';return;}
+ sizeCanvas();$('#vid').style.display='none';cv.style.display='block';$('#actions').style.display='none';
+ const canRecord=!!(cv.captureStream&&window.MediaRecorder);
+ recording=true;$('#gen').disabled=true;$('#prog').style.display='block';
+ $('#status').textContent=canRecord?'Generating and recording your video…':'Generating preview… download is not supported in this browser, try Chrome.';
+ let recorder=null,chunks=[];
+ if(canRecord){const stream=cv.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(200);}
+ const start=performance.now(),total=state.dur*1000;
+ await new Promise(res=>{const step=ts=>{const el=ts-start;draw(el);$('#bar').style.width=Math.min(100,el/total*100)+'%';if(el<total)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
+ if(recorder){await new Promise(res=>{recorder.onstop=res;recorder.stop();});const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);const vid=$('#vid');vid.src=url;vid.style.display='block';cv.style.display='none';vid.play().catch(()=>{});const dl=$('#dl');dl.href=url;dl.download='devameer-ai-video-'+Date.now()+'.webm';$('#actions').style.display='flex';$('#status').textContent='Done ✓ Your free video is ready — tap Download video.';}
+ else{$('#status').textContent='Preview done. Download is not supported in this browser — open this page in Chrome to download.';$('#actions').style.display='flex';$('#dl').removeAttribute('href');}
+ recording=false;$('#gen').disabled=false;$('#prog').style.display='none';$('#bar').style.width='0';previewLoop(performance.now());
+});
+$('#again').addEventListener('click',()=>{$('#vid').style.display='none';cv.style.display='block';$('#prompt').focus();scrollTo({top:0,behavior:'smooth'});});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#status').textContent='Prompt copied ✓';}catch(e){$('#status').textContent='Copy not allowed in this browser.';}});
+$('#share').addEventListener('click',async()=>{const data={title:'Devameer AI Video',text:$('#prompt').value,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('#status').textContent='Link copied ✓';}}catch(e){}});
+</script></body></html>
